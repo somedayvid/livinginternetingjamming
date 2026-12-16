@@ -1444,8 +1444,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6018c762ca6424b4dbcafa4f79c70713, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableObject
+  lookDialogue: Wow, a bed. How interesting.
   interactDialogue: I can't do that.
-  lookDialogue: Wow, a desk. How interesting.
 --- !u!60 &1853975409
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -1597,8 +1597,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6018c762ca6424b4dbcafa4f79c70713, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionObject
-  interactDialogue: I can't do that.
   lookDialogue: I am looking at this thing. I am placeholder text.
+  interactDialogue: I can't do that.
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -23,7 +23,7 @@ public class PlayerController : MonoBehaviour
             EventBus.do_PlayerReachedDestination();
         }
 
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.rightButton.wasPressedThisFrame)
         {
             Vector3 target = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             target.z = 0;

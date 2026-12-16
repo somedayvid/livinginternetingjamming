@@ -20,7 +20,7 @@ public class MouseInputManager : MonoBehaviour
     // Update is called once per frame
     //do the hit currently hovering thing alter
     void Update()
-    {
+    {            
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         Collider2D hit = Physics2D.OverlapPoint(mousePos);
 
@@ -33,7 +33,6 @@ public class MouseInputManager : MonoBehaviour
             {
                 print(hit.name);
 
-            //change the mouse cursor
                 Cursor.SetCursor(hoveringMouseCursor, Vector2.zero, CursorMode.Auto);
                 InteractionObject obj = null;
                 try
@@ -45,13 +44,13 @@ public class MouseInputManager : MonoBehaviour
                     print(e);
                 }
 
-                if (Mouse.current.leftButton.wasPressedThisFrame)
-                {
-                    obj.Interact();
-                }
-                else if (Mouse.current.rightButton.wasPressedThisFrame)
+                if (Mouse.current.rightButton.wasPressedThisFrame)
                 {
                     obj.Look();
+                }
+                else if (Mouse.current.leftButton.wasPressedThisFrame)
+                {
+                    obj.Interact();
                 }
             }
             else Cursor.SetCursor(defaultMouseCursor, Vector2.zero, CursorMode.Auto);
