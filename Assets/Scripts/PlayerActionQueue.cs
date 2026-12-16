@@ -3,14 +3,13 @@ using UnityEngine;
 public class PlayerActionQueue : MonoBehaviour
 {
     public PlayerDialogueController pdc;
-
-    string newString;
+    private string newString = string.Empty;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        EventBus.on_PlayerReachedDestination += PerformAction;
         EventBus.on_UpdatePlayerDialogue += SetToDialogueAction;
+        EventBus.on_PlayerReachedDestination += PerformAction;
     }
 
     private void SetToDialogueAction(string text)
@@ -20,6 +19,10 @@ public class PlayerActionQueue : MonoBehaviour
 
     private void PerformAction()
     {
-        pdc.UpdateDialogue(newString);
+        if(newString.Length > 0)
+        {
+            pdc.UpdateDialogue(newString);
+        }
+        newString = string.Empty;
     }
 }

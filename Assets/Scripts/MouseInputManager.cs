@@ -18,6 +18,7 @@ public class MouseInputManager : MonoBehaviour
     [SerializeField] private Texture2D defaultMouseCursor;
 
     // Update is called once per frame
+    //do the hit currently hovering thing alter
     void Update()
     {
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
@@ -27,10 +28,11 @@ public class MouseInputManager : MonoBehaviour
         {
             //atm it will hit eveyrthing which is fine, bc it doesnt overly negatively
             //affect performance
-            print(hit.name);
 
             if(hit.gameObject.tag == "Interactable")
             {
+                print(hit.name);
+
             //change the mouse cursor
                 Cursor.SetCursor(hoveringMouseCursor, Vector2.zero, CursorMode.Auto);
                 InteractionObject obj = null;

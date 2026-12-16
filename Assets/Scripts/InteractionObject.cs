@@ -2,14 +2,15 @@ using UnityEngine;
 
 public class InteractionObject : MonoBehaviour
 {
-    [SerializeField] private string dialogue = "I can't do that.";
+    [SerializeField] private string interactDialogue = "I can't do that.";
+    [SerializeField] private string lookDialogue = "I am looking at this thing. I am placeholder text.";
 
     public void Look()
     {
-        EventBus.do_UpdatePlayerDialogue("I am looking at this thing. I am placeholder text.");
+        EventBus.do_UpdatePlayerDialogue(lookDialogue);
     }
     public void Interact()
     {
-        EventBus.do_UpdatePlayerDialogue(dialogue);
+        EventBus.do_UpdatePlayerDialogue(interactDialogue);
     }
 }

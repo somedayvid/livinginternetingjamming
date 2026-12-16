@@ -16,19 +16,19 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(destinationReached){}
+        else if(agent.remainingDistance < 0.1f)
+        {
+            destinationReached = true;
+            EventBus.do_PlayerReachedDestination();
+        }
+
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             Vector3 target = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             target.z = 0;
             agent.destination = target;
             destinationReached = false;
-        }
-
-        if(destinationReached) { return; }
-        if(agent.remainingDistance < 0.1f)
-        {
-            destinationReached = true;
-            EventBus.do_PlayerReachedDestination();
         }
     }
 }

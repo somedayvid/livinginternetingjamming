@@ -6,7 +6,7 @@ using System.Collections;
 public class PlayerDialogueController : MonoBehaviour
 {
     [SerializeField] private TextMeshPro dialogue;
-    [SerializeField] private float characterTime = 0.8f;
+    [SerializeField] private float characterTime = 0.08f;
     void Start()
     {
         // EventBus.on_UpdatePlayerDialogue += UpdateDialogue;
@@ -14,6 +14,8 @@ public class PlayerDialogueController : MonoBehaviour
 
     public void UpdateDialogue(string text)
     {
+        dialogue.text = text;
+        dialogue.maxVisibleCharacters = 0;
         StartCoroutine("PrintLetter");
     }
 
