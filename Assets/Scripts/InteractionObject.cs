@@ -1,5 +1,7 @@
 using UnityEngine;
 
+[RequireComponent(typeof(PolygonCollider2D))]
+
 public class InteractionObject : MonoBehaviour
 {
     [SerializeField] private string lookDialogue = "I am looking at this thing. I am placeholder text.";
