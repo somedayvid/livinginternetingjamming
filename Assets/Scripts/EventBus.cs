@@ -9,6 +9,7 @@ public static class EventBus
     public static event UnityAction<EventFlag> on_EventTriggered;
     public static event UnityAction<int> on_ReadySceneTransition;
     public static event UnityAction on_TriggerSceneTransition;
+    public static event UnityAction<StringSpeaker> on_DialogueChainTriggered;
 
     public static void do_UpdatePlayerDialogue(string text)
     {
@@ -38,5 +39,10 @@ public static class EventBus
     public static void do_TriggerSceneTransition()
     {
         on_TriggerSceneTransition.Invoke();
+    }
+
+    public static void do_DialogueChainTriggered()
+    {
+        
     }
 }

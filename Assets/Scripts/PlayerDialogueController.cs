@@ -4,6 +4,12 @@ using System;
 using System.Collections;
 using Unity.Mathematics;
 
+public enum Speaker
+{
+    PLAYER,
+    RECEPTIONIST,
+}
+
 public class PlayerDialogueController : MonoBehaviour
 {
     [SerializeField] private TextMeshPro dialogue;
@@ -12,6 +18,9 @@ public class PlayerDialogueController : MonoBehaviour
     private RectTransform base_textboxRect;
     private TextMeshProUGUI textBox;
     public Transform textBoxAnchor;
+
+    private string currentLine = string.Empty;
+    private int charIndex = -1;
     void Start()
     {
         // EventBus.on_UpdatePlayerDialogue += UpdateDialogue;
@@ -32,8 +41,11 @@ public class PlayerDialogueController : MonoBehaviour
 
     public void UpdateDialogue(string text)
     {
-        textBox.text = text;
-        textBox.maxVisibleCharacters = 0;
+        currentLine = text;
+        textBox.text = string.Empty;
+        charIndex = -1;
+        // textBox.text = text;
+        // textBox.maxVisibleCharacters = 0;
         //dialogue.text = text;
         //dialogue.maxVisibleCharacters = 0;
         StartCoroutine("PrintLetter");
@@ -42,11 +54,22 @@ public class PlayerDialogueController : MonoBehaviour
     private IEnumerator PrintLetter()
     {
         yield return new WaitForSeconds(characterTime);
-        textBox.maxVisibleCharacters++;
+        charIndex++;
+        // textBox.maxVisibleCharacters++;
         //dialogue.maxVisibleCharacters++;
-        if(textBox.maxVisibleCharacters < textBox.text.Length)
+        textBox.text += currentLine[charIndex];
+        if(textBox.text != currentLine)
         {
             StartCoroutine("PrintLetter");
         }
+        else
+        {
+            //yield return new WaitForSeconds(timeamt);
+            //EventBus.LineFinished.Invoke();
+        }
+        // if(textBox.maxVisibleCharacters < textBox.text.Length)
+        // {
+        //     StartCoroutine("PrintLetter");
+        // }
     }
 }
