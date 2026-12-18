@@ -4,12 +4,15 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    public Animator anim;
+    private PlayerAnimationController pac;
     private bool destinationReached = true;
     private NavMeshAgent agent;
     public SpriteRenderer sprite;
+
+
 	void Awake()
     {
+        pac = GetComponent<PlayerAnimationController>();
 		agent = GetComponent<NavMeshAgent>();
 		agent.updateRotation = false;
         agent.updateUpAxis = false;
@@ -22,7 +25,7 @@ public class PlayerController : MonoBehaviour
         else if(agent.remainingDistance < 0.1f)
         {
             destinationReached = true;
-            anim.SetBool("walking", false);
+            pac.ParameterTrigger("walking", false);
             EventBus.do_PlayerReachedDestination();
         }
 
@@ -32,7 +35,7 @@ public class PlayerController : MonoBehaviour
             target.z = 0;
             agent.destination = target;
             destinationReached = false;
-            anim.SetBool("walking", true);
+            pac.ParameterTrigger("walking", true);
             if (agent.transform.position.x - agent.destination.x < 0){ sprite.flipX = true; }
             else sprite.flipX = false;
         }

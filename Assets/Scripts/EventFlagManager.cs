@@ -1,16 +1,26 @@
 using UnityEngine;
 
+public enum EventFlag
+{
+    NONE,
+    TO_HUB,
+}
 public class EventFlagManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Awake()
     {
-        
+        EventBus.on_EventTriggered += ProcessEvent;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void ProcessEvent(EventFlag flag)
     {
-        
+        switch (flag)
+        {
+            case EventFlag.NONE:
+                break;
+            case EventFlag.TO_HUB:
+                EventBus.do_ReadySceneTransition(1);
+                break;
+        }
     }
 }
