@@ -211,6 +211,7 @@ GameObject:
   - component: {fileID: 1196570725}
   - component: {fileID: 1196570726}
   - component: {fileID: 1196570727}
+  - component: {fileID: 1196570728}
   m_Layer: 0
   m_Name: BG
   m_TagString: Untagged
@@ -361,6 +362,22 @@ MonoBehaviour:
   m_Area: 0
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!114 &1196570728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1196570723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c2676ac64777be4280f87de5d05efd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SingularStateAnimator
+  frames:
+  - {fileID: 5212688369094076913, guid: 89b3daf894c200647b2d17920e2d3395, type: 3}
+  - {fileID: -1470600238, guid: 89b3daf894c200647b2d17920e2d3395, type: 3}
+  frameRate: 0.4
 --- !u!1 &1202591222
 GameObject:
   m_ObjectHideFlags: 0
@@ -401,6 +418,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2057929648966346191, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+      propertyPath: perspectiveScaler
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 4085054565122668131, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
       propertyPath: m_Name
       value: PlayerCharacter

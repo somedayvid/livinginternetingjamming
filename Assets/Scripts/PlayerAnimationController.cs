@@ -7,8 +7,8 @@ public class PlayerAnimationController : MonoBehaviour
     
     // private float zPlaneScaler = 0.0f;
  
-    //depending on how far something is in perspective, this number should be lowered
-    private float perspectiveScaler;
+    //a larger number makes sprite smaller faster
+    [SerializeField] private float perspectiveScaler = 20.0f;
     //TODO in some cases this number could be different because the screen follows the player and shows more stuff
     //be wary, this currently does not affect anything
     private const float zPlaneOffset = 5.0f;
@@ -27,7 +27,7 @@ public class PlayerAnimationController : MonoBehaviour
     {
         //the closer the number is to 0, the larger the sprite should be
         //we will have a 1 scale be our baseline for now
-        float zPlaneScaler = Mathf.Clamp(1.0f - (zPlaneOffset + transform.position.y)/20, 0.25f, 1.0f);
+        float zPlaneScaler = Mathf.Clamp(1.0f - (zPlaneOffset + transform.position.y)/perspectiveScaler, 0.25f, 1.0f);
 
         transform.localScale = new Vector2(zPlaneScaler,zPlaneScaler);
 
