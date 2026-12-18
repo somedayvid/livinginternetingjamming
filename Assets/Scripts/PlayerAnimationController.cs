@@ -3,17 +3,34 @@ using UnityEngine;
 public class PlayerAnimationController : MonoBehaviour
 {
     private Animator anim;
+    private SpriteRenderer sr;
+    
+    // private float zPlaneScaler = 0.0f;
+ 
+    //depending on how far something is in perspective, this number should be lowered
+    private float perspectiveScaler;
+    //TODO in some cases this number could be different because the screen follows the player and shows more stuff
+    //be wary, this currently does not affect anything
+    private const float zPlaneOffset = 5.0f;
     private bool waitingOnAnim = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        anim = transform.Find("Sprite").GetComponent<Animator>();
+        Transform t = transform.Find("Sprite");
+        anim = t.GetComponent<Animator>();
+        sr = t.GetComponent<SpriteRenderer>();        
 
         EventBus.on_ReadySceneTransition += PlayTeleportAnimation;
     }
 
     private void Update()
     {
+        //the closer the number is to 0, the larger the sprite should be
+        //we will have a 1 scale be our baseline for now
+        float zPlaneScaler = Mathf.Clamp(1.0f - (zPlaneOffset + transform.position.y)/20, 0.25f, 1.0f);
+
+        transform.localScale = new Vector2(zPlaneScaler,zPlaneScaler);
+
         if (waitingOnAnim)
         {
             //TODO currently only works with teleport, expadn to any additional animations that transitions wait on!
