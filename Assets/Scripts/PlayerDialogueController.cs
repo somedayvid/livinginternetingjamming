@@ -2,52 +2,47 @@ using UnityEngine;
 using TMPro;
 using System;
 using System.Collections;
-using Unity.Mathematics;
+using UnityEngine.Events;
 
-public enum Speaker
+public class DialogueController : MonoBehaviour
 {
-    PLAYER,
-    RECEPTIONIST,
-}
-
-public class PlayerDialogueController : MonoBehaviour
-{
-    [SerializeField] private TextMeshPro dialogue;
-    [SerializeField] private float characterTime = 0.08f;
-    public RectTransform textboxRect;
-    private RectTransform base_textboxRect;
+    private TextMeshProUGUI dialogueBox;
+    private float characterTime;
+    private float hangTime;
     private TextMeshProUGUI textBox;
-    public Transform textBoxAnchor;
 
-    private string currentLine = string.Empty;
-    private int charIndex = -1;
-    void Start()
+    private string currentLine;
+    private int charIndex;
+
+    public event UnityAction LineComplete;
+
+    public DialogueController(TextMeshProUGUI dialogueBox, float characterTime = 0.08f, float hangTime = 1.2f)
     {
-        // EventBus.on_UpdatePlayerDialogue += UpdateDialogue;
-        textBox = textboxRect.GetComponent<TextMeshProUGUI>();
-        base_textboxRect = textboxRect;
+        this.dialogueBox = dialogueBox;
+        this.characterTime = characterTime;
+        this.hangTime = hangTime;
+        Reset();
     }
 
-    private void Update()
+    public DialogueController(CharacterDialogueSpecifics cds)
     {
-        textboxRect.position = Camera.main.WorldToScreenPoint(textBoxAnchor.position);
-
-        //TODO MAN IDK HOW TO FUCKING MAKE THIS NOT GO TO THE SIDE BRUH 
-        textboxRect.anchoredPosition = new Vector2(
-            Mathf.Clamp(textboxRect.anchoredPosition.x, textboxRect.sizeDelta.x/2, Camera.main.scaledPixelWidth - (textboxRect.sizeDelta.x  * (1 + 1/Camera.main.orthographicSize))),
-            Mathf.Clamp(textboxRect.anchoredPosition.y, textboxRect.anchoredPosition.y, Camera.main.scaledPixelHeight - textboxRect.sizeDelta.y)
-        );
+        dialogueBox = cds.textBox;
+        characterTime = cds.characterTime;
+        hangTime = cds.dialogueEndHangTime;
+        Reset();
     }
 
-    public void UpdateDialogue(string text)
+    private void Reset()
     {
-        currentLine = text;
-        textBox.text = string.Empty;
         charIndex = -1;
-        // textBox.text = text;
-        // textBox.maxVisibleCharacters = 0;
-        //dialogue.text = text;
-        //dialogue.maxVisibleCharacters = 0;
+        currentLine = string.Empty;
+        textBox.text = string.Empty;
+    }
+
+    public void UpdateLine(string text)
+    {
+        Reset();
+        currentLine = text;
         StartCoroutine("PrintLetter");
     }
 
@@ -55,8 +50,6 @@ public class PlayerDialogueController : MonoBehaviour
     {
         yield return new WaitForSeconds(characterTime);
         charIndex++;
-        // textBox.maxVisibleCharacters++;
-        //dialogue.maxVisibleCharacters++;
         textBox.text += currentLine[charIndex];
         if(textBox.text != currentLine)
         {
@@ -64,12 +57,8 @@ public class PlayerDialogueController : MonoBehaviour
         }
         else
         {
-            //yield return new WaitForSeconds(timeamt);
-            //EventBus.LineFinished.Invoke();
+            yield return new WaitForSeconds(hangTime);
+            LineComplete.Invoke();
         }
-        // if(textBox.maxVisibleCharacters < textBox.text.Length)
-        // {
-        //     StartCoroutine("PrintLetter");
-        // }
     }
 }

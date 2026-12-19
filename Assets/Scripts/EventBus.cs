@@ -9,11 +9,16 @@ public static class EventBus
     public static event UnityAction<EventFlag> on_EventTriggered;
     public static event UnityAction<int> on_ReadySceneTransition;
     public static event UnityAction on_TriggerSceneTransition;
-    public static event UnityAction<StringSpeaker> on_DialogueChainTriggered;
+    public static event UnityAction<DialogueChain> on_DialogueChainTriggered;
 
     public static void do_UpdatePlayerDialogue(string text)
     {
         on_UpdatePlayerDialogue.Invoke(text);
+    }
+
+    public static void do_DialogueTriggered(DialogueChain dc)
+    {
+        on_DialogueChainTriggered.Invoke(dc);
     }
 
     public static void do_PlayerReachedDestination()
@@ -41,8 +46,5 @@ public static class EventBus
         on_TriggerSceneTransition.Invoke();
     }
 
-    public static void do_DialogueChainTriggered()
-    {
-        
-    }
+
 }
