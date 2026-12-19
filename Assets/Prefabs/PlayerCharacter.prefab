@@ -75,7 +75,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -431,8 +431,8 @@ GameObject:
   - component: {fileID: 7528607892063017440}
   - component: {fileID: 7179870543156870734}
   - component: {fileID: 6126420395407272186}
-  - component: {fileID: 4009151369580839129}
   - component: {fileID: 2057929648966346191}
+  - component: {fileID: 108513145496748292}
   m_Layer: 0
   m_Name: PlayerCharacter
   m_TagString: Untagged
@@ -494,22 +494,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   sprite: {fileID: 6312976608526382586}
---- !u!114 &4009151369580839129
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4085054565122668131}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31fe674fe89ca294f8fe455278ae8702, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerDialogueController
-  dialogue: {fileID: 6390338161548624620}
-  characterTime: 0.08
-  textboxRect: {fileID: 7716182832715878550}
-  textBoxAnchor: {fileID: 8344949064578070402}
 --- !u!114 &2057929648966346191
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -522,6 +506,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 305fac12cae763a47a3dd34312871703, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationController
+  perspectiveScaler: 20
+--- !u!114 &108513145496748292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4085054565122668131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51d6d7e0a6a81cf439fe351702f6fde0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterDialogueSpecifics
+  characterIdentifier: 1
+  characterTime: 0.08
+  hangTime: 1.2
+  textBox: {fileID: 6269498661810285126}
 --- !u!1 &4786709635100136630
 GameObject:
   m_ObjectHideFlags: 0

@@ -9,8 +9,10 @@ public class DialogueQueue : MonoBehaviour
 
     public void AddDialogueToQueue(DialogueChain dc)
     {
+        spek = new List<StringSpeaker>();
         for(int i = 0; i < dc.speakerDialogue.Count; i++)
         {
+            print(dc.speakerDialogue[i]);
             spek.Add(new StringSpeaker(dc.speakerList[i], dc.speakerDialogue[i]));
         }
     }
@@ -21,12 +23,13 @@ public class DialogueQueue : MonoBehaviour
         {
             StringSpeaker toReturn = spek[0];
             spek.RemoveAt(0);
+            print(toReturn);
             return toReturn;
         }
-        catch(IndexOutOfRangeException e)
+        catch(ArgumentOutOfRangeException e)
         {
             print("theres no more idiot!");
-            throw new Exception();
+            return null;
         }
     }
 

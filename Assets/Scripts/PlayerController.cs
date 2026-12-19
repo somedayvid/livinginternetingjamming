@@ -9,8 +9,10 @@ public class PlayerController : MonoBehaviour
     private NavMeshAgent agent;
     public SpriteRenderer sprite;
 
+    public RectTransform textboxRect;
+    public Transform textBoxAnchor;
 
-	void Awake()
+    void Awake()
     {
         pac = GetComponent<PlayerAnimationController>();
 		agent = GetComponent<NavMeshAgent>();
@@ -21,7 +23,9 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(destinationReached){}
+        textboxRect.position = Camera.main.WorldToScreenPoint(textBoxAnchor.position);
+
+        if (destinationReached){}
         else if(agent.remainingDistance < 0.1f)
         {
             destinationReached = true;

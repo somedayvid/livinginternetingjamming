@@ -1,24 +1,28 @@
 using NUnit.Framework;
-using UnityEngine;
 using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
 
-public class SpeakerDictionary : MonoBehaviour
+public static class SpeakerDictionary
 {
-    public List<CharacterDialogueSpecifics> specificsList;
+    private static Dictionary<Speaker, CharacterDialogueSpecifics> speakerSpecificPairs = new Dictionary<Speaker, CharacterDialogueSpecifics>();
 
-    private Dictionary<Speaker, CharacterDialogueSpecifics> speakerSpecificPairs;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Awake()
+    public static void RegisterCharacter(CharacterDialogueSpecifics cds)
     {
-        speakerSpecificPairs = new Dictionary<Speaker, CharacterDialogueSpecifics>();
-
-        foreach(CharacterDialogueSpecifics cds in specificsList)
+        if (!speakerSpecificPairs.ContainsKey(cds.characterIdentifier))
         {
             speakerSpecificPairs.Add(cds.characterIdentifier, cds);
+            Debug.Log(cds.characterIdentifier.ToString());
         }
     }
 
-    public CharacterDialogueSpecifics GetSpeaker(Speaker speaker)
+    //TODO have to deregister all potential speakers on scene transition and then reassign them at the start of the scene
+    public static void DeregisterCharacter(Speaker speaker)
+    {
+
+    }
+
+    public static CharacterDialogueSpecifics GetSpeaker(Speaker speaker)
     {
         return speakerSpecificPairs[speaker];
     }

@@ -16,14 +16,14 @@ public static class EventBus
         on_UpdatePlayerDialogue.Invoke(text);
     }
 
-    public static void do_DialogueTriggered(DialogueChain dc)
+    public static void do_DialogueChainTriggered(DialogueChain dc)
     {
         on_DialogueChainTriggered.Invoke(dc);
     }
 
     public static void do_PlayerReachedDestination()
     {
-        on_PlayerReachedDestination.Invoke();
+       // on_PlayerReachedDestination.Invoke();
     }
 
     public static void do_GameWorldPortal(bool enterExit)

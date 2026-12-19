@@ -1,11 +1,15 @@
 using TMPro;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "CharacterDialogueSpecifics", menuName = "Scriptable Objects/CharacterDialogueSpecifics")]
-public class CharacterDialogueSpecifics : ScriptableObject
+public class CharacterDialogueSpecifics : MonoBehaviour
 {
     public Speaker characterIdentifier = Speaker.DEFAULT; 
     public float characterTime = 0.08f;
-    public float dialogueEndHangTime = 1.2f;
+    public float hangTime = 1.2f;
     public TextMeshProUGUI textBox;
+
+    private void Start()
+    {
+        SpeakerDictionary.RegisterCharacter(this);
+    }
 }

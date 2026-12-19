@@ -6,7 +6,6 @@ using UnityEngine.Events;
 
 public class DialogueController : MonoBehaviour
 {
-    private TextMeshProUGUI dialogueBox;
     private float characterTime;
     private float hangTime;
     private TextMeshProUGUI textBox;
@@ -16,19 +15,11 @@ public class DialogueController : MonoBehaviour
 
     public event UnityAction LineComplete;
 
-    public DialogueController(TextMeshProUGUI dialogueBox, float characterTime = 0.08f, float hangTime = 1.2f)
+    public void Init(CharacterDialogueSpecifics cds)
     {
-        this.dialogueBox = dialogueBox;
-        this.characterTime = characterTime;
-        this.hangTime = hangTime;
-        Reset();
-    }
-
-    public DialogueController(CharacterDialogueSpecifics cds)
-    {
-        dialogueBox = cds.textBox;
+        textBox = cds.textBox;
         characterTime = cds.characterTime;
-        hangTime = cds.dialogueEndHangTime;
+        hangTime = cds.hangTime;
         Reset();
     }
 
