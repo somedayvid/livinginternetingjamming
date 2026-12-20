@@ -7,13 +7,14 @@ public class DialogueQueue : MonoBehaviour
 {
     private List<StringSpeaker> spek;
 
-    public void AddDialogueToQueue(DialogueChain dc)
+    public DialogueQueue Init(DialogueChain dc)
     {
         spek = new List<StringSpeaker>();
-        for(int i = 0; i < dc.speakerDialogue.Count; i++)
+        for (int i = 0; i < dc.speakerDialogue.Count; i++)
         {
             spek.Add(new StringSpeaker(dc.speakerList[i], dc.speakerDialogue[i]));
         }
+        return this;
     }
 
     public StringSpeaker DequeueStringSpeaker()

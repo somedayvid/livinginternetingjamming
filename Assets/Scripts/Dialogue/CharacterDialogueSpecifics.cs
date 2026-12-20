@@ -8,8 +8,13 @@ public class CharacterDialogueSpecifics : MonoBehaviour
     public float hangTime = 1.2f;
     public TextMeshProUGUI textBox;
 
-    private void Start()
+    private void OnEnable()
     {
         SpeakerDictionary.RegisterCharacter(this);
+    }
+
+    private void OnDisable()
+    {
+        SpeakerDictionary.DeregisterCharacter(this);
     }
 }

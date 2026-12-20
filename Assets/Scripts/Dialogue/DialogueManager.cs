@@ -13,10 +13,11 @@ public enum Speaker
 
 public class DialogueManager : MonoBehaviour
 {
-    private DialogueQueue dq;
-    private Dictionary<Speaker, DialogueController> speakerDialoguePairs;
+    private List<Dictionary<Speaker, DialogueController>> speakerDialoguePairsList;
 
     public event UnityAction currentDialogueFinished;
+
+    private List<DialogueQueue> dqs;
 
     //TODO maybe theres a callback here
     private void OnEnable()
@@ -28,40 +29,47 @@ public class DialogueManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        dq = GetComponent<DialogueQueue>();
-
-        speakerDialoguePairs = new Dictionary<Speaker, DialogueController>();
+        dqs = new List<DialogueQueue>();
+        speakerDialoguePairsList = new List<Dictionary<Speaker, DialogueController>>();
     }
 
     private void CreateQueue(DialogueChain dc)
     {
-        dq.AddDialogueToQueue(dc);
+        DialogueQueue dq = transform.AddComponent<DialogueQueue>();
+        dqs.Add(dq.Init(dc));
+
+        speakerDialoguePairsList.Add(new Dictionary<Speaker, DialogueController>());
     }
 
     private void NextLine()
     {
-        foreach(Speaker speaker in speakerDialoguePairs.Keys)
+        if (dqs.Count > 1)
         {
-            speakerDialoguePairs[speaker].Reset();
+            EndDialogue();
+        }
+
+        foreach (Speaker speaker in speakerDialoguePairsList[0].Keys)
+        {
+            speakerDialoguePairsList[0][speaker].Reset();
         }
 
         StringSpeaker sp = null;
 
-        if (IsChainFinished(sp = dq.DequeueStringSpeaker())) 
+        if (IsChainFinished(sp = dqs[0].DequeueStringSpeaker())) 
         {
-            StartCoroutine("EndDialogue");
+            StartCoroutine("EndDialogue", 2.5f);
             return;
         }
 
-        if (!speakerDialoguePairs.ContainsKey(sp.SpeakerChar))
+        if (!speakerDialoguePairsList[0].ContainsKey(sp.SpeakerChar))
         {
             DialogueController c = transform.AddComponent<DialogueController>();
             c.Init(SpeakerDictionary.GetSpeaker(sp.SpeakerChar));
 
-            speakerDialoguePairs.Add(sp.SpeakerChar, c);
+            speakerDialoguePairsList[0].Add(sp.SpeakerChar, c);
             c.LineComplete += NextLine;
         }
-        speakerDialoguePairs[sp.SpeakerChar].UpdateLine(sp.Line);
+        speakerDialoguePairsList[0][sp.SpeakerChar].UpdateLine(sp.Line);
     }
 
     private bool IsChainFinished(StringSpeaker speaker)
@@ -70,14 +78,21 @@ public class DialogueManager : MonoBehaviour
         else return false;
     }
 
-    private IEnumerator EndDialogue()
+    private IEnumerator WaitToEndDialogue(float hangTime)
     {        
-        yield return new WaitForSeconds(2.5f);
-        foreach (Speaker speaker in speakerDialoguePairs.Keys)
+        yield return new WaitForSeconds(hangTime);
+        EndDialogue();
+    }
+
+    private void EndDialogue()
+    {
+        foreach (Speaker speaker in speakerDialoguePairsList[0].Keys)
         {
-            speakerDialoguePairs[speaker].Reset();
+            Destroy(speakerDialoguePairsList[0][speaker]);
         }
-        speakerDialoguePairs = new Dictionary<Speaker, DialogueController>();
+        speakerDialoguePairsList.RemoveAt(0);
+        Destroy(dqs[0]);
+        dqs.RemoveAt(0);
     }
 
     private void OnDisable()
