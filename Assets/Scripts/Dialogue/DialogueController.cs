@@ -23,7 +23,7 @@ public class DialogueController : MonoBehaviour
         Reset();
     }
 
-    private void Reset()
+    public void Reset()
     {
         charIndex = -1;
         currentLine = string.Empty;

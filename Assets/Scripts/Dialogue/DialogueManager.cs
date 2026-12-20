@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
+using System.Collections;
 
 public enum Speaker
 {
@@ -24,19 +25,29 @@ public class DialogueManager : MonoBehaviour
         dq = GetComponent<DialogueQueue>();
 
         EventBus.on_DialogueChainTriggered += CreateQueue;
+        EventBus.on_PlayerReachedDestination += NextLine;
         speakerDialoguePairs = new Dictionary<Speaker, DialogueController>();
     }
 
     private void CreateQueue(DialogueChain dc)
     {
         dq.AddDialogueToQueue(dc);
-        NextLine();
     }
 
     private void NextLine()
     {
+        foreach(Speaker speaker in speakerDialoguePairs.Keys)
+        {
+            speakerDialoguePairs[speaker].Reset();
+        }
+
         StringSpeaker sp = null;
-        if (IsChainFinished(sp = dq.DequeueStringSpeaker())) { EndDialogue(); return; }
+
+        if (IsChainFinished(sp = dq.DequeueStringSpeaker())) 
+        {
+            StartCoroutine("EndDialogue");
+            return;
+        }
 
         if (!speakerDialoguePairs.ContainsKey(sp.SpeakerChar))
         {
@@ -46,7 +57,6 @@ public class DialogueManager : MonoBehaviour
             speakerDialoguePairs.Add(sp.SpeakerChar, c);
             c.LineComplete += NextLine;
         }
-        print(speakerDialoguePairs[sp.SpeakerChar]);
         speakerDialoguePairs[sp.SpeakerChar].UpdateLine(sp.Line);
     }
 
@@ -56,9 +66,13 @@ public class DialogueManager : MonoBehaviour
         else return false;
     }
 
-    private void EndDialogue()
-    {
-        print("I ended");
+    private IEnumerator EndDialogue()
+    {        
+        yield return new WaitForSeconds(2.5f);
+        foreach (Speaker speaker in speakerDialoguePairs.Keys)
+        {
+            speakerDialoguePairs[speaker].Reset();
+        }
         speakerDialoguePairs = new Dictionary<Speaker, DialogueController>();
     }
 }

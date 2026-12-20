@@ -23,7 +23,7 @@ public static class EventBus
 
     public static void do_PlayerReachedDestination()
     {
-       // on_PlayerReachedDestination.Invoke();
+        on_PlayerReachedDestination.Invoke();
     }
 
     public static void do_GameWorldPortal(bool enterExit)
