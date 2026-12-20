@@ -31,6 +31,8 @@ public class EventFlagManager : MonoBehaviour
                 EventBus.do_ReadySceneTransition(1);
                 break;
         }
+
+        current = EventFlag.NONE;
     }
 
     private void OnDisable()
