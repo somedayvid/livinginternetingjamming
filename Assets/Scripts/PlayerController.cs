@@ -14,7 +14,7 @@ public class PlayerController : MonoBehaviour
 
     private bool hasInteraction = false;
 
-    void Awake()
+    void Start()
     {
         pac = GetComponent<PlayerAnimationController>();
 		agent = GetComponent<NavMeshAgent>();
@@ -47,5 +47,10 @@ public class PlayerController : MonoBehaviour
         pac.ParameterTrigger("walking", true);
         if (agent.transform.position.x - agent.destination.x < 0) { sprite.flipX = true; }
         else sprite.flipX = false;
+    }
+
+    private void OnDisable()
+    {
+        EventBus.on_MoveToPosition -= PlayerMove;
     }
 }

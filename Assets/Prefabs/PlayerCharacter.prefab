@@ -494,6 +494,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   sprite: {fileID: 6312976608526382586}
+  textboxRect: {fileID: 7716182832715878550}
+  textBoxAnchor: {fileID: 8344949064578070402}
 --- !u!114 &2057929648966346191
 MonoBehaviour:
   m_ObjectHideFlags: 0
