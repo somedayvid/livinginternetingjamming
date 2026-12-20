@@ -523,7 +523,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractionObject
   interactEvent: 1
   lookChain: {fileID: 11400000, guid: 406be915c1beebc47a3df74e43a67785, type: 2}
-  interactChain: {fileID: 11400000, guid: 4e260c54ba3ea1f48a2388ebe4001bf4, type: 2}
+  interactChain: {fileID: 11400000, guid: a2317bb34998f8e40bf7fc397f09f23a, type: 2}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1463,6 +1463,10 @@ PrefabInstance:
       propertyPath: textBoxAnchor
       value: 
       objectReference: {fileID: 224110514}
+    - target: {fileID: 6269498661810285126, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7528607892063017440, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.86

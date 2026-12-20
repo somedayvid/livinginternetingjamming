@@ -530,6 +530,7 @@ GameObject:
   - component: {fileID: 1042053517}
   - component: {fileID: 1042053516}
   - component: {fileID: 1042053515}
+  - component: {fileID: 1042053519}
   m_Layer: 0
   m_Name: Receptionist
   m_TagString: Interactable
@@ -640,9 +641,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6018c762ca6424b4dbcafa4f79c70713, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionObject
-  lookDialogue: It's the receptionist.
-  interactDialogue: I can't do that.
   interactEvent: 0
+  lookChain: {fileID: 11400000, guid: 0060f3e76ac4e4b41a6a23f6e534492d, type: 2}
+  interactChain: {fileID: 11400000, guid: f5cf574b16a2718468206a3de037767d, type: 2}
 --- !u!60 &1042053518
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -695,6 +696,22 @@ PolygonCollider2D:
       - {x: 0.56470597, y: -1.1667496}
       - {x: 1.1933911, y: 1.5437706}
   m_UseDelaunayMesh: 1
+--- !u!114 &1042053519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042053513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51d6d7e0a6a81cf439fe351702f6fde0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterDialogueSpecifics
+  characterIdentifier: 2
+  characterTime: 0.08
+  hangTime: 1.2
+  textBox: {fileID: 793482607}
 --- !u!1 &1196570723
 GameObject:
   m_ObjectHideFlags: 0
