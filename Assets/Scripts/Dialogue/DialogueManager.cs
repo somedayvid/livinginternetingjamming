@@ -17,15 +17,19 @@ public class DialogueManager : MonoBehaviour
     private Dictionary<Speaker, DialogueController> speakerDialoguePairs;
 
     public event UnityAction currentDialogueFinished;
+
     //TODO maybe theres a callback here
+    private void OnEnable()
+    {
+        EventBus.on_DialogueChainTriggered += CreateQueue;
+        EventBus.on_PlayerReachedDestination += NextLine;
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         dq = GetComponent<DialogueQueue>();
 
-        EventBus.on_DialogueChainTriggered += CreateQueue;
-        EventBus.on_PlayerReachedDestination += NextLine;
         speakerDialoguePairs = new Dictionary<Speaker, DialogueController>();
     }
 
@@ -74,5 +78,11 @@ public class DialogueManager : MonoBehaviour
             speakerDialoguePairs[speaker].Reset();
         }
         speakerDialoguePairs = new Dictionary<Speaker, DialogueController>();
+    }
+
+    private void OnDisable()
+    {
+        EventBus.on_DialogueChainTriggered -= CreateQueue;
+        EventBus.on_PlayerReachedDestination -= NextLine;
     }
 }

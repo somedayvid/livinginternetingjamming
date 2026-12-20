@@ -58,6 +58,4 @@ public static class EventBus
     {
         on_TriggerSceneTransition.Invoke();
     }
-
-
 }

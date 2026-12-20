@@ -9,7 +9,8 @@ public enum EventFlag
 public class EventFlagManager : MonoBehaviour
 {
     private EventFlag current = EventFlag.NONE;
-    private void Awake()
+
+    private void OnEnable()
     {
         EventBus.on_EventTriggered += AssignCurrentFlag;
         EventBus.on_PlayerReachedDestination += ProcessEvent;
@@ -30,5 +31,11 @@ public class EventFlagManager : MonoBehaviour
                 EventBus.do_ReadySceneTransition(1);
                 break;
         }
+    }
+
+    private void OnDisable()
+    {
+        EventBus.on_EventTriggered -= AssignCurrentFlag;
+        EventBus.on_PlayerReachedDestination -= ProcessEvent;
     }
 }

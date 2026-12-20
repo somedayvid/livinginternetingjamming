@@ -14,14 +14,17 @@ public class PlayerController : MonoBehaviour
 
     private bool hasInteraction = false;
 
+    private void OnEnable()
+    {
+        EventBus.on_MoveToPosition += PlayerMove;
+    }
+
     void Start()
     {
         pac = GetComponent<PlayerAnimationController>();
 		agent = GetComponent<NavMeshAgent>();
 		agent.updateRotation = false;
         agent.updateUpAxis = false;
-
-        EventBus.on_MoveToPosition += PlayerMove;
 	}
 
     // Update is called once per frame

@@ -14,13 +14,17 @@ public class PlayerAnimationController : MonoBehaviour
     private const float zPlaneOffset = 5.0f;
     private bool waitingOnAnim = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    private void OnEnable()
+    {
+        EventBus.on_ReadySceneTransition += PlayTeleportAnimation;
+    }
+
     void Start()
     {
         Transform t = transform.Find("Sprite");
         anim = t.GetComponent<Animator>();
         sr = t.GetComponent<SpriteRenderer>();        
-
-        EventBus.on_ReadySceneTransition += PlayTeleportAnimation;
     }
 
     private void Update()
@@ -52,5 +56,10 @@ public class PlayerAnimationController : MonoBehaviour
     {
         anim.SetTrigger("teleport");
         waitingOnAnim = true;
+    }
+
+    private void OnDisable()
+    {
+        EventBus.on_ReadySceneTransition -= PlayTeleportAnimation;
     }
 }
