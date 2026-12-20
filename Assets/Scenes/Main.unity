@@ -1451,8 +1451,36 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 224110514}
     - target: {fileID: 6269498661810285126, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6269498661810285126, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 6269498661810285126, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6269498661810285126, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6269498661810285126, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6269498661810285126, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 6269498661810285126, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
       propertyPath: m_HorizontalAlignment
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6269498661810285126, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7528607892063017440, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
       propertyPath: m_LocalPosition.x

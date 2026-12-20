@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: 40bf6f38c3a5d3b4ebdf956e325d8da2
+guid: 0760fd5c15ad4604f85e20506e888505
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1414433494340932581
-    second: spritesheet(2)_0
-  - first:
-      213: -9059005858396596939
-    second: spritesheet(2)_1
+      213: -1144559231968115075
+    second: skul_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -112,17 +109,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: spritesheet(2)_0
+      name: skul_0
       rect:
         serializedVersion: 2
-        x: 287
-        y: 61
-        width: 188
-        height: 455
+        x: 12
+        y: 12
+        width: 68
+        height: 82
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -131,30 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b1ce46b1b3cee5ce0800000000000000
-      internalID: -1414433494340932581
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spritesheet(2)_1
-      rect:
-        serializedVersion: 2
-        x: 1105
-        y: 67
-        width: 188
-        height: 455
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 53596102b22f74280800000000000000
-      internalID: -9059005858396596939
+      spriteID: d7685225175bd10f0800000000000000
+      internalID: -1144559231968115075
       vertices: []
       indices: 
       edges: []
@@ -173,8 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      spritesheet(2)_0: -1414433494340932581
-      spritesheet(2)_1: -9059005858396596939
+      skul_0: -1144559231968115075
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

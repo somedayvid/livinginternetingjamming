@@ -18,6 +18,7 @@ public class PlayerAnimationController : MonoBehaviour
     private void OnEnable()
     {
         EventBus.on_ReadySceneTransition += PlayTeleportAnimation;
+        //EventBus.on_play
     }
 
     void Start()

@@ -1,16 +1,16 @@
 fileFormatVersion: 2
-guid: 5bdc3dd93ed5cde448be113c93be685f
+guid: f52bc93c58718ef4e8c8296b5122cdba
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7057775101504571011
-    second: player_talk_loop_0
+      213: 8020143640844766479
+    second: spritesheet_0
   - first:
-      213: -2819593692060011661
-    second: player_talk_loop_1
+      213: -6251682230944352461
+    second: spritesheet_1
   - first:
-      213: -6998734696661691847
-    second: player_talk_loop_2
+      213: -1259408508766424310
+    second: spritesheet_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -57,7 +57,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 60
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -115,11 +115,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: player_talk_loop_0
+      name: spritesheet_0
       rect:
         serializedVersion: 2
         x: 287
@@ -134,14 +147,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d79393a50febd0e90800000000000000
-      internalID: -7057775101504571011
+      spriteID: f0d092816264d4f60800000000000000
+      internalID: 8020143640844766479
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: player_talk_loop_1
+      name: spritesheet_1
       rect:
         serializedVersion: 2
         x: 1087
@@ -156,14 +169,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 373b4d5d97aced8d0800000000000000
-      internalID: -2819593692060011661
+      spriteID: 337b0ff32209d39a0800000000000000
+      internalID: -6251682230944352461
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: player_talk_loop_2
+      name: spritesheet_2
       rect:
         serializedVersion: 2
         x: 1887
@@ -178,8 +191,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9325740dfdf7fde90800000000000000
-      internalID: -6998734696661691847
+      spriteID: a037fd742aea58ee0800000000000000
+      internalID: -1259408508766424310
       vertices: []
       indices: 
       edges: []
@@ -198,9 +211,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      player_talk_loop_0: -7057775101504571011
-      player_talk_loop_1: -2819593692060011661
-      player_talk_loop_2: -6998734696661691847
+      spritesheet_0: 8020143640844766479
+      spritesheet_1: -6251682230944352461
+      spritesheet_2: -1259408508766424310
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

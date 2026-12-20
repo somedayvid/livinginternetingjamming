@@ -21,11 +21,15 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: -1414433494340932581, guid: 40bf6f38c3a5d3b4ebdf956e325d8da2, type: 3}
-    - time: 0.2
-      value: {fileID: -9059005858396596939, guid: 40bf6f38c3a5d3b4ebdf956e325d8da2, type: 3}
-    - time: 0.38333333
-      value: {fileID: -1414433494340932581, guid: 40bf6f38c3a5d3b4ebdf956e325d8da2, type: 3}
+      value: {fileID: -1259408508766424310, guid: f52bc93c58718ef4e8c8296b5122cdba, type: 3}
+    - time: 0.11666667
+      value: {fileID: 8020143640844766479, guid: f52bc93c58718ef4e8c8296b5122cdba, type: 3}
+    - time: 0.23333333
+      value: {fileID: -1259408508766424310, guid: f52bc93c58718ef4e8c8296b5122cdba, type: 3}
+    - time: 0.31666666
+      value: {fileID: -6251682230944352461, guid: f52bc93c58718ef4e8c8296b5122cdba, type: 3}
+    - time: 0.43333334
+      value: {fileID: -1259408508766424310, guid: f52bc93c58718ef4e8c8296b5122cdba, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -48,15 +52,17 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: -1414433494340932581, guid: 40bf6f38c3a5d3b4ebdf956e325d8da2, type: 3}
-    - {fileID: -9059005858396596939, guid: 40bf6f38c3a5d3b4ebdf956e325d8da2, type: 3}
-    - {fileID: -1414433494340932581, guid: 40bf6f38c3a5d3b4ebdf956e325d8da2, type: 3}
+    - {fileID: -1259408508766424310, guid: f52bc93c58718ef4e8c8296b5122cdba, type: 3}
+    - {fileID: 8020143640844766479, guid: f52bc93c58718ef4e8c8296b5122cdba, type: 3}
+    - {fileID: -1259408508766424310, guid: f52bc93c58718ef4e8c8296b5122cdba, type: 3}
+    - {fileID: -6251682230944352461, guid: f52bc93c58718ef4e8c8296b5122cdba, type: 3}
+    - {fileID: -1259408508766424310, guid: f52bc93c58718ef4e8c8296b5122cdba, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.4
+    m_StopTime: 0.45000002
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0

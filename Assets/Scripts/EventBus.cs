@@ -11,6 +11,7 @@ public static class EventBus
     public static event UnityAction on_TriggerSceneTransition;
     public static event UnityAction<DialogueChain> on_DialogueChainTriggered;
     public static event UnityAction<Vector3, bool> on_MoveToPosition;
+    //public static event UnityAction<bool> on_
 
     /// <summary>
     /// Triggers a dialogue sequence 
@@ -37,6 +38,11 @@ public static class EventBus
     public static void do_PlayerReachedDestination()
     {
         on_PlayerReachedDestination.Invoke();
+    }
+
+    public static void do_PlayerAnimation()
+    {
+
     }
 
     public static void do_GameWorldPortal(bool enterExit)
