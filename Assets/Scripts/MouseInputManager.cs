@@ -1,6 +1,8 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.U2D;
 
 //TODO i need to also make sure that one action is being taken at a time? or like it will start it and then override it?
 //whatever sam and max does is probably fine, so ill take a look at it again td.
@@ -22,23 +24,22 @@ public class MouseInputManager : MonoBehaviour
     {            
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         Collider2D hit = Physics2D.OverlapPoint(mousePos);
-
-        if(hit != null)
+        
+        if (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.rightButton.wasPressedThisFrame)
         {
-            //atm it will hit eveyrthing which is fine, bc it doesnt overly negatively
-            //affect performance
-
-            if(hit.gameObject.tag == "Interactable")
+            if (hit != null && hit?.gameObject.tag == "Interactable")
             {
-                print(hit.name);
+                EventBus.do_MoveToPosition(
+                    Camera.main.ScreenToWorldPoint(
+                        Mouse.current.position.ReadValue()),
+                    true);
 
-                Cursor.SetCursor(hoveringMouseCursor, Vector2.zero, CursorMode.Auto);
                 InteractionObject obj = null;
                 try
                 {
                     obj = hit.GetComponent<InteractionObject>();
                 }
-                catch(Exception e)
+                catch (Exception e)
                 {
                     print(e);
                 }
@@ -52,7 +53,30 @@ public class MouseInputManager : MonoBehaviour
                     obj.Interact();
                 }
             }
+            else
+            {
+                EventBus.do_MoveToPosition(
+                    Camera.main.ScreenToWorldPoint(
+                        Mouse.current.position.ReadValue()),
+                    false);
+            }
+        }
+
+        if (hit != null)
+        {
+            //atm it will hit eveyrthing which is fine, bc it doesnt overly negatively
+            //affect performance
+
+            if(hit.gameObject.tag == "Interactable")
+            {
+                Cursor.SetCursor(hoveringMouseCursor, Vector2.zero, CursorMode.Auto);
+            }
             else Cursor.SetCursor(defaultMouseCursor, Vector2.zero, CursorMode.Auto);
         }
+    }
+
+    private void ChangeMouse()
+    {
+
     }
 }

@@ -522,8 +522,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionObject
   interactEvent: 1
-  lookChain: {fileID: 0}
-  interactChain: {fileID: 11400000, guid: bba3b46248190e0448cf0e89597f8395, type: 2}
+  lookChain: {fileID: 11400000, guid: 406be915c1beebc47a3df74e43a67785, type: 2}
+  interactChain: {fileID: 11400000, guid: 4e260c54ba3ea1f48a2388ebe4001bf4, type: 2}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -714,7 +714,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &930943928
 Transform:
   m_ObjectHideFlags: 0
@@ -743,8 +743,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionObject
   interactEvent: 0
-  lookChain: {fileID: 0}
-  interactChain: {fileID: 0}
+  lookChain: {fileID: 11400000, guid: 743703f4e75a16946bfbea9a18881cc0, type: 2}
+  interactChain: {fileID: 11400000, guid: 4e260c54ba3ea1f48a2388ebe4001bf4, type: 2}
 --- !u!60 &930943930
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -1357,7 +1357,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2063925047
 Transform:
   m_ObjectHideFlags: 0
@@ -1386,8 +1386,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionObject
   interactEvent: 0
-  lookChain: {fileID: 0}
-  interactChain: {fileID: 0}
+  lookChain: {fileID: 11400000, guid: b9733df67ff069b44b4419bf35c04df9, type: 2}
+  interactChain: {fileID: 11400000, guid: 4e260c54ba3ea1f48a2388ebe4001bf4, type: 2}
 --- !u!60 &2063925049
 PolygonCollider2D:
   m_ObjectHideFlags: 0

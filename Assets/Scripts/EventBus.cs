@@ -10,17 +10,30 @@ public static class EventBus
     public static event UnityAction<int> on_ReadySceneTransition;
     public static event UnityAction on_TriggerSceneTransition;
     public static event UnityAction<DialogueChain> on_DialogueChainTriggered;
+    public static event UnityAction<Vector3, bool> on_MoveToPosition;
 
-    public static void do_UpdatePlayerDialogue(string text)
-    {
-        on_UpdatePlayerDialogue.Invoke(text);
-    }
-
+    /// <summary>
+    /// Triggers a dialogue sequence 
+    /// </summary>
+    /// <param name="dc">The chain of dialogue to playthrough</param>
     public static void do_DialogueChainTriggered(DialogueChain dc)
     {
         on_DialogueChainTriggered.Invoke(dc);
     }
 
+    /// <summary>
+    /// Moves the player to the clicked position. Also triggers interaction if
+    /// an interaction is being clicked on
+    /// </summary>
+    public static void do_MoveToPosition(Vector3 seekPosition, bool hasInteraction)
+    {
+        on_MoveToPosition.Invoke(seekPosition, hasInteraction);
+    }
+
+    /// <summary>
+    /// When the player has clicked on an object or NPC with an interaction
+    /// this is allowed to be invoked to activate the dialogue chain
+    /// </summary>
     public static void do_PlayerReachedDestination()
     {
         on_PlayerReachedDestination.Invoke();

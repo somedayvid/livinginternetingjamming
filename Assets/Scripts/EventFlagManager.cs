@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public enum EventFlag
@@ -7,14 +8,21 @@ public enum EventFlag
 }
 public class EventFlagManager : MonoBehaviour
 {
+    private EventFlag current = EventFlag.NONE;
     private void Awake()
     {
-        EventBus.on_EventTriggered += ProcessEvent;
+        EventBus.on_EventTriggered += AssignCurrentFlag;
+        EventBus.on_PlayerReachedDestination += ProcessEvent;
     }
 
-    private void ProcessEvent(EventFlag flag)
+    private void AssignCurrentFlag(EventFlag flag)
     {
-        switch (flag)
+        current = flag;
+    }
+
+    private void ProcessEvent()
+    {
+        switch (current)
         {
             case EventFlag.NONE:
                 break;

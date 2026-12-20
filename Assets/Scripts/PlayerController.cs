@@ -12,12 +12,16 @@ public class PlayerController : MonoBehaviour
     public RectTransform textboxRect;
     public Transform textBoxAnchor;
 
+    private bool hasInteraction = false;
+
     void Awake()
     {
         pac = GetComponent<PlayerAnimationController>();
 		agent = GetComponent<NavMeshAgent>();
 		agent.updateRotation = false;
         agent.updateUpAxis = false;
+
+        EventBus.on_MoveToPosition += PlayerMove;
 	}
 
     // Update is called once per frame
@@ -30,18 +34,18 @@ public class PlayerController : MonoBehaviour
         {
             destinationReached = true;
             pac.ParameterTrigger("walking", false);
-            EventBus.do_PlayerReachedDestination();
+            if (hasInteraction) { EventBus.do_PlayerReachedDestination(); }
         }
+    }
 
-        if (Mouse.current.leftButton.wasPressedThisFrame || Mouse.current.rightButton.wasPressedThisFrame)
-        {
-            Vector3 target = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-            target.z = 0;
-            agent.destination = target;
-            destinationReached = false;
-            pac.ParameterTrigger("walking", true);
-            if (agent.transform.position.x - agent.destination.x < 0){ sprite.flipX = true; }
-            else sprite.flipX = false;
-        }
+    private void PlayerMove(Vector3 seekPos, bool hasInteraction)
+    {
+        this.hasInteraction = hasInteraction;
+        seekPos.z = 0;
+        agent.destination = seekPos;
+        destinationReached = false;
+        pac.ParameterTrigger("walking", true);
+        if (agent.transform.position.x - agent.destination.x < 0) { sprite.flipX = true; }
+        else sprite.flipX = false;
     }
 }
