@@ -17,9 +17,12 @@ public static class SpeakerDictionary
     }
 
     //TODO have to deregister all potential speakers on scene transition and then reassign them at the start of the scene
-    public static void DeregisterCharacter(Speaker speaker)
+    public static void DeregisterCharacter(CharacterDialogueSpecifics cds)
     {
-
+        if (speakerSpecificPairs.ContainsKey(cds.characterIdentifier))
+        {
+            speakerSpecificPairs.Remove(cds.characterIdentifier);
+        }
     }
 
     public static CharacterDialogueSpecifics GetSpeaker(Speaker speaker)
