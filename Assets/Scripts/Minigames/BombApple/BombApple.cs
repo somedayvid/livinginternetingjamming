@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class BombApple : MonoBehaviour
 {
     public GameObject progressBar;
-    public GameObject peeler;
+    public Peeler peeler;
 
     public GameObject peeledPart;
     public Transform canvas;
@@ -12,7 +12,9 @@ public class BombApple : MonoBehaviour
     private GameObject currentPeeledPart = null;
 
     public float timeToPeel = 10.0f;
-    public float maxWidth = 290.0f;
+    public float maxWidth = 8.0f;
+
+    public GameObject loseScreen;
 
     [SerializeField] private float boundaryLimit;
 
@@ -29,6 +31,7 @@ public class BombApple : MonoBehaviour
     private void Start()
     {
         amtPerSecond = maxWidth/timeToPeel;
+        peeler.skullCollided.AddListener(Lose);
     }
 
     void Update()
@@ -52,13 +55,13 @@ public class BombApple : MonoBehaviour
         //{
         //    if (currentPeeledPart == null)
         //    {
-        //        currentPeeledPart = Instantiate(peeledPart, canvas, false).GetComponent<RectTransform>();
+        //        currentPeeledPart = Instantiate(peeledPart, canvas, false);
         //        currentPeeledPart.anchoredPosition = peeler.anchoredPosition;
-        //        if(direction == -1)
+        //        if (direction == -1)
         //        {
         //            currentPeeledPart.pivot = new Vector2(1.0f, 0.5f);
         //        }
-        //        else { currentPeeledPart.pivot = new Vector2(0.0f, 0.5f);  }
+        //        else { currentPeeledPart.pivot = new Vector2(0.0f, 0.5f); }
         //    }
 
         //    currentPeeledPart.sizeDelta += new Vector2(Time.deltaTime * amtPerSecond, 0);
@@ -69,7 +72,10 @@ public class BombApple : MonoBehaviour
         //{
         //    currentPeeledPart = null;
         //}
+    }
 
-
+    private void Lose()
+    {
+        loseScreen.SetActive(true);   
     }
 }
