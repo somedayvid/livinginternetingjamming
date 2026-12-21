@@ -1,3 +1,4 @@
+using System.Threading.Tasks.Dataflow;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,11 +6,12 @@ public class BombApple : MonoBehaviour
 {
     public GameObject progressBar;
     public Peeler peeler;
-
     public GameObject peeledPart;
+    public Transform peeledParent;
     public Transform canvas;
-
-    private GameObject currentPeeledPart = null;
+    private SpriteRenderer currentPeeledPart = null;
+    
+    private float totalPeeledLength = 0;
 
     public float timeToPeel = 10.0f;
     public float maxWidth = 8.0f;
@@ -20,7 +22,7 @@ public class BombApple : MonoBehaviour
 
     private float amtPerSecond;
 
-    public int direction = 1;
+    private int direction = 1;
 
     public int applesPeeled = 0;
 
@@ -42,40 +44,47 @@ public class BombApple : MonoBehaviour
             return;
         }
 
-        Vector3 peelerPos = peeler.transform.position;
-        peeler.transform.position = new Vector2(peelerPos.x + Time.deltaTime * amtPerSecond * direction, peelerPos.y);
+        Vector3 peelerPos = currentPeeledPart.transform.position;
+        peelerPos.transform.position = new Vector2(peelerPos.x + Time.deltaTime * amtPerSecond * direction, 0);
+
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            GameObject newpp = Instantiate(peeledPart, peeledParent, false);
+            newpp.transform.position = peeler.transform.position;
+            currentPeeledPart = newpp.GetComponent<SpriteRenderer>();
+        }
+
+        if(currentPeeledPart != null)
+        {
+            currentPeeledPart.size += new Vector2(Time.deltaTime * amtPerSecond * direction, 0);
+
+            if (Mouse.current.leftButton.wasReleasedThisFrame)
+            {
+                CheckWin(currentPeeledPart.size.x);
+                currentPeeledPart = null;
+            }
+        }
 
         //turns the peeler around
         if (peeler.transform.position.x > boundaryLimit || peeler.transform.position.x < -boundaryLimit)
         {
             direction *= -1;
+            CheckWin(currentPeeledPart.size.x);
+            currentPeeledPart = null;
         }
-
-        //if (Mouse.current.leftButton.isPressed)
-        //{
-        //    if (currentPeeledPart == null)
-        //    {
-        //        currentPeeledPart = Instantiate(peeledPart, canvas, false);
-        //        currentPeeledPart.anchoredPosition = peeler.anchoredPosition;
-        //        if (direction == -1)
-        //        {
-        //            currentPeeledPart.pivot = new Vector2(1.0f, 0.5f);
-        //        }
-        //        else { currentPeeledPart.pivot = new Vector2(0.0f, 0.5f); }
-        //    }
-
-        //    currentPeeledPart.sizeDelta += new Vector2(Time.deltaTime * amtPerSecond, 0);
-        //}
-
-        ////cancels if released   
-        //if (Mouse.current.leftButton.wasReleasedThisFrame)
-        //{
-        //    currentPeeledPart = null;
-        //}
     }
 
     private void Lose()
     {
         loseScreen.SetActive(true);   
+    }
+
+    private void CheckWin(float addedLength)
+    {
+        if(totalPeeledLength += addedLength > maxWidth - 0.25f)
+        {
+            print("win!!!");
+        }
+        else print("Not quite yet...");
     }
 }
