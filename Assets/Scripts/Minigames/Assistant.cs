@@ -1,22 +1,30 @@
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class Assistant : MonoBehaviour
 { 
-    void Update()
+    private enum GameStates
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
-        {
-
-        }
-        else if (Mouse.current.rightButton.wasPressedThisFrame)
-        {
-
-        }
+        AnimIn,
+        Play,
+        AnimOut,
     }
 
-    private void SelectArticle()
+    public List<ArticleObject> possibleArticles;
+
+    private int total;
+
+    void Update()
     {
+
+    }
+
+    private void SelectArticles()
+    {
+        ArticleObject hold = possibleArticles[Random.Range(0, possibleArticles.Count)];
+        total += hold.value;
 
     }
 }

@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 7908011984833987419}
   - component: {fileID: 4205262701065935174}
   - component: {fileID: 8511932106022643106}
-  - component: {fileID: 2413744408194555008}
   m_Layer: 0
   m_Name: Skull
   m_TagString: Skull
@@ -102,7 +101,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5268269909029705450}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -168,18 +167,3 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &2413744408194555008
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5268269909029705450}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4a1eadffec3b2e4bb89759131840303, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Skull
-  TimedOut:
-    m_PersistentCalls:
-      m_Calls: []

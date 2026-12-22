@@ -33,7 +33,9 @@ public class PlayerController : MonoBehaviour
         textboxRect.position = Camera.main.WorldToScreenPoint(textBoxAnchor.position);
 
         if (destinationReached){}
-        else if(agent.remainingDistance < 0.1f)
+        else if(!agent.pathPending &&
+             agent.hasPath &&
+             agent.remainingDistance < 0.1f)
         {
             destinationReached = true;
             pac.ParameterTrigger("walking", false);

@@ -2,96 +2,125 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using System.Collections;
 
 public class BombApple : MonoBehaviour
 {
-    private SpriteRenderer currentPeeledPart;
-    public GameObject progressBar;
-    public GameObject loseScreen;
-    public GameObject peeledPart;
-    public Transform peeledParent;
-    public Transform canvas;
-    public Peeler peeler;
+    public SpriteRenderer sr;
+    public BoxCollider2D bc;
+    public GameObject environment;
+    public GameObject canvas;
 
-    private float direction = 1.0f;
-    private float amtPerSecond;
-    public float timeToPeel = 10.0f;
+    public Sprite uppeeler;
+    public Sprite downpeeler;
 
-    public float maxWidth = 8.0f;
+    private float acceleration = 0.5f;
+    private float deceleration = 0.2f;
+    private float velocity = 0.0f;
+    private float maxVelocity = 4.0f;
 
-    private float totalPeeledLength = 0;
-    public int applesPeeled = 0;
-    private bool canPeel = true;
+    private bool heldDown = false;
+    private bool started = false;
+
+    public GameObject skull;
+    List<GameObject> skulls = new List<GameObject>();
 
     private void Start()
     {
-        amtPerSecond = maxWidth/timeToPeel;
-        peeler.skullCollided.AddListener(CheckLose);
-        peeler.peeledPartCollided.AddListener(EnteredPeeledPart);
-        peeler.leftPeeledPart.AddListener(LeftPeeledpart);
+        sr = GetComponent<SpriteRenderer>();
+        bc = GetComponent<BoxCollider2D>();
 
-        SideToSideSweeper peelerSweeper = peeler.GetComponent<SideToSideSweeper>();
-        peelerSweeper.changedSides.AddListener(PeelerChangedSides);
-        peelerSweeper.ManualSetSpeed(amtPerSecond);
+        StartCoroutine("SpawnSkull");
     }
 
-    void Update()
+    private void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame && canPeel)
+        if (!started)
         {
-            GameObject newpp = Instantiate(peeledPart, peeledParent, false);
-            newpp.transform.position = peeler.transform.position;
-            currentPeeledPart = newpp.GetComponent<SpriteRenderer>();
+            if (Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                started = true;
+                heldDown = true;
+            }
+            return;
         }
 
-        if(currentPeeledPart != null)
+        if (Mouse.current.leftButton.wasPressedThisFrame)
         {
-            currentPeeledPart.size += new Vector2(Time.deltaTime * amtPerSecond * direction, 0);
+            heldDown = true;
+        }
+        else if(Mouse.current.leftButton.wasReleasedThisFrame)
+        {
+            heldDown = false;
+        }
 
-            if (Mouse.current.leftButton.wasReleasedThisFrame)
+        if (heldDown)
+        {
+            bc.enabled = true;
+            sr.sprite = downpeeler;
+            velocity = Mathf.Clamp(velocity + acceleration * Time.deltaTime, 0.0f, maxVelocity);
+        }
+        else
+        {
+            bc.enabled = false;
+            sr.sprite = uppeeler;
+            velocity = Mathf.Clamp(velocity - deceleration * Time.deltaTime, 0.0f, maxVelocity);
+        }
+
+        environment.transform.position = new Vector3(environment.transform.position.x - Time.deltaTime * velocity, 0);
+
+        if(environment.transform.position.x <= -12.75f)
+        {
+            environment.transform.position = new Vector3(12.75f, 0, 0);
+        }
+
+        MoveSkulls();
+    }
+
+    private IEnumerator SpawnSkull()
+    {
+        yield return new WaitForSeconds(2.0f);
+        GameObject thing = Instantiate(skull);
+        thing.transform.position = new Vector3(Random.Range(15.0f, 30f), -0.5f);
+        skulls.Add(thing);
+        StartCoroutine("SpawnSkull");
+    }
+
+    List<GameObject> deleteList = new List<GameObject>();
+
+    private void MoveSkulls()
+    {
+        foreach(GameObject s in skulls)
+        {
+            s.transform.position = new Vector3(s.transform.position.x - Time.deltaTime * velocity, 0);
+            if(s.transform.position.x <= -13)
             {
-                CheckWin();
+                deleteList.Add(s);
             }
         }
-    }
 
-    private void CheckLose()
-    {
-        if(currentPeeledPart != null)
+        foreach(GameObject s in deleteList)
         {
-            loseScreen.SetActive(true);
+            skulls.RemoveAt(skulls.IndexOf(s));
+        }
+
+        foreach(GameObject s in deleteList)
+        {
+            Destroy(s);
+        }
+        deleteList = new List<GameObject>();
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.tag == "Skull")
+        {
+            Lose();
         }
     }
 
-    private void EnteredPeeledPart()
+    private void Lose()
     {
-        canPeel = false;
-        CheckWin();
-    }
-
-    private void LeftPeeledpart()
-    {
-        canPeel = true;
-    }
-
-    private void PeelerChangedSides()
-    {
-        direction *= -1;
-        CheckWin();
-    }
-
-    private void CheckWin()
-    {
-        if(currentPeeledPart != null)
-        { 
-            totalPeeledLength += Mathf.Abs(currentPeeledPart.size.x);
-
-            if (totalPeeledLength > maxWidth - maxWidth/20)
-            {
-                print("win!!!");
-            }
-            else print("Not quite yet...");
-            currentPeeledPart = null;
-        }
+        canvas.SetActive(true);
     }
 }
