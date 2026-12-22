@@ -1,2 +1,15 @@
 fileFormatVersion: 2
 guid: 6018c762ca6424b4dbcafa4f79c70713
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - lookChain: {instanceID: 0}
+  - interactChain: {instanceID: 0}
+  - default_interactChain: {fileID: 11400000, guid: 4e260c54ba3ea1f48a2388ebe4001bf4, type: 2}
+  - default_lookChain: {fileID: 11400000, guid: 5c96c2a4326ae174299b51f965b430c1, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

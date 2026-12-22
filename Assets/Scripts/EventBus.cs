@@ -7,7 +7,7 @@ public static class EventBus
     public static event UnityAction on_PlayerReachedDestination;
     public static event UnityAction<bool> on_GameWorldPortal;
     public static event UnityAction<EventFlag> on_EventTriggered;
-    public static event UnityAction<int> on_ReadySceneTransition;
+    public static event UnityAction<int, EventFlag> on_ReadySceneTransition;
     public static event UnityAction on_TriggerSceneTransition;
     public static event UnityAction<DialogueChain> on_DialogueChainTriggered;
     public static event UnityAction<Vector3, bool> on_MoveToPosition;
@@ -55,9 +55,9 @@ public static class EventBus
         on_EventTriggered.Invoke(flag);
     }
 
-    public static void do_ReadySceneTransition(int index)
+    public static void do_ReadySceneTransition(int index, EventFlag ef)
     {
-        on_ReadySceneTransition.Invoke(index);
+        on_ReadySceneTransition.Invoke(index, ef);
     }
 
     public static void do_TriggerSceneTransition()

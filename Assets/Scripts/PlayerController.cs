@@ -30,7 +30,7 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        textboxRect.position = Camera.main.WorldToScreenPoint(textBoxAnchor.position);
+        //textboxRect.position = Camera.main.WorldToScreenPoint(textBoxAnchor.position);
 
         if (destinationReached){}
         else if(!agent.pathPending &&

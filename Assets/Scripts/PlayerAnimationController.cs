@@ -53,7 +53,7 @@ public class PlayerAnimationController : MonoBehaviour
         anim.SetBool(name, type);
     }
 
-    public void PlayTeleportAnimation(int i)
+    public void PlayTeleportAnimation(int i, EventFlag ef)
     {
         anim.SetTrigger("teleport");
         waitingOnAnim = true;

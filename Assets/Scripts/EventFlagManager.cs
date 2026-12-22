@@ -5,6 +5,9 @@ public enum EventFlag
 {
     NONE,
     TO_HUB,
+    TO_BATHROOM_FROM_RECEPTION,
+    TO_RECEPTION_FROM_BATHROOM,
+    TO_CAT_FROM_RECEPTION,
 }
 public class EventFlagManager : MonoBehaviour
 {
@@ -28,7 +31,13 @@ public class EventFlagManager : MonoBehaviour
             case EventFlag.NONE:
                 break;
             case EventFlag.TO_HUB:
-                EventBus.do_ReadySceneTransition(1);
+                EventBus.do_ReadySceneTransition(1, current);
+                break;
+            case EventFlag.TO_CAT_FROM_RECEPTION:
+                EventBus.do_ReadySceneTransition(2, current);
+                break;
+            case EventFlag.TO_BATHROOM_FROM_RECEPTION:
+                EventBus.do_ReadySceneTransition(3, current);
                 break;
         }
 
