@@ -14,7 +14,7 @@ public class TransitionManager : MonoBehaviour
 
     void Start()
     {
-        transitionsAnimator = GetComponentInChildren<Animator>();
+        transitionsAnimator = transform.GetChild(0).GetComponent<Animator>();
         transitionsAnimator.gameObject.SetActive(false);
     }
 
