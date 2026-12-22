@@ -1,13 +1,19 @@
 fileFormatVersion: 2
-guid: d1198467e65dede4fa2f5ad1f640c282
+guid: 36187eda2149f444faefb7b438349eae
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -818631359703703954
-    second: spritesheet(4)_0
+      213: -5700187445601734813
+    second: Buff_Idle_Talk_0
   - first:
-      213: -2014799694378899751
-    second: spritesheet(4)_1
+      213: 3887503104001472960
+    second: Buff_Idle_Talk_1
+  - first:
+      213: -5788153199934554088
+    second: Buff_Idle_Talk_2
+  - first:
+      213: 2275127341201298727
+    second: Buff_Idle_Talk_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -114,24 +120,11 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WindowsStoreApps
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: spritesheet(4)_0
+      name: Buff_Idle_Talk_0
       rect:
         serializedVersion: 2
         x: 255
@@ -146,14 +139,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e6e9dda9d13a3a4f0800000000000000
-      internalID: -818631359703703954
+      spriteID: 36f64c718bdd4e0b0800000000000000
+      internalID: -5700187445601734813
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spritesheet(4)_1
+      name: Buff_Idle_Talk_1
       rect:
         serializedVersion: 2
         x: 1055
@@ -168,8 +161,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9d6eaf25a5ef904e0800000000000000
-      internalID: -2014799694378899751
+      spriteID: 0c97c39e97f23f530800000000000000
+      internalID: 3887503104001472960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Buff_Idle_Talk_2
+      rect:
+        serializedVersion: 2
+        x: 1855
+        y: 139
+        width: 302
+        height: 385
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8104c54e4595cafa0800000000000000
+      internalID: -5788153199934554088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Buff_Idle_Talk_3
+      rect:
+        serializedVersion: 2
+        x: 2655
+        y: 139
+        width: 338
+        height: 374
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 725151f3340e29f10800000000000000
+      internalID: 2275127341201298727
       vertices: []
       indices: 
       edges: []
@@ -188,8 +225,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      spritesheet(4)_0: -818631359703703954
-      spritesheet(4)_1: -2014799694378899751
+      Buff_Idle_Talk_0: -5700187445601734813
+      Buff_Idle_Talk_1: 3887503104001472960
+      Buff_Idle_Talk_2: -5788153199934554088
+      Buff_Idle_Talk_3: 2275127341201298727
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -9,6 +9,12 @@ public enum Speaker
     DEFAULT,
     PLAYER,
     RECEPTIONIST,
+    BOSS,
+    FAT_CAT,
+    BUFF_CAT,
+    CREEPY_CAT,
+    TALL_CAT,
+    ZOOTED_CAT,
 }
 
 public class DialogueManager : MonoBehaviour
