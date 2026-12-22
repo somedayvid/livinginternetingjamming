@@ -9,7 +9,7 @@ public class ScenesManager : MonoBehaviour
     private void OnEnable()
     {
         EventBus.on_ReadySceneTransition += ReadySceneTransition;
-        EventBus.on_TriggerSceneTransition += TriggerSceneTransition;
+        EventBus.on_SwitchScenes += TriggerSceneChange;
     }
 
     private void ReadySceneTransition(int index, EventFlag ef)
@@ -18,7 +18,7 @@ public class ScenesManager : MonoBehaviour
         op.allowSceneActivation = false;
     }
     
-    private void TriggerSceneTransition()
+    private void TriggerSceneChange()
     {
         op.allowSceneActivation = true;
     }
@@ -26,6 +26,6 @@ public class ScenesManager : MonoBehaviour
     private void OnDisable()
     {
         EventBus.on_ReadySceneTransition -= ReadySceneTransition;
-        EventBus.on_TriggerSceneTransition -= TriggerSceneTransition;
+        EventBus.on_SwitchScenes -= TriggerSceneChange;
     }
 }

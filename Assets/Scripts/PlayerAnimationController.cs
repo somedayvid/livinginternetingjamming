@@ -55,8 +55,11 @@ public class PlayerAnimationController : MonoBehaviour
 
     public void PlayTeleportAnimation(int i, EventFlag ef)
     {
-        anim.SetTrigger("teleport");
-        waitingOnAnim = true;
+        if(ef == EventFlag.TO_HUB)
+        {
+            anim.SetTrigger("teleport");
+            waitingOnAnim = true;
+        }
     }
 
     private void OnDisable()

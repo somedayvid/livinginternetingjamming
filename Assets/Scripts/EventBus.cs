@@ -11,6 +11,8 @@ public static class EventBus
     public static event UnityAction on_TriggerSceneTransition;
     public static event UnityAction<DialogueChain> on_DialogueChainTriggered;
     public static event UnityAction<Vector3, bool> on_MoveToPosition;
+    public static event UnityAction on_SwitchScenes;
+    public static event UnityAction on_NewSceneLoaded;
     //public static event UnityAction<bool> on_
 
     /// <summary>
@@ -19,7 +21,7 @@ public static class EventBus
     /// <param name="dc">The chain of dialogue to playthrough</param>
     public static void do_DialogueChainTriggered(DialogueChain dc)
     {
-        on_DialogueChainTriggered.Invoke(dc);
+        on_DialogueChainTriggered?.Invoke(dc);
     }
 
     /// <summary>
@@ -28,7 +30,7 @@ public static class EventBus
     /// </summary>
     public static void do_MoveToPosition(Vector3 seekPosition, bool hasInteraction)
     {
-        on_MoveToPosition.Invoke(seekPosition, hasInteraction);
+        on_MoveToPosition?.Invoke(seekPosition, hasInteraction);
     }
 
     /// <summary>
@@ -37,7 +39,7 @@ public static class EventBus
     /// </summary>
     public static void do_PlayerReachedDestination()
     {
-        on_PlayerReachedDestination.Invoke();
+        on_PlayerReachedDestination?.Invoke();
     }
 
     public static void do_PlayerAnimation()
@@ -47,21 +49,31 @@ public static class EventBus
 
     public static void do_GameWorldPortal(bool enterExit)
     {
-        on_GameWorldPortal.Invoke(enterExit);
+        on_GameWorldPortal?.Invoke(enterExit);
     }
 
     public static void do_EventTriggered(EventFlag flag)
     {
-        on_EventTriggered.Invoke(flag);
+        on_EventTriggered?.Invoke(flag);
     }
 
     public static void do_ReadySceneTransition(int index, EventFlag ef)
     {
-        on_ReadySceneTransition.Invoke(index, ef);
+        on_ReadySceneTransition?.Invoke(index, ef);
     }
 
     public static void do_TriggerSceneTransition()
     {
-        on_TriggerSceneTransition.Invoke();
+        on_TriggerSceneTransition?.Invoke();
+    }
+
+    public static void do_SwitchScenes()
+    {
+        on_SwitchScenes?.Invoke();
+    }
+
+    public static void do_NewSceneLoaded()
+    {
+        on_NewSceneLoaded?.Invoke();
     }
 }
