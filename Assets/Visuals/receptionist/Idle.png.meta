@@ -1,13 +1,13 @@
 fileFormatVersion: 2
-guid: 5589cb63db1016442bd6881bc3f54629
+guid: 99244b2800d22014094843064f86d69e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1736989922931348517
-    second: receptionistIdle_loop_0
+      213: -2772657343358915755
+    second: spritesheet(10)_0
   - first:
-      213: 7260710808827272777
-    second: receptionistIdle_loop_1
+      213: 741932344362062930
+    second: spritesheet(10)_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -114,11 +114,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: receptionistIdle_loop_0
+      name: Idle_0
       rect:
         serializedVersion: 2
         x: 0
@@ -131,16 +144,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 52491c6c1270b1810800000000000000
-      internalID: 1736989922931348517
+      spriteID: 0a4a8706f26097d48be0024f9a183a3f
+      internalID: -336236138
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: receptionistIdle_loop_1
+      name: Idle_1
       rect:
         serializedVersion: 2
         x: 800
@@ -153,10 +166,10 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 94e1df0030a33c460800000000000000
-      internalID: 7260710808827272777
+      spriteID: 16c54adf6f1e29542a2dac09d4ff63d1
+      internalID: -336013804
       vertices: []
       indices: 
       edges: []
@@ -165,7 +178,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: d4aedaae4ef780c43849ce135a1777b0
+    spriteID: ffa350541c56d214ba995f448650ae16
     internalID: 0
     vertices: []
     indices: 
@@ -177,8 +190,8 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":1.0},"gridSpriteSize":{"x":800.0,"y":600.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      receptionistIdle_loop_0: 1736989922931348517
-      receptionistIdle_loop_1: 7260710808827272777
+      Idle_0: -336236138
+      Idle_1: -336013804
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

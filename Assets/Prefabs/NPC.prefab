@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3431801984368946392}
   - component: {fileID: 8655973375234759887}
   - component: {fileID: 5059980557063578098}
+  - component: {fileID: 5513636144175880921}
   m_Layer: 0
   m_Name: NPC
   m_TagString: Interactable
@@ -180,3 +181,25 @@ MonoBehaviour:
   characterTime: 0.08
   hangTime: 1.2
   textBox: {fileID: 0}
+--- !u!95 &5513636144175880921
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 407315101187699454}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

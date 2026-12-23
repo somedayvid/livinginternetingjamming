@@ -626,6 +626,11 @@ Transform:
   - {fileID: 1371399521}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &842648535 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 7434534530491421098, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+  m_PrefabInstance: {fileID: 699302186099957605}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &930943927
 GameObject:
   m_ObjectHideFlags: 0
@@ -1612,6 +1617,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 108513145496748292, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+      propertyPath: anim
+      value: 
+      objectReference: {fileID: 842648535}
     - target: {fileID: 4085054565122668131, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
       propertyPath: m_Name
       value: PlayerCharacter
