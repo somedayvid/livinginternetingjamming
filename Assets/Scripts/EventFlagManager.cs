@@ -5,9 +5,15 @@ public enum EventFlag
 {
     NONE,
     TO_HUB,
+    TO_ROOM_FROM_RECEPTION,
     TO_BATHROOM_FROM_RECEPTION,
     TO_RECEPTION_FROM_BATHROOM,
     TO_CAT_FROM_RECEPTION,
+    TO_BOSS_FROM_HORSE,
+    TO_HORSE_FROM_BOSS,
+    TO_HORSE_FROM_CAT,
+    TO_CAT_FROM_HORSE,
+
 }
 public class EventFlagManager : MonoBehaviour
 {
@@ -30,6 +36,9 @@ public class EventFlagManager : MonoBehaviour
         {
             case EventFlag.NONE:
                 break;
+            case EventFlag.TO_ROOM_FROM_RECEPTION:
+                EventBus.do_ReadySceneTransition(0, current);
+                break;
             case EventFlag.TO_HUB:
                 EventBus.do_ReadySceneTransition(1, current);
                 break;
@@ -38,6 +47,17 @@ public class EventFlagManager : MonoBehaviour
                 break;
             case EventFlag.TO_BATHROOM_FROM_RECEPTION:
                 EventBus.do_ReadySceneTransition(3, current);
+                break;
+            case EventFlag.TO_RECEPTION_FROM_BATHROOM:
+                EventBus.do_ReadySceneTransition(1, current);
+                break;
+            case EventFlag.TO_BOSS_FROM_HORSE:
+                break;
+            case EventFlag.TO_HORSE_FROM_BOSS:
+                break;
+            case EventFlag.TO_HORSE_FROM_CAT:
+                break;
+            case EventFlag.TO_CAT_FROM_HORSE:
                 break;
         }
 

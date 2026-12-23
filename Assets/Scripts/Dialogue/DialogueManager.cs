@@ -25,11 +25,14 @@ public class DialogueManager : MonoBehaviour
 
     private List<DialogueQueue> dqs;
 
+    private StringSpeaker sp = null;
+
     //TODO maybe theres a callback here
     private void OnEnable()
     {
         EventBus.on_DialogueChainTriggered += CreateQueue;
         EventBus.on_PlayerReachedDestination += NextLine;
+        EventBus.on_InProgressActionCancelled += Cancel;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -47,6 +50,18 @@ public class DialogueManager : MonoBehaviour
         speakerDialoguePairsList.Add(new Dictionary<Speaker, DialogueController>());
     }
 
+    private void LineEnded()
+    {
+        EventBus.do_SpeakerAction("Idle", SpeakerDictionary.GetSpeaker(sp.SpeakerChar).anim);
+        sp = null;
+        NextLine();
+    }
+
+    private void Cancel()
+    {
+        EndDialogue();
+    }
+
     private void NextLine()
     {
         if (dqs.Count > 1)
@@ -59,7 +74,7 @@ public class DialogueManager : MonoBehaviour
             speakerDialoguePairsList[0][speaker].Reset();
         }
 
-        StringSpeaker sp = null;
+        sp = null;
 
         if (IsChainFinished(sp = dqs[0].DequeueStringSpeaker())) 
         {
@@ -73,8 +88,9 @@ public class DialogueManager : MonoBehaviour
             c.Init(SpeakerDictionary.GetSpeaker(sp.SpeakerChar));
 
             speakerDialoguePairsList[0].Add(sp.SpeakerChar, c);
-            c.LineComplete += NextLine;
+            c.LineComplete += LineEnded;
         }
+        EventBus.do_SpeakerAction("Talk", SpeakerDictionary.GetSpeaker(sp.SpeakerChar).anim);
         speakerDialoguePairsList[0][sp.SpeakerChar].UpdateLine(sp.Line);
     }
 
@@ -105,5 +121,6 @@ public class DialogueManager : MonoBehaviour
     {
         EventBus.on_DialogueChainTriggered -= CreateQueue;
         EventBus.on_PlayerReachedDestination -= NextLine;
+        EventBus.on_InProgressActionCancelled -= Cancel;
     }
 }

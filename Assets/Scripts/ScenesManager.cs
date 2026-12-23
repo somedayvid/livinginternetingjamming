@@ -17,7 +17,7 @@ public class ScenesManager : MonoBehaviour
         op = SceneManager.LoadSceneAsync(index); 
         op.allowSceneActivation = false;
     }
-    
+
     private void TriggerSceneChange()
     {
         op.allowSceneActivation = true;

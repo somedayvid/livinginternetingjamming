@@ -12,6 +12,7 @@ public class DialogueController : MonoBehaviour
 
     private string currentLine;
     private int charIndex;
+    private DialogueNotification dn;
 
     public event UnityAction LineComplete;
 

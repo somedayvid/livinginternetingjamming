@@ -13,6 +13,7 @@ public class PlayerController : MonoBehaviour
     public Transform textBoxAnchor;
 
     private bool hasInteraction = false;
+    private bool actionInProgress = false;
 
     private void OnEnable()
     {
@@ -38,6 +39,7 @@ public class PlayerController : MonoBehaviour
              agent.remainingDistance < 0.1f)
         {
             destinationReached = true;
+
             pac.ParameterTrigger("walking", false);
             if (hasInteraction) { EventBus.do_PlayerReachedDestination(); }
         }
@@ -45,6 +47,7 @@ public class PlayerController : MonoBehaviour
 
     private void PlayerMove(Vector3 seekPos, bool hasInteraction)
     {
+        if (!destinationReached && this.hasInteraction) { EventBus.do_InProgressActionCancelled(); }
         this.hasInteraction = hasInteraction;
         seekPos.z = 0;
         agent.destination = seekPos;
@@ -52,6 +55,7 @@ public class PlayerController : MonoBehaviour
         pac.ParameterTrigger("walking", true);
         if (agent.transform.position.x - agent.destination.x < 0) { sprite.flipX = true; }
         else sprite.flipX = false;
+        actionInProgress = true;
     }
 
     private void OnDisable()
