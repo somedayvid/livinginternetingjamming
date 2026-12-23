@@ -27,6 +27,13 @@ public class TransitionManager : MonoBehaviour
     {
         StartCoroutine("PlayOpenScene");
     }
+    private IEnumerator PlayTransition()
+    {
+        transitionsAnimator.gameObject.SetActive(true);
+        transitionsAnimator.Play("BlackWipeRight");
+        yield return new WaitForSeconds(0.5f);
+        EventBus.do_SwitchScenes();
+    }
 
     private IEnumerator PlayOpenScene()
     {
@@ -36,16 +43,9 @@ public class TransitionManager : MonoBehaviour
         transitionsAnimator.gameObject.SetActive(false);
     }
 
-    private IEnumerator PlayTransition()
-    {
-        transitionsAnimator.gameObject.SetActive(true);
-        transitionsAnimator.Play("BlackWipeRight");
-        yield return new WaitForSeconds(0.5f);
-        EventBus.do_SwitchScenes();
-    }
-
     private void OnDisable()
     {
-        
+        EventBus.on_TriggerSceneTransition -= LoadNextSceneTransition;
+        EventBus.on_NewSceneLoaded -= LoadOpeningSceneTransition;
     }
 }

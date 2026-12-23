@@ -69,6 +69,7 @@ public static class EventBus
 
     public static void do_SwitchScenes()
     {
+        Debug.Log("DSD");
         on_SwitchScenes?.Invoke();
     }
 

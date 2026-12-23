@@ -17,7 +17,7 @@ public class PlayerAnimationController : MonoBehaviour
 
     private void OnEnable()
     {
-        EventBus.on_ReadySceneTransition += PlayTeleportAnimation;
+        EventBus.on_ReadySceneTransition += PlayExitAnimation;
         //EventBus.on_play
     }
 
@@ -53,17 +53,21 @@ public class PlayerAnimationController : MonoBehaviour
         anim.SetBool(name, type);
     }
 
-    public void PlayTeleportAnimation(int i, EventFlag ef)
+    public void PlayExitAnimation(int i, EventFlag ef)
     {
-        if(ef == EventFlag.TO_HUB)
+        if (ef == EventFlag.TO_HUB)
         {
             anim.SetTrigger("teleport");
             waitingOnAnim = true;
+        }
+        else
+        {
+            EventBus.do_TriggerSceneTransition();
         }
     }
 
     private void OnDisable()
     {
-        EventBus.on_ReadySceneTransition -= PlayTeleportAnimation;
+        EventBus.on_ReadySceneTransition -= PlayExitAnimation;
     }
 }
