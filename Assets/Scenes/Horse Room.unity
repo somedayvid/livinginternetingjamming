@@ -671,7 +671,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8127524524377724473, guid: 0a4a4553195137348b7907366db5dd21, type: 3}
       propertyPath: interactEvent
-      value: 8
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

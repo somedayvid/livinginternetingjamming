@@ -8,6 +8,7 @@ public enum EventFlag
     TO_ROOM_FROM_RECEPTION,
     TO_BATHROOM_FROM_RECEPTION,
     TO_RECEPTION_FROM_BATHROOM,
+    TO_RECEPTION_FROM_CAT,
     TO_CAT_FROM_RECEPTION,
     TO_BOSS_FROM_HORSE,
     TO_HORSE_FROM_BOSS,
@@ -62,6 +63,9 @@ public class EventFlagManager : MonoBehaviour
                 break;
             case EventFlag.TO_CAT_FROM_HORSE:
                 EventBus.do_ReadySceneTransition(2, current);
+                break;
+            case EventFlag.TO_RECEPTION_FROM_CAT:
+                EventBus.do_ReadySceneTransition(1, current);
                 break;
         }
 
