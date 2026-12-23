@@ -10,7 +10,7 @@ public static class EventBus
     public static event UnityAction<int, EventFlag> on_ReadySceneTransition;
     public static event UnityAction on_TriggerSceneTransition;
     public static event UnityAction<DialogueChain> on_DialogueChainTriggered;
-    public static event UnityAction<Vector3, bool> on_MoveToPosition;
+    public static event UnityAction<Vector3, InteractionObject, bool> on_MoveToPosition;
     public static event UnityAction on_SwitchScenes;
     public static event UnityAction on_NewSceneLoaded;
     //public static event UnityAction<bool> on_
@@ -28,9 +28,9 @@ public static class EventBus
     /// Moves the player to the clicked position. Also triggers interaction if
     /// an interaction is being clicked on
     /// </summary>
-    public static void do_MoveToPosition(Vector3 seekPosition, bool hasInteraction)
+    public static void do_MoveToPosition(Vector3 seekPosition, InteractionObject interactionObj, bool isLook)
     {
-        on_MoveToPosition?.Invoke(seekPosition, hasInteraction);
+        on_MoveToPosition?.Invoke(seekPosition, interactionObj, isLook);
     }
 
     /// <summary>

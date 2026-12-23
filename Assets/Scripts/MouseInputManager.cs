@@ -29,28 +29,23 @@ public class MouseInputManager : MonoBehaviour
         {
             if (hit != null && hit?.gameObject.tag == "Interactable")
             {
-                EventBus.do_MoveToPosition(
-                    Camera.main.ScreenToWorldPoint(
-                        Mouse.current.position.ReadValue()),
-                    true);
-
-                InteractionObject obj = null;
-                try
-                {
-                    obj = hit.GetComponent<InteractionObject>();
-                }
-                catch (Exception e)
-                {
-                    print(e);
-                }
+                InteractionObject obj = hit.GetComponent<InteractionObject>();
 
                 if (Mouse.current.rightButton.wasPressedThisFrame)
                 {
-                    obj.Look();
+                    EventBus.do_MoveToPosition(
+                      Camera.main.ScreenToWorldPoint(
+                          Mouse.current.position.ReadValue()),
+                      obj,
+                      true);
                 }
                 else if (Mouse.current.leftButton.wasPressedThisFrame)
                 {
-                    obj.Interact();
+                    EventBus.do_MoveToPosition(
+                      Camera.main.ScreenToWorldPoint(
+                          Mouse.current.position.ReadValue()),
+                      obj,
+                      false);
                 }
             }
             else
@@ -58,6 +53,7 @@ public class MouseInputManager : MonoBehaviour
                 EventBus.do_MoveToPosition(
                     Camera.main.ScreenToWorldPoint(
                         Mouse.current.position.ReadValue()),
+                    null,
                     false);
             }
         }

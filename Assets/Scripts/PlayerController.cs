@@ -15,6 +15,9 @@ public class PlayerController : MonoBehaviour
     private bool hasInteraction = false;
     private bool actionInProgress = false;
 
+    private InteractionObject pendingInteraction;
+    private bool pendingIsLook;
+
     private void OnEnable()
     {
         EventBus.on_MoveToPosition += PlayerMove;
@@ -31,8 +34,6 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //textboxRect.position = Camera.main.WorldToScreenPoint(textBoxAnchor.position);
-
         if (destinationReached){}
         else if(!agent.pathPending &&
              agent.hasPath &&
@@ -41,17 +42,29 @@ public class PlayerController : MonoBehaviour
             destinationReached = true;
 
             pac.ParameterTrigger("walking", false);
-            if (hasInteraction) { EventBus.do_PlayerReachedDestination(); }
+            if (pendingInteraction != null)
+            {
+                if (pendingIsLook)
+                {
+                    pendingInteraction.Look();
+                }
+                else pendingInteraction.Interact();
+
+                pendingInteraction = null;
+                EventBus.do_PlayerReachedDestination();
+            }
         }
     }
 
-    private void PlayerMove(Vector3 seekPos, bool hasInteraction)
+    private void PlayerMove(Vector3 seekPos, InteractionObject interactionObj, bool isLook)
     {
-        if (!destinationReached && this.hasInteraction) { EventBus.do_InProgressActionCancelled(); }
-        this.hasInteraction = hasInteraction;
+        pendingInteraction = interactionObj;
+        pendingIsLook = isLook;
+
         seekPos.z = 0;
         agent.destination = seekPos;
         destinationReached = false;
+
         pac.ParameterTrigger("walking", true);
         if (agent.transform.position.x - agent.destination.x < 0) { sprite.flipX = true; }
         else sprite.flipX = false;
