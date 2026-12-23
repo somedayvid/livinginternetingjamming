@@ -52,12 +52,16 @@ public class EventFlagManager : MonoBehaviour
                 EventBus.do_ReadySceneTransition(1, current);
                 break;
             case EventFlag.TO_BOSS_FROM_HORSE:
+                EventBus.do_ReadySceneTransition(5, current);
                 break;
             case EventFlag.TO_HORSE_FROM_BOSS:
+                EventBus.do_ReadySceneTransition(4, current);
                 break;
             case EventFlag.TO_HORSE_FROM_CAT:
+                EventBus.do_ReadySceneTransition(4, current);
                 break;
             case EventFlag.TO_CAT_FROM_HORSE:
+                EventBus.do_ReadySceneTransition(2, current);
                 break;
         }
 

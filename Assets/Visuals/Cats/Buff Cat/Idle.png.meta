@@ -131,45 +131,45 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: spritesheet(6)_0
+      name: Idle_0
       rect:
         serializedVersion: 2
-        x: 255
-        y: 139
-        width: 255
-        height: 385
+        x: 0
+        y: 0
+        width: 800
+        height: 600
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8ab5f8a7282e94030800000000000000
-      internalID: 3479561237150260136
+      spriteID: f548cc8c3b906ac4abb22b80d0878d3b
+      internalID: 777649183
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spritesheet(6)_1
+      name: Idle_1
       rect:
         serializedVersion: 2
-        x: 1055
-        y: 139
-        width: 256
-        height: 374
+        x: 800
+        y: 0
+        width: 800
+        height: 600
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 485515bbd8d3fed10800000000000000
-      internalID: 2157010425476109700
+      spriteID: b4b0a38eea8eadd46b4f817c991afa5a
+      internalID: 1298358662
       vertices: []
       indices: 
       edges: []
@@ -178,7 +178,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: e515acf664b50684da09b77349544723
     internalID: 0
     vertices: []
     indices: 
@@ -186,10 +186,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":1.0},"gridSpriteSize":{"x":800.0,"y":600.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      spritesheet(6)_0: 3479561237150260136
-      spritesheet(6)_1: 2157010425476109700
+      Idle_0: 777649183
+      Idle_1: 1298358662
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

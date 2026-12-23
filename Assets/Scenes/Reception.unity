@@ -323,7 +323,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6018c762ca6424b4dbcafa4f79c70713, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionObject
-  interactEvent: 4
+  interactEvent: 5
   lookChain: {fileID: 0}
   interactChain: {fileID: 0}
   default_interactChain: {fileID: 11400000, guid: 4e260c54ba3ea1f48a2388ebe4001bf4, type: 2}
