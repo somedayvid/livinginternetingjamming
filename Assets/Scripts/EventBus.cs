@@ -91,4 +91,10 @@ public static class EventBus
     {
         on_InProgressActionCancelled.Invoke();
     }
+
+    public static event UnityAction on_PlayCurtainVideo;
+    public static void do_PlayCurtainVideo()
+    {
+        on_PlayCurtainVideo.Invoke();
+    }
 }

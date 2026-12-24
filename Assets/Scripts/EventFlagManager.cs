@@ -4,6 +4,8 @@ using UnityEngine;
 public enum EventFlag
 {
     NONE,
+    OPEN_CURTAINS,
+    TO_COMPUTER,
     TO_HUB,
     TO_ROOM_FROM_RECEPTION,
     TO_BATHROOM_FROM_RECEPTION,
@@ -19,6 +21,8 @@ public enum EventFlag
 public class EventFlagManager : MonoBehaviour
 {
     private EventFlag current = EventFlag.NONE;
+
+    private bool computerCanTeleport = false;
 
     private void OnEnable()
     {
@@ -37,11 +41,21 @@ public class EventFlagManager : MonoBehaviour
         {
             case EventFlag.NONE:
                 break;
-            case EventFlag.TO_ROOM_FROM_RECEPTION:
-                EventBus.do_ReadySceneTransition(0, current);
+            case EventFlag.TO_COMPUTER:
+                if (computerCanTeleport)
+                {
+                    
+                }
                 break;
             case EventFlag.TO_HUB:
                 EventBus.do_ReadySceneTransition(1, current);
+                break;
+            case EventFlag.OPEN_CURTAINS:
+                EventBus.do_PlayCurtainVideo();
+                computerCanTeleport = true;
+                break;
+            case EventFlag.TO_ROOM_FROM_RECEPTION:
+                EventBus.do_ReadySceneTransition(0, current);
                 break;
             case EventFlag.TO_CAT_FROM_RECEPTION:
                 EventBus.do_ReadySceneTransition(2, current);
