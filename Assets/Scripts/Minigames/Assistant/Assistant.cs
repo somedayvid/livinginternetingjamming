@@ -5,40 +5,26 @@ using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Collections;
 using TMPro;
+using UnityEngine.UI;
 
 public class Assistant : MonoBehaviour
 { 
-    private enum GameStates
-    {
-        AnimIn,
-        Play,
-        AnimOut,
-    }
+    public List<Sprite> weirdArticles;
+    public List<Sprite> normalArticles;
 
-    private GameStates currentState;
-
-    public List<ArticleObject> possibleArticles;
-    private ArticleObject addBackArticle;
-
-    public SpriteRenderer article1;
-    public SpriteRenderer article2;
+    public Image[] articles;
 
     public Animator anim;
 
-    private int[] choices;
-
-    private int total;
+    private int[] correctChoiceIndex;
 
     public TextMeshProUGUI text;
 
     private bool makeChoice = false;
 
     private void Start()
-    {
-        choices = new int[2];
-        
-        currentState = GameStates.AnimIn;
-        currentState = GameStates.Play;
+    {        
+        correctChoiceIndex = new int[2];
 
         StartCoroutine("PlayAnimIn");
         PlayAnimIn();
@@ -85,41 +71,52 @@ public class Assistant : MonoBehaviour
 
     private void SelectArticles()
     {
-        total = 0;
-        choices = new int[2];
+        int index = Random.Range(0,2);
+        correctChoiceIndex[index] = 1;
 
-        ArticleObject hold = possibleArticles[Random.Range(0, possibleArticles.Count)];
-        article1.sprite = hold.sprite;
+        SetImage(index, weirdArticles[Random.Range(0, weirdArticles.Count)]);
+        SetImage(Mathf.Abs(index - 1), normalArticles[Random.Range(0, normalArticles.Count)]);
+    }
 
-        choices[0] = hold.value;
-
-        total += choices[0];
-
-        possibleArticles.Remove(hold);
-        addBackArticle = hold;
-
-        ArticleObject hold2 = possibleArticles[Random.Range(0, possibleArticles.Count)];
-        article2.sprite = hold2.sprite;
-
-        choices[1] = hold2.value;
-        
-        total += choices[1];
-
-        possibleArticles.Add(addBackArticle);
-        addBackArticle = null;
+    private void SetImage(int index, Sprite article)
+    {
+        articles[index].rectTransform.sizeDelta = new Vector2(600, article.rect.height * 1.5f);
+        articles[index].rectTransform.anchoredPosition = new Vector2(0, (-article.rect.height * 1.5f)/2);
+        articles[index].sprite = article;
     }
 
     private void MakeChoice(int choiceIndex)
     {
         makeChoice = false;
         string result = string.Empty;
-        print(total + " " + choices[choiceIndex]);
-        if(choices[choiceIndex] > total - choices[choiceIndex])
+        if(correctChoiceIndex[choiceIndex] == 1)
         {
             result = "Won";
         }
-        else result = "Lost";
-        print(result);
+        else
+        {
+            result = "Lost";
+            StartCoroutine("LeaveGame");
+        }
+        correctChoiceIndex = new int[2];
         StartCoroutine("PlayAnimOut", result);
+    }
+
+    private IEnumerator LeaveGame()
+    {
+        yield return new WaitForSeconds(1.5f);
+        EventBus.do_EventTriggered(EventFlag.LOST_AT_GAME);
+    }
+    
+    public GameObject instructionScreen;
+
+    public void CancelGame()
+    {
+        instructionScreen.SetActive(false);
+    }
+
+    public void StartGame()
+    {
+        EventBus.do_EventTriggered(EventFlag.LOST_AT_GAME);
     }
 }
