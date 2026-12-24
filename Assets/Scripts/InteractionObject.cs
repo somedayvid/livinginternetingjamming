@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(PolygonCollider2D))]
@@ -9,6 +10,8 @@ public class InteractionObject : MonoBehaviour
     [SerializeField] private EventFlag interactEvent = EventFlag.NONE;
     [SerializeField] private DialogueChain lookChain;
     [SerializeField] private DialogueChain interactChain;
+    [SerializeField] private DialogueChain progressionChain;
+    [SerializeField] private EventFlag flag;
 
     public void Look()
     {
@@ -22,5 +25,13 @@ public class InteractionObject : MonoBehaviour
         {
             EventBus.do_EventTriggered(interactEvent);
         }
+        // if(progressionChain != null && check){
+        //     Progression();
+        // }
+    }
+
+    public void Progression()
+    {
+        interactChain = progressionChain;
     }
 }

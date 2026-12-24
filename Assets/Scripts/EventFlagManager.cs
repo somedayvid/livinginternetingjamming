@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum EventFlag
@@ -17,18 +18,37 @@ public enum EventFlag
     TO_HORSE_FROM_CAT,
     TO_CAT_FROM_HORSE,
     KNOCK_KNOCK,
-
+    PLAY_ARTICLE,
+    PLAY_PEEL,
+    PLAY_SORT,
+    LOST_AT_GAME,
 }
+public enum RealFlags
+{
+    OPENED_CURTAINS,
+}
+
+//NGL I DONT THINK I AM USING FLAGS CORRECTLY AT ALL
 public class EventFlagManager : MonoBehaviour
 {
     private EventFlag current = EventFlag.NONE;
 
-    private bool computerCanTeleport = false;
+    public Dictionary<RealFlags, bool> parameterFlags;
 
     private void OnEnable()
     {
         EventBus.on_EventTriggered += AssignCurrentFlag;
         EventBus.on_PlayerReachedDestination += ProcessEvent;
+    }
+
+    void Awake()
+    {
+        parameterFlags = new Dictionary<RealFlags, bool>();
+
+        foreach(RealFlags rf in Enum.GetValues(typeof(RealFlags)))
+        {
+            parameterFlags.Add(rf, false);
+        }
     }
 
     private void AssignCurrentFlag(EventFlag flag)
@@ -46,10 +66,9 @@ public class EventFlagManager : MonoBehaviour
             case EventFlag.NONE:
                 break;
             case EventFlag.TO_COMPUTER:
-                if (computerCanTeleport)
+                if (parameterFlags[RealFlags.OPENED_CURTAINS])
                 {
-
-                    EventBus.do_ReadySceneTransition(1, current);
+                    EventBus.do_ReadySceneTransition(6, current);
                 }
                 break;
             case EventFlag.TO_HUB:
@@ -57,7 +76,7 @@ public class EventFlagManager : MonoBehaviour
                 break;
             case EventFlag.OPEN_CURTAINS:
                 EventBus.do_PlayCurtainVideo();
-                computerCanTeleport = true;
+                parameterFlags[RealFlags.OPENED_CURTAINS] = true;
                 break;
             case EventFlag.TO_ROOM_FROM_RECEPTION:
                 EventBus.do_ReadySceneTransition(0, current);
@@ -85,6 +104,9 @@ public class EventFlagManager : MonoBehaviour
                 break;
             case EventFlag.TO_RECEPTION_FROM_CAT:
                 EventBus.do_ReadySceneTransition(1, current);
+                break;
+            case EventFlag.LOST_AT_GAME:
+                EventBus.do_ReadySceneTransition(6, current);
                 break;
         }
 
