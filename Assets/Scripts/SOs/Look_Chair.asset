@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4b59e829559bf9498fbec9112a94ca2, type: 3}
-  m_Name: Woaaaahhhhh
+  m_Name: Look_Chair
   m_EditorClassIdentifier: Assembly-CSharp::DialogueChain
-  speakerList: 01000000
+  speakerList: 01000000i
   speakerDialogue:
-  - Woaaaahhhhh
+  - It's a chair, what else do you want me to say?

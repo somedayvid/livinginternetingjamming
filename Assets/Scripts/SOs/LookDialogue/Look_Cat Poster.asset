@@ -10,8 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4b59e829559bf9498fbec9112a94ca2, type: 3}
-  m_Name: Curtains
+  m_Name: Look_Cat Poster
   m_EditorClassIdentifier: Assembly-CSharp::DialogueChain
-  speakerList: 01000000
+  speakerList: 0100000001000000i
   speakerDialogue:
-  - Just curtains.
+  - A  Strapped Cat poster, probably the second most looked at thing in my room.
+  - Especially when the power's out.

@@ -44,7 +44,7 @@ public class EventFlagManager : MonoBehaviour
             case EventFlag.TO_COMPUTER:
                 if (computerCanTeleport)
                 {
-                    
+                    EventBus.do_ReadySceneTransition(1, current);
                 }
                 break;
             case EventFlag.TO_HUB:

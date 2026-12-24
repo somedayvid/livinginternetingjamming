@@ -10,11 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4b59e829559bf9498fbec9112a94ca2, type: 3}
-  m_Name: FatCat
+  m_Name: Look_Jar
   m_EditorClassIdentifier: Assembly-CSharp::DialogueChain
-  speakerList: 04000000010000000400000001000000i
+  speakerList: 0100000001000000i
   speakerDialogue:
-  - Huhhhhhhh??
-  - Whattttt?
-  - Errrrrrrrr...
-  - Hmmm...
+  - A jar. Every month I start a collection of random things to put in this jar.
+  - Last month was empty prescription bottles.

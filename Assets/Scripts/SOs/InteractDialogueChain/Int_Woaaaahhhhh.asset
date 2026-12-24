@@ -10,11 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4b59e829559bf9498fbec9112a94ca2, type: 3}
-  m_Name: Receptionist
+  m_Name: Int_Woaaaahhhhh
   m_EditorClassIdentifier: Assembly-CSharp::DialogueChain
-  speakerList: 01000000020000000100000002000000
+  speakerList: 01000000
   speakerDialogue:
-  - Hi
-  - Did you need something?
-  - ...
-  - Hello?
+  - Woaaaahhhhh
