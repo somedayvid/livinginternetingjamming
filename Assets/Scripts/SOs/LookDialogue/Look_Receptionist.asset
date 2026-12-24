@@ -12,8 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4b59e829559bf9498fbec9112a94ca2, type: 3}
   m_Name: Look_Receptionist
   m_EditorClassIdentifier: Assembly-CSharp::DialogueChain
-  speakerList: 010000000200000001000000
+  speakerList: 0100000001000000i
   speakerDialogue:
-  - (Just a receptionist)
-  - Did you need something?
-  - (Oh crap!)
+  - There's an apathetic lookin' lady at the receptionist desk.
+  - She also has cat ear-wait what?

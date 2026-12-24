@@ -16,6 +16,7 @@ public enum EventFlag
     TO_HORSE_FROM_BOSS,
     TO_HORSE_FROM_CAT,
     TO_CAT_FROM_HORSE,
+    KNOCK_KNOCK,
 
 }
 public class EventFlagManager : MonoBehaviour
@@ -39,11 +40,15 @@ public class EventFlagManager : MonoBehaviour
     {
         switch (current)
         {
+            case EventFlag.KNOCK_KNOCK:
+                //i guess play audio omg i need to get the audio manager up fuckkkk
+                break;
             case EventFlag.NONE:
                 break;
             case EventFlag.TO_COMPUTER:
                 if (computerCanTeleport)
                 {
+
                     EventBus.do_ReadySceneTransition(1, current);
                 }
                 break;
