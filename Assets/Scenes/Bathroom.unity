@@ -393,6 +393,14 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8655973375234759887, guid: 559823448e7f29b48aedbf9fc250380f, type: 3}
+      propertyPath: lookChain
+      value: 
+      objectReference: {fileID: 11400000, guid: 5c96c2a4326ae174299b51f965b430c1, type: 2}
+    - target: {fileID: 8655973375234759887, guid: 559823448e7f29b48aedbf9fc250380f, type: 3}
+      propertyPath: interactChain
+      value: 
+      objectReference: {fileID: 11400000, guid: 5c96c2a4326ae174299b51f965b430c1, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -614,8 +622,16 @@ PrefabInstance:
       value: ExitBathroom
       objectReference: {fileID: 0}
     - target: {fileID: 8127524524377724473, guid: 0a4a4553195137348b7907366db5dd21, type: 3}
+      propertyPath: lookChain
+      value: 
+      objectReference: {fileID: 11400000, guid: bba3b46248190e0448cf0e89597f8395, type: 2}
+    - target: {fileID: 8127524524377724473, guid: 0a4a4553195137348b7907366db5dd21, type: 3}
+      propertyPath: interactChain
+      value: 
+      objectReference: {fileID: 11400000, guid: bba3b46248190e0448cf0e89597f8395, type: 2}
+    - target: {fileID: 8127524524377724473, guid: 0a4a4553195137348b7907366db5dd21, type: 3}
       propertyPath: interactEvent
-      value: 4
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2874819832119333861, guid: 0a4a4553195137348b7907366db5dd21, type: 3}
