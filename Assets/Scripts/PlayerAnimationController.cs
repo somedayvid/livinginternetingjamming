@@ -55,7 +55,7 @@ public class PlayerAnimationController : MonoBehaviour
 
     public void PlayExitAnimation(int i, EventFlag ef)
     {
-        if (ef == EventFlag.TO_HUB)
+        if (ef == EventFlag.TO_COMPUTER)
         {
             anim.SetTrigger("teleport");
             waitingOnAnim = true;

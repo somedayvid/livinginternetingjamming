@@ -11,7 +11,7 @@ public class InteractionObject : MonoBehaviour
     [SerializeField] private DialogueChain lookChain;
     [SerializeField] private DialogueChain interactChain;
     [SerializeField] private DialogueChain progressionChain;
-    [SerializeField] private EventFlag flag;
+    [SerializeField] private RealFlags flag;
 
     public void Look()
     {
@@ -20,14 +20,16 @@ public class InteractionObject : MonoBehaviour
 
     public void Interact()
     {
-        EventBus.do_DialogueChainTriggered(interactChain);
-        if(interactEvent != EventFlag.NONE)
+        if (progressionChain != null && EventFlagManager.Get().FlagCheck(flag))
+        {
+            Progression();
+        }
+        if (interactEvent != EventFlag.NONE)
         {
             EventBus.do_EventTriggered(interactEvent);
         }
-        // if(progressionChain != null && check){
-        //     Progression();
-        // }
+
+        EventBus.do_DialogueChainTriggered(interactChain);
     }
 
     public void Progression()

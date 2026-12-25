@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public enum EventFlag
@@ -25,12 +26,19 @@ public enum EventFlag
 }
 public enum RealFlags
 {
+    NONE,
     OPENED_CURTAINS,
 }
 
 //NGL I DONT THINK I AM USING FLAGS CORRECTLY AT ALL
 public class EventFlagManager : MonoBehaviour
 {
+    public static EventFlagManager instance;
+    public static EventFlagManager Get()
+    {
+        return instance;
+    }
+
     private EventFlag current = EventFlag.NONE;
 
     public Dictionary<RealFlags, bool> parameterFlags;
@@ -43,6 +51,7 @@ public class EventFlagManager : MonoBehaviour
 
     void Awake()
     {
+        instance = this;
         parameterFlags = new Dictionary<RealFlags, bool>();
 
         foreach(RealFlags rf in Enum.GetValues(typeof(RealFlags)))
@@ -111,6 +120,11 @@ public class EventFlagManager : MonoBehaviour
         }
 
         current = EventFlag.NONE;
+    }
+
+    public bool FlagCheck(RealFlags rf)
+    {
+        return parameterFlags[rf];
     }
 
     private void OnDisable()

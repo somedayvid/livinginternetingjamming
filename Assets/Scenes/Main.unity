@@ -889,6 +889,7 @@ MonoBehaviour:
   lookChain: {fileID: 11400000, guid: 406be915c1beebc47a3df74e43a67785, type: 2}
   interactChain: {fileID: 11400000, guid: a9b45f005a0b65e47b59d6e27eec5090, type: 2}
   progressionChain: {fileID: 11400000, guid: b020aab0d9d8e034d9543179b3feb147, type: 2}
+  flag: 1
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1181,6 +1182,7 @@ MonoBehaviour:
   lookChain: {fileID: 11400000, guid: 743703f4e75a16946bfbea9a18881cc0, type: 2}
   interactChain: {fileID: 11400000, guid: 65008d1106b90fe4cbe50c3241211c48, type: 2}
   progressionChain: {fileID: 0}
+  flag: 0
 --- !u!60 &930943930
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -2033,6 +2035,7 @@ MonoBehaviour:
   lookChain: {fileID: 11400000, guid: 7b6f2b7f94f495143905190b48c0dff1, type: 2}
   interactChain: {fileID: 11400000, guid: c41dff719af55f74582d3486a6ea0024, type: 2}
   progressionChain: {fileID: 0}
+  flag: 0
 --- !u!60 &1853975409
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -2134,6 +2137,7 @@ MonoBehaviour:
   lookChain: {fileID: 11400000, guid: b9733df67ff069b44b4419bf35c04df9, type: 2}
   interactChain: {fileID: 11400000, guid: bba3b46248190e0448cf0e89597f8395, type: 2}
   progressionChain: {fileID: 0}
+  flag: 0
 --- !u!60 &2063925049
 PolygonCollider2D:
   m_ObjectHideFlags: 0
