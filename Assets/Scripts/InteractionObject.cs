@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections.Generic;
 
 [RequireComponent(typeof(PolygonCollider2D))]
 
@@ -11,7 +12,11 @@ public class InteractionObject : MonoBehaviour
     [SerializeField] private DialogueChain lookChain;
     [SerializeField] private DialogueChain interactChain;
     [SerializeField] private DialogueChain progressionChain;
+    [SerializeField] private List<DialogueChain> interactionsChain;
+    [SerializeField] private List<RealFlags> flagsChain;
+    [SerializeField] private List<EventFlag> interactionEventChains;
     [SerializeField] private RealFlags flag;
+    [System.NonSerialized] private int progressionIndex = 0;
 
     public void Look()
     {
@@ -20,16 +25,33 @@ public class InteractionObject : MonoBehaviour
 
     public void Interact()
     {
-        if (progressionChain != null && EventFlagManager.Get().FlagCheck(flag))
+        if(interactionsChain.Count == 0)
         {
-            Progression();
-        }
-        if (interactEvent != EventFlag.NONE)
-        {
-            EventBus.do_EventTriggered(interactEvent);
-        }
+            if (progressionChain != null && EventFlagManager.Get().FlagCheck(flag))
+            {
+                Progression();
+            }
+            if (interactEvent != EventFlag.NONE)
+            {
+                EventBus.do_EventTriggered(interactEvent);
+            }
 
-        EventBus.do_DialogueChainTriggered(interactChain);
+            EventBus.do_DialogueChainTriggered(interactChain);
+        }
+        else { Interaction(); }
+    }
+
+    private void Interaction()
+    {
+        if (flagsChain[progressionIndex] != RealFlags.NONE && EventFlagManager.Get().FlagCheck(flagsChain[progressionIndex]))
+        {
+            if(interactionEventChains[progressionIndex] != EventFlag.NONE)
+            {
+                EventBus.do_EventTriggered(interactionEventChains[progressionIndex]);
+            }
+            EventBus.do_DialogueChainTriggered(interactionsChain[progressionIndex]);
+        }
+        progressionIndex++;
     }
 
     public void Progression()

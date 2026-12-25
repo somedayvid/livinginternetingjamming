@@ -97,4 +97,10 @@ public static class EventBus
     {
         on_PlayCurtainVideo.Invoke();
     }
+
+    public static event UnityAction on_CreepyAhhThing;
+    public static void do_CreepyAhhThing()
+    {
+        on_CreepyAhhThing?.Invoke();
+    }
 }

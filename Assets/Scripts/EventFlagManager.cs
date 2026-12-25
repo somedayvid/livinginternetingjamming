@@ -26,6 +26,8 @@ public enum EventFlag
     UNLOCK_CAT_ROOM,
     RECEPTIONIST,
     TO_ROBOT_RECEPTION,
+    INTERACTED_RIGHT_STALL,
+    CREEPYAHH_THING,
 }
 public enum RealFlags
 {
@@ -33,6 +35,8 @@ public enum RealFlags
     OPENED_CURTAINS,
     CAT_ROOM_UNLOCKED,
     TALKED_TO_RECEPTIONIST,
+    WARNED_BY_CREEPY_CAT,
+    DONT_SPAWN_CREEPY_CAT,
 }
 
 //NGL I DONT THINK I AM USING FLAGS CORRECTLY AT ALL
@@ -47,6 +51,9 @@ public class EventFlagManager : MonoBehaviour
     private EventFlag current = EventFlag.NONE;
 
     public Dictionary<RealFlags, bool> parameterFlags;
+
+
+    private int timesInteractedWithCreep = 0;
 
     private void OnEnable()
     {
@@ -136,10 +143,30 @@ public class EventFlagManager : MonoBehaviour
                 break;
             case EventFlag.TO_ROBOT_RECEPTION:
                 EventBus.do_ReadySceneTransition(10, current);
-                break;                
+                break;
+            case EventFlag.INTERACTED_RIGHT_STALL:
+                if (parameterFlags[RealFlags.WARNED_BY_CREEPY_CAT])
+                {
+                    EventBus.do_CreepyAhhThing();
+                    parameterFlags[RealFlags.DONT_SPAWN_CREEPY_CAT] = true;
+                }
+                parameterFlags[RealFlags.WARNED_BY_CREEPY_CAT] = true;
+                break;
+            case EventFlag.CREEPYAHH_THING:
+                CreepyInteractions();
+                break;
         }
 
         current = EventFlag.NONE;
+    }
+
+    private void CreepyInteractions()
+    {
+        timesInteractedWithCreep++;
+        //switch (timesInteractedWithCreep)
+        //{
+
+        //}
     }
 
     public bool FlagCheck(RealFlags rf)
