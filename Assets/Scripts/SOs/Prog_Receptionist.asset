@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4b59e829559bf9498fbec9112a94ca2, type: 3}
   m_Name: Prog_Receptionist
   m_EditorClassIdentifier: Assembly-CSharp::DialogueChain
-  speakerList: 01000000i
+  speakerList: 02000000i
   speakerDialogue:
-  - 
+  - Hope you have a ball in there, or whatever.
