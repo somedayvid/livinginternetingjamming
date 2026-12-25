@@ -454,8 +454,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionObject
   interactEvent: 8
-  lookChain: {fileID: 11400000, guid: bba3b46248190e0448cf0e89597f8395, type: 2}
-  interactChain: {fileID: 11400000, guid: bba3b46248190e0448cf0e89597f8395, type: 2}
+  lookChain: {fileID: 11400000, guid: e83be4be4be47c9498fb12508d54f45a, type: 2}
+  interactChain: {fileID: 11400000, guid: eac5a1b6cdecdd042ba7bf0b9c102adb, type: 2}
+  progressionChain: {fileID: 11400000, guid: bba3b46248190e0448cf0e89597f8395, type: 2}
+  flag: 2
 --- !u!60 &1039984259
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -616,9 +618,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6018c762ca6424b4dbcafa4f79c70713, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionObject
-  interactEvent: 0
+  interactEvent: 19
   lookChain: {fileID: 11400000, guid: 0060f3e76ac4e4b41a6a23f6e534492d, type: 2}
   interactChain: {fileID: 11400000, guid: f5cf574b16a2718468206a3de037767d, type: 2}
+  progressionChain: {fileID: 11400000, guid: f11c7c0f05634ed4c816b8774b72bb85, type: 2}
+  flag: 3
 --- !u!60 &1042053518
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -758,6 +762,8 @@ MonoBehaviour:
   interactEvent: 5
   lookChain: {fileID: 11400000, guid: bba3b46248190e0448cf0e89597f8395, type: 2}
   interactChain: {fileID: 11400000, guid: bba3b46248190e0448cf0e89597f8395, type: 2}
+  progressionChain: {fileID: 0}
+  flag: 0
 --- !u!60 &1106340762
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -1407,6 +1413,8 @@ MonoBehaviour:
   interactEvent: 4
   lookChain: {fileID: 11400000, guid: 4e260c54ba3ea1f48a2388ebe4001bf4, type: 2}
   interactChain: {fileID: 11400000, guid: 4e260c54ba3ea1f48a2388ebe4001bf4, type: 2}
+  progressionChain: {fileID: 0}
+  flag: 0
 --- !u!60 &1437823659
 PolygonCollider2D:
   m_ObjectHideFlags: 0
