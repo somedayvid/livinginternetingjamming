@@ -23,11 +23,16 @@ public enum EventFlag
     PLAY_PEEL,
     PLAY_SORT,
     LOST_AT_GAME,
+    UNLOCK_CAT_ROOM,
+    RECEPTIONIST,
+    TO_ROBOT_RECEPTION,
 }
 public enum RealFlags
 {
     NONE,
     OPENED_CURTAINS,
+    CAT_ROOM_UNLOCKED,
+    TALKED_TO_RECEPTIONIST,
 }
 
 //NGL I DONT THINK I AM USING FLAGS CORRECTLY AT ALL
@@ -91,7 +96,10 @@ public class EventFlagManager : MonoBehaviour
                 EventBus.do_ReadySceneTransition(0, current);
                 break;
             case EventFlag.TO_CAT_FROM_RECEPTION:
-                EventBus.do_ReadySceneTransition(2, current);
+                if(parameterFlags[RealFlags.CAT_ROOM_UNLOCKED])
+                {
+                   EventBus.do_ReadySceneTransition(2, current); 
+                }
                 break;
             case EventFlag.TO_BATHROOM_FROM_RECEPTION:
                 EventBus.do_ReadySceneTransition(3, current);
@@ -109,7 +117,10 @@ public class EventFlagManager : MonoBehaviour
                 EventBus.do_ReadySceneTransition(4, current);
                 break;
             case EventFlag.TO_CAT_FROM_HORSE:
-                EventBus.do_ReadySceneTransition(2, current);
+            if(parameterFlags[RealFlags.CAT_ROOM_UNLOCKED])
+                {
+                    EventBus.do_ReadySceneTransition(2, current);
+                }
                 break;
             case EventFlag.TO_RECEPTION_FROM_CAT:
                 EventBus.do_ReadySceneTransition(1, current);
@@ -117,6 +128,15 @@ public class EventFlagManager : MonoBehaviour
             case EventFlag.LOST_AT_GAME:
                 EventBus.do_ReadySceneTransition(6, current);
                 break;
+            case EventFlag.UNLOCK_CAT_ROOM:
+                parameterFlags[RealFlags.CAT_ROOM_UNLOCKED] = true;
+                break;
+            case EventFlag.RECEPTIONIST:
+                parameterFlags[RealFlags.TALKED_TO_RECEPTIONIST] = true;
+                break;
+            case EventFlag.TO_ROBOT_RECEPTION:
+                EventBus.do_ReadySceneTransition(10, current);
+                break;                
         }
 
         current = EventFlag.NONE;
