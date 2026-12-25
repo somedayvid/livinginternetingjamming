@@ -43,14 +43,15 @@ public class InteractionObject : MonoBehaviour
 
     private void Interaction()
     {
-        if (flagsChain[progressionIndex] != RealFlags.NONE && EventFlagManager.Get().FlagCheck(flagsChain[progressionIndex]))
+        if(progressionIndex >= interactionsChain.Count)
         {
-            if(interactionEventChains[progressionIndex] != EventFlag.NONE)
-            {
-                EventBus.do_EventTriggered(interactionEventChains[progressionIndex]);
-            }
-            EventBus.do_DialogueChainTriggered(interactionsChain[progressionIndex]);
+            progressionIndex = interactionsChain.Count;
         }
+        if(interactionEventChains[progressionIndex] != EventFlag.NONE && EventFlagManager.Get().FlagCheck(flagsChain[progressionIndex]))
+        {
+            EventBus.do_EventTriggered(interactionEventChains[progressionIndex]);
+        }
+        EventBus.do_DialogueChainTriggered(interactionsChain[progressionIndex]);
         progressionIndex++;
     }
 

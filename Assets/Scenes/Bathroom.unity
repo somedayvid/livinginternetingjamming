@@ -407,11 +407,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8655973375234759887, guid: 559823448e7f29b48aedbf9fc250380f, type: 3}
       propertyPath: flagsChain.Array.size
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8655973375234759887, guid: 559823448e7f29b48aedbf9fc250380f, type: 3}
       propertyPath: interactionsChain.Array.size
-      value: 2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8655973375234759887, guid: 559823448e7f29b48aedbf9fc250380f, type: 3}
       propertyPath: interactionsChain2.Array.size
@@ -426,12 +426,20 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 5fde391b911cc7c4db15e77587e8e845, type: 2}
     - target: {fileID: 8655973375234759887, guid: 559823448e7f29b48aedbf9fc250380f, type: 3}
+      propertyPath: 'interactionsChain.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e6714224b374fb44ab2d220269983a6b, type: 2}
+    - target: {fileID: 8655973375234759887, guid: 559823448e7f29b48aedbf9fc250380f, type: 3}
+      propertyPath: 'interactionsChain.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 2b3b7d53f73c31443bb6fc806c3c8bbb, type: 2}
+    - target: {fileID: 8655973375234759887, guid: 559823448e7f29b48aedbf9fc250380f, type: 3}
       propertyPath: 'interactionsChain2.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: b140046caafb42f479a8816f1c40f04b, type: 2}
     - target: {fileID: 8655973375234759887, guid: 559823448e7f29b48aedbf9fc250380f, type: 3}
       propertyPath: interactionEventChains.Array.size
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -662,6 +670,10 @@ PrefabInstance:
       value: Right Stall
       objectReference: {fileID: 0}
     - target: {fileID: 8127524524377724473, guid: 0a4a4553195137348b7907366db5dd21, type: 3}
+      propertyPath: flag
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8127524524377724473, guid: 0a4a4553195137348b7907366db5dd21, type: 3}
       propertyPath: lookChain
       value: 
       objectReference: {fileID: 11400000, guid: 63f52abda989d8743b477858dd6027fa, type: 2}
@@ -673,6 +685,10 @@ PrefabInstance:
       propertyPath: interactEvent
       value: 21
       objectReference: {fileID: 0}
+    - target: {fileID: 8127524524377724473, guid: 0a4a4553195137348b7907366db5dd21, type: 3}
+      propertyPath: progressionChain
+      value: 
+      objectReference: {fileID: 11400000, guid: bba3b46248190e0448cf0e89597f8395, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1338,7 +1354,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &858235850
 MonoBehaviour:
   m_ObjectHideFlags: 0

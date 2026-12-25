@@ -12,8 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4b59e829559bf9498fbec9112a94ca2, type: 3}
   m_Name: Int_Creep3
   m_EditorClassIdentifier: Assembly-CSharp::DialogueChain
-  speakerList: 010000000100000006000000i
+  speakerList: 010000000600000006000000060000000600000006000000060000000600000006000000010000000600000001000000i
   speakerDialogue:
   - ...
-  - I once knew a man who was a carpenter
-  - "Creep Cat: \u201CI once knew a man who was a carpenter, blueprinted and built\nthe floor we stand on by himself. He had such a nice family. A wife that\nloved him dearly, a son that looked up to him, and daughter that felt\nsafe around him. A picturesque family. The man thought he was happy, but\nhe never smiled. His family had everything he didn\u2019t. They were loved,\nthey were safe, they were seen. The man thought he was happy. Couple\nweeks after he built this room, he came back and said it needed a touch\nup. As he entered the bathroom, he started to retile the floor. One by\none. And after replacing a tile, he\u2019d slipped something under the tile\nand moved on to the next. Soon as I noticed this, I asked him what he\nwas putting under those tiles. He looked at me and smiled, \u201CMy\nhappiness.\u201D And kept going. He finished the floor but never got around\nto fixing the walls.\u201D"
+  - 'I once knew a man who was a carpenter, blueprinted and built
+
+    the floor we stand on by himself.'
+  - He had such a nice family. A wife that loved him dearly, a son that looked up to him, and daughter that felt safe around him.
+  - "A picturesque family. The man thought he was happy, but\r\nhe never smiled. His family had everything he didn\u2019t."
+  - They were loved, they were safe, they were seen. The man thought he was happy.
+  - Couple weeks after he built this room, he came back and said it needed a touch up.
+  - "As he entered the bathroom, he started to retile the floor. One by one. And after replacing a tile, he\u2019d slipped something under the tile and moved on to the next."
+  - "Soon as I noticed this, I asked him what he was putting under those tiles. He looked at me and smiled, \u201CMy happiness.\u201D And kept going."
+  - He finished the floor but never got around to fixing the walls.
+  - "\u2026WHAT THE FUCK WAS THAT?! I DIDN\u2019T EVEN ASK YOU TO TALK!! WHY THE HELL DID YOU TELL ME THAT?!"
+  - :)
+  - Oh go fuck yourself.

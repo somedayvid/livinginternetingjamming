@@ -81,6 +81,9 @@ public class EventFlagManager : MonoBehaviour
     {
         switch (current)
         {
+            default:
+                print("yo dipshit, you didnt connect me to anything");
+                break;
             case EventFlag.KNOCK_KNOCK:
                 //i guess play audio omg i need to get the audio manager up fuckkkk
                 break;
@@ -124,10 +127,7 @@ public class EventFlagManager : MonoBehaviour
                 EventBus.do_ReadySceneTransition(4, current);
                 break;
             case EventFlag.TO_CAT_FROM_HORSE:
-            if(parameterFlags[RealFlags.CAT_ROOM_UNLOCKED])
-                {
-                    EventBus.do_ReadySceneTransition(2, current);
-                }
+                EventBus.do_ReadySceneTransition(2, current);
                 break;
             case EventFlag.TO_RECEPTION_FROM_CAT:
                 EventBus.do_ReadySceneTransition(1, current);
@@ -140,6 +140,7 @@ public class EventFlagManager : MonoBehaviour
                 break;
             case EventFlag.RECEPTIONIST:
                 parameterFlags[RealFlags.TALKED_TO_RECEPTIONIST] = true;
+                parameterFlags[RealFlags.CAT_ROOM_UNLOCKED] = true;
                 break;
             case EventFlag.TO_ROBOT_RECEPTION:
                 EventBus.do_ReadySceneTransition(10, current);
@@ -147,26 +148,18 @@ public class EventFlagManager : MonoBehaviour
             case EventFlag.INTERACTED_RIGHT_STALL:
                 if (parameterFlags[RealFlags.WARNED_BY_CREEPY_CAT])
                 {
-                    EventBus.do_CreepyAhhThing();
                     parameterFlags[RealFlags.DONT_SPAWN_CREEPY_CAT] = true;
+                    EventBus.do_CreepyAhhThing();
                 }
                 parameterFlags[RealFlags.WARNED_BY_CREEPY_CAT] = true;
                 break;
-            case EventFlag.CREEPYAHH_THING:
-                CreepyInteractions();
+            case EventFlag.PLAY_ARTICLE:
+                EventBus.do_ReadySceneTransition(7, current);
                 break;
+
         }
 
         current = EventFlag.NONE;
-    }
-
-    private void CreepyInteractions()
-    {
-        timesInteractedWithCreep++;
-        //switch (timesInteractedWithCreep)
-        //{
-
-        //}
     }
 
     public bool FlagCheck(RealFlags rf)
