@@ -17,11 +17,13 @@ public class VidPlayer : MonoBehaviour
     private void PlayVideo()
     {
         videoCanvas.SetActive(true);
+        AudioManager.Get().StopMusic();
         vid.Play();        
     }
 
     private void EndVideo(VideoPlayer vp)
     {
+        AudioManager.Get().PlayMusic();
         videoCanvas.SetActive(false);
         DialogueChain dc = ScriptableObject.CreateInstance<DialogueChain>();
         dc.speakerList = new List<Speaker>();

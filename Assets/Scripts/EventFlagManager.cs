@@ -86,6 +86,7 @@ public class EventFlagManager : MonoBehaviour
                 break;
             case EventFlag.KNOCK_KNOCK:
                 //i guess play audio omg i need to get the audio manager up fuckkkk
+                AudioManager.Get().PlayAudioBit("Knock");
                 break;
             case EventFlag.NONE:
                 break;
@@ -93,6 +94,7 @@ public class EventFlagManager : MonoBehaviour
                 if (parameterFlags[RealFlags.OPENED_CURTAINS])
                 {
                     EventBus.do_ReadySceneTransition(6, current);
+                    AudioManager.Get().PlayAudioBit("Computer");
                 }
                 break;
             case EventFlag.TO_HUB:
@@ -109,28 +111,36 @@ public class EventFlagManager : MonoBehaviour
                 if(parameterFlags[RealFlags.CAT_ROOM_UNLOCKED])
                 {
                    EventBus.do_ReadySceneTransition(2, current); 
+                   AudioManager.Get().PlayAudioBit("Door");
                 }
                 break;
             case EventFlag.TO_BATHROOM_FROM_RECEPTION:
                 EventBus.do_ReadySceneTransition(3, current);
+                AudioManager.Get().PlayAudioBit("Door");
                 break;
             case EventFlag.TO_RECEPTION_FROM_BATHROOM:
                 EventBus.do_ReadySceneTransition(1, current);
+                AudioManager.Get().PlayAudioBit("Door");
                 break;
             case EventFlag.TO_BOSS_FROM_HORSE:
                 EventBus.do_ReadySceneTransition(5, current);
+                AudioManager.Get().PlayAudioBit("Door");
                 break;
             case EventFlag.TO_HORSE_FROM_BOSS:
                 EventBus.do_ReadySceneTransition(4, current);
+                AudioManager.Get().PlayAudioBit("Door");
                 break;
             case EventFlag.TO_HORSE_FROM_CAT:
                 EventBus.do_ReadySceneTransition(4, current);
+                AudioManager.Get().PlayAudioBit("Door");
                 break;
             case EventFlag.TO_CAT_FROM_HORSE:
                 EventBus.do_ReadySceneTransition(2, current);
+                AudioManager.Get().PlayAudioBit("Door");
                 break;
             case EventFlag.TO_RECEPTION_FROM_CAT:
                 EventBus.do_ReadySceneTransition(1, current);
+                AudioManager.Get().PlayAudioBit("Door");
                 break;
             case EventFlag.LOST_AT_GAME:
                 EventBus.do_ReadySceneTransition(6, current);

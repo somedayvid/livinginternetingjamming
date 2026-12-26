@@ -164,7 +164,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.3
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -2072,7 +2072,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 3ebdd81b188bc9342ad636fb5d763e0d, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.2
+  m_Volume: 0.08
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -2538,6 +2538,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3aa5de9eea8e22542aba24cddef4199e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  audioClips:
+  - {fileID: 8300000, guid: 826c7c30a6903234198b1f6c8c567c7a, type: 3}
+  - {fileID: 8300000, guid: 8bdf9304514d04947862a39609b5d789, type: 3}
+  musicPlayer: {fileID: 0}
+  sfxPlayer: {fileID: 0}
 --- !u!1 &2136225269
 GameObject:
   m_ObjectHideFlags: 0

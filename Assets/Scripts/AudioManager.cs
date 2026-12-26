@@ -4,6 +4,18 @@ using System.Collections;
 
 public class AudioManager : MonoBehaviour
 {
+    public static AudioManager instance;
+    
+    public static AudioManager Get()
+    {
+        return instance;
+    }
+
+    private void Awake()
+    {
+        instance = this;    
+    }
+
     public List<AudioClip> audioClips;
     private Dictionary<string, AudioClip> nameClipPairs;
 
@@ -40,7 +52,7 @@ public class AudioManager : MonoBehaviour
         PlayMusic();
     }
 
-    private void PlayMusic()
+    public void PlayMusic()
     {
         musicPlayer.UnPause();
     }
