@@ -12,6 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4b59e829559bf9498fbec9112a94ca2, type: 3}
   m_Name: Int_TallCat
   m_EditorClassIdentifier: Assembly-CSharp::DialogueChain
-  speakerList: 01000000i
+  speakerList: 01000000070000000100000007000000010000000700000001000000070000000100000007000000010000000700000007000000010000000100000007000000i
   speakerDialogue:
-  - 
+  - "Hey you! What\u2019s your name?"
+  - "Oh uh\u2026I don\u2019t really have a name, they just refer to me as Tall Cat."
+  - Huh. Wonder why.
+  - "You don\u2019t look like a usual customer, considering you\u2019re talking to me, is this your first time here?"
+  - Yup, though not willingly. Hey, could I ask you a question?
+  - "uhm sure. Oh! Uh, the weather\u2019s fine up here."
+  - Not what I gonna ask but thank you for the forecast today.
+  - "Sorry, it\u2019s just a common question\u2026"
+  - "Don\u2019t worry about it. Can you tell me anything about people sucked into their computers randomly?"
+  - "Wow, I\u2019ve never gotten that question before! But I\u2019m sorry to say that I have no idea what you\u2019re talking about."
+  - Rats!
+  - "But you try asking the other cats, or if you\u2019re really stumped, you can ask our manager!"
+  - "Lots of shady stuff goes on in his room\u2026"
+  - "That sounds incredibly scary and I\u2019m scared now, but I\u2019ll do it since I see no other option. "
+  - Thank you Tall Cat.
+  - "You\u2019re welcome, miss! Good luck!"
