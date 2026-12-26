@@ -22,12 +22,12 @@ public class Assistant : MonoBehaviour
 
     private bool makeChoice = false;
 
+    public GameObject check;
+    public GameObject x;
+
     private void Start()
     {        
         correctChoiceIndex = new int[2];
-
-        StartCoroutine("PlayAnimIn");
-        PlayAnimIn();
     }
 
     private IEnumerator PlayAnimIn()
@@ -92,14 +92,23 @@ public class Assistant : MonoBehaviour
         if(correctChoiceIndex[choiceIndex] == 1)
         {
             result = "Won";
+            StartCoroutine("ShowCheck");
         }
         else
         {
             result = "Lost";
+            x.SetActive(true);
             StartCoroutine("LeaveGame");
         }
         correctChoiceIndex = new int[2];
         StartCoroutine("PlayAnimOut", result);
+    }
+
+    private IEnumerator ShowCheck()
+    {
+        check.SetActive(true);
+        yield return new WaitForSeconds(1.2f);
+        check.SetActive(false);
     }
 
     private IEnumerator LeaveGame()
@@ -118,5 +127,6 @@ public class Assistant : MonoBehaviour
     public void StartGame()
     {
         instructionScreen.SetActive(false);
+        StartCoroutine("PlayAnimIn");
     }
 }
