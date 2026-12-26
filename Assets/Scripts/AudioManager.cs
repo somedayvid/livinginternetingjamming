@@ -1,16 +1,47 @@
 using UnityEngine;
+using System.Collections.Generic;
+using System.Collections;
 
 public class AudioManager : MonoBehaviour
 {
+    public List<AudioClip> audioClips;
+    private Dictionary<string, AudioClip> nameClipPairs;
+
+    public AudioSource musicPlayer;
+    public AudioSource sfxPlayer;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        nameClipPairs = new Dictionary<string, AudioClip>();
+
+        foreach(AudioClip ac in audioClips)
+        {
+            nameClipPairs.Add(ac.name, ac);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public void PlayAudioBit(string audioName)
     {
-        
+        sfxPlayer.PlayOneShot(nameClipPairs[audioName]);
+    }
+
+    public void StopMusic(float startAgain = 0.0f)
+    {
+        musicPlayer.Pause();
+        if(startAgain > 0.0f)
+        {
+            StartCoroutine("RestartMusic", startAgain);
+        }
+    }
+
+    private IEnumerator RestartMusic(float time)
+    {
+        yield return new WaitForSeconds(time);
+        PlayMusic();
+    }
+
+    private void PlayMusic()
+    {
+        musicPlayer.UnPause();
     }
 }
