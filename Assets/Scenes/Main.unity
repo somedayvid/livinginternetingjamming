@@ -1398,7 +1398,8 @@ PolygonCollider2D:
   m_Points:
     m_Paths:
     - - {x: -5.928596, y: 0.21966112}
-      - {x: -7.687218, y: -0.7982057}
+      - {x: -6.63211, y: -0.06107539}
+      - {x: -6.6665635, y: -2.2729158}
       - {x: -6.297857, y: -2.9339576}
       - {x: -5.0082893, y: -0.7037307}
   m_UseDelaunayMesh: 1
@@ -2541,8 +2542,9 @@ MonoBehaviour:
   audioClips:
   - {fileID: 8300000, guid: 826c7c30a6903234198b1f6c8c567c7a, type: 3}
   - {fileID: 8300000, guid: 8bdf9304514d04947862a39609b5d789, type: 3}
-  musicPlayer: {fileID: 0}
-  sfxPlayer: {fileID: 0}
+  - {fileID: 8300000, guid: 685a271a2b40a0b4aaf28313542d2c35, type: 3}
+  musicPlayer: {fileID: 1648262405}
+  sfxPlayer: {fileID: 137154398}
 --- !u!1 &2136225269
 GameObject:
   m_ObjectHideFlags: 0

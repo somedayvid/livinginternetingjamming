@@ -112,11 +112,11 @@ public class Assistant : MonoBehaviour
 
     public void CancelGame()
     {
-        instructionScreen.SetActive(false);
+        EventBus.do_EventTriggered(EventFlag.LOST_AT_GAME);
     }
 
     public void StartGame()
     {
-        EventBus.do_EventTriggered(EventFlag.LOST_AT_GAME);
+        instructionScreen.SetActive(false);
     }
 }
