@@ -113,16 +113,17 @@ public class Assistant : MonoBehaviour
 
     private IEnumerator Lose()
     {
-        text.text = "INFERIOR LIFEFORM DETECTED. A-HA-HA-HA-HA";
+        text.text = "LOOKS LIKE IT WASN'T SO EASY AFTER ALL";
         yield return new WaitForSeconds(1.5f);
         Reset();
     }
 
     private IEnumerator Win()
     {
-        text.text = "BZZT BZZT, H-HOW TO WH-WHAT?";
+        text.text = "BZZT BZZT, WH-WHAT?";
         yield return new WaitForSeconds(1.5f);
         rob.Reactivated();
+        EventFlagManager.Get().SetFlag(RealFlags.BEAT_ARTICLE);
     }
 
     private void Reset()

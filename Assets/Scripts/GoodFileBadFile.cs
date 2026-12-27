@@ -121,7 +121,7 @@ public class GoodFileBadFile : MonoBehaviour
         yield return new WaitForSeconds(2.0f);
         if (points >= required)
         {
-            bossScene.gameObject.SetActive(true);
+            EventFlagManager.Get().SetFlag(RealFlags.BEAT_SORTING);
             bossScene.Reactivated();
         }
         else

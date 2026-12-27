@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using System.Collections;
 using TMPro;
+using System.Linq.Expressions;
 
 public class BombApple : MonoBehaviour
 {
@@ -12,8 +13,6 @@ public class BombApple : MonoBehaviour
     public GameObject environment;
     public GameObject canvas;
 
-    public Sprite uppeeler;
-    public Sprite downpeeler;
     private float secondsSurvived = 0.0f;
 
     private float acceleration = 0.5f;
@@ -29,6 +28,14 @@ public class BombApple : MonoBehaviour
     public GameObject skull;
     List<GameObject> skulls = new List<GameObject>();
 
+    private int countDown = 3;
+
+    public Animator catAnim;
+    public Animator playerAnim;
+    public Animator peelerAnim;
+
+    public RobotApplesScene robap;
+
     private void Start()
     {
         sr = GetComponent<SpriteRenderer>();
@@ -37,43 +44,39 @@ public class BombApple : MonoBehaviour
 
     private void Update()
     {
-        if (!started)
-        {
-            if (Mouse.current.leftButton.wasPressedThisFrame)
-            {
-                started = true;
-                heldDown = true;
-            }
-            return;
-        }
+        if (!started) return;
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             heldDown = true;
+            peelerAnim.SetBool("down", true);
         }
         else if(Mouse.current.leftButton.wasReleasedThisFrame)
         {
             heldDown = false;
+            peelerAnim.SetBool("down", false);
         }
 
         if (heldDown)
         {
             bc.enabled = true;
-            sr.sprite = downpeeler;
             velocity = Mathf.Clamp(velocity + acceleration * Time.deltaTime, 0.0f, maxVelocity);
         }
         else
         {
             bc.enabled = false;
-            sr.sprite = uppeeler;
             velocity = Mathf.Clamp(velocity - deceleration * Time.deltaTime, 0.0f, maxVelocity);
         }
 
-        secondsSurvived += Time.deltaTime;
         if (secondsSurvived >= 30.0f)
         {
             started = false;
             Win();
+        }
+        else if(secondsSurvived <= 30.0f && heldDown)
+        {
+            secondsSurvived += Time.deltaTime;
+            text.text = ((int)secondsSurvived).ToString();
         }
 
         MoveSkulls();
@@ -121,20 +124,42 @@ public class BombApple : MonoBehaviour
         }
     }
 
-    private void StartGame()
+    public void StartGame()
     {
+        StartCoroutine("CountDown");
+    }
+
+    private IEnumerator CountDown()
+    {
+        for(int i = 0; i < countDown; i++)
+        {
+            text.text = countDown.ToString();
+            yield return new WaitForSeconds(1);
+        }
+
+        text.text = "GO!!!!";
+        StartPlaying();
+    }
+
+    private void StartPlaying()
+    {
+        started = true;
         StartCoroutine("SpawnSkull");
+        catAnim.SetTrigger("Started");
     }
 
     private IEnumerator Win()
     {
-        text.text = "NOOOOO, WE BLEW UP.";
+        catAnim.SetTrigger("Explosion");
+        text.text = "WINNER WINNER CHICKEN DINNER!";
         yield return new WaitForSeconds(2.5f);
-        //EventBus
+        EventFlagManager.Get().SetFlag(RealFlags.BEAT_APPLE);
+        robap.Reactivated();
     }
 
     private IEnumerator Lose()
     {
+        playerAnim.SetTrigger("Explosion");
         text.text = "YOU BLEW UP. DISQUALIFIED. AHAHAHA YOU ONLY SURVIVED FOR: "  + secondsSurvived + " seconds!";
         yield return new WaitForSeconds(2.0f);
         EventBus.do_ReadySceneTransition(7, EventFlag.NONE);

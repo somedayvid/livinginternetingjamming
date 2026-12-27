@@ -15,6 +15,9 @@ public enum Speaker
     CREEPY_CAT,
     TALL_CAT,
     ZOOTED_CAT,
+    ROBO_RECEPTIONIST,
+    HOST,
+    CORRUPTED_BOSS,
 }
 
 public class DialogueManager : MonoBehaviour

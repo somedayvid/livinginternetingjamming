@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4b59e829559bf9498fbec9112a94ca2, type: 3}
+  m_Name: Int_RoboReceptionist
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueChain
+  speakerList: 010000000900000001000000090000000100000009000000010000000900000001000000i
+  speakerDialogue:
+  - Hey there! i was told by some balding cat that i was able to leave through here but this just seems like another zone...
+  - BEEP BOOP BEEP BOOP
+  - Extremely helpful advice i shall be taking my leave then.
+  - MY LIFE IS SO HARD, MY WORK IS SO HARD, I HATE MY FAT CIRCUITED ROBO LIFE!
+  - If you're trying to get me to feel bad for you then it's lowkey working, what's wrong?
+  - MY BOSS IS FORCING ME TO READ THROUGH ARTICLES AND APPROVE OR DENY THEM, SUCH HARD WORK, SUCH HARD WORK.
+  - And now i no longer feel bad for you. you have the easiest job ever...
+  - WILL YOU HELP ME? I'LL PAY YOU IN MY GRATITUDE THAT I DON'T HAVE SINCE I AM STEEL.
+  - ughhhh

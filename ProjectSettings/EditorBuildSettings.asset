@@ -44,5 +44,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Robot Boss Room.unity
     guid: b054af99479357d43a925ba2db4271fd
+  - enabled: 1
+    path: Assets/Scenes/RobotApples.unity
+    guid: 7779399d85ea2cd4495b94c0d03c1bbf
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

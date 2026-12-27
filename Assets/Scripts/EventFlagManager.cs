@@ -59,6 +59,7 @@ public enum RealFlags
     BEAT_SORTING,
     BEAT_APPLE,
     BEAT_ARTICLE,
+    APPLE_DOOR_UNLOCKED,
 }
 
 //NGL I DONT THINK I AM USING FLAGS CORRECTLY AT ALL
@@ -127,6 +128,16 @@ public class EventFlagManager : MonoBehaviour
                 else 
                 {
                     EventBus.do_StartSortingGame();
+                }
+                break;
+            case EventFlag.PLAY_ARTICLE:
+                if (parameterFlags[RealFlags.BEAT_ARTICLE])
+                {
+                    parameterFlags[RealFlags.APPLE_DOOR_UNLOCKED] = true;
+                }
+                else
+                {
+                    EventBus.do_StartArticleGame();
                 }
                 break;
             default:
@@ -243,6 +254,12 @@ public class EventFlagManager : MonoBehaviour
                 {
                     parameterFlags[RealFlags.DISPENSER_INTERACTED] = true;
                     EventBus.do_Activate_Nibble();
+                }
+                break;
+            case EventFlag.TO_APPLE_FROM_ROBOT_RECEPTIONIST:
+                if (parameterFlags[RealFlags.APPLE_DOOR_UNLOCKED])
+                {
+                    EventBus.do_ReadySceneTransition(13, current);
                 }
                 break;
         }

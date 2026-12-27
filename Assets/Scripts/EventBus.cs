@@ -140,4 +140,10 @@ public static class EventBus
     {
         on_StartArticleGame.Invoke();
     }
+
+    public static event UnityAction on_StartApplesGame;
+    public static void do_StartApplesGame()
+    {
+        on_StartApplesGame.Invoke();
+    }
 }
