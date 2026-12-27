@@ -40,33 +40,47 @@ public class PlayerController : MonoBehaviour
              agent.hasPath &&
              agent.remainingDistance < 0.1f)
         {
-            destinationReached = true;
+            DestinationArrived();
+        }
+           
+    }
 
-            pac.ParameterTrigger("walking", false);
-            if (pendingInteraction != null)
-            {
-                if (pendingIsLook)
-                {
-                    pendingInteraction.Look();
-                }
-                else 
-                {
-                    pendingInteraction.Interact();
-                    pac.ParameterTrigger("interact", true);
-                    StartCoroutine("Interact");
-                }
-                pendingInteraction = null;
-                EventBus.do_PlayerReachedDestination();
-            }
+    private void DestinationArrived()
+    {
+        destinationReached = true;
+
+        pac.ParameterTrigger("walking", false);
+        if (pendingInteraction != null)
+        {
             if (agent.transform.position.x - seekPos.x < 0) { sprite.flipX = true; }
             else sprite.flipX = false;
-
-            seekPos = Vector3.zero;
-
-            if (doLock)
+            
+            if(doLock)
             {
-                EventBus.do_PlayerLock(true);
+                if (agent.transform.position.x - pendingInteraction.transform.position.x < 0) { sprite.flipX = true; }
+                else sprite.flipX = false;
             }
+
+            if (pendingIsLook)
+            {
+                pendingInteraction.Look();
+            }
+            else 
+            {
+                pendingInteraction.Interact();
+                pac.ParameterTrigger("interact", true);
+                StartCoroutine("Interact");
+            }
+            pendingInteraction = null;
+            EventBus.do_PlayerReachedDestination();
+        }
+
+
+        seekPos = Vector3.zero;
+
+        if (doLock)
+        {
+            EventBus.do_PlayerLock(true);
         }
     }
 
@@ -84,13 +98,18 @@ public class PlayerController : MonoBehaviour
         seekPos.z = 0;
         agent.destination = seekPos;
         destinationReached = false;
-
+        if(Vector2.Distance(transform.position, seekPos) <= 0.001f)
+        {
+            DestinationArrived();
+            return;
+        }
         pac.ParameterTrigger("walking", true);
         if (agent.transform.position.x - agent.destination.x < 0) { sprite.flipX = true; }
         else sprite.flipX = false;
 
         this.doLock = doLock;
         this.seekPos = seekPos;
+
     }
 
     private void OnDisable()

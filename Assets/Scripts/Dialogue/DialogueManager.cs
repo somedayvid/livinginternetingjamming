@@ -125,6 +125,13 @@ public class DialogueManager : MonoBehaviour
         Destroy(dqs[0]);
         dqs.RemoveAt(0);
         EventBus.do_PlayerLock(false);
+        StartCoroutine("DialogueDoneTrigger");
+    }
+
+    private IEnumerator DialogueDoneTrigger()
+    {
+        yield return new WaitForSeconds(0.35f);
+        EventBus.do_DialogueFinished();
     }
 
     private void OnDisable()

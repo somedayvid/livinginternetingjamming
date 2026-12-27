@@ -69,6 +69,7 @@ public class EventFlagManager : MonoBehaviour
     }
 
     private EventFlag current = EventFlag.NONE;
+    private EventFlag currentDialogueComplete = EventFlag.NONE;
 
     public Dictionary<RealFlags, bool> parameterFlags;
 
@@ -80,6 +81,7 @@ public class EventFlagManager : MonoBehaviour
     {
         EventBus.on_EventTriggered += AssignCurrentFlag;
         EventBus.on_PlayerReachedDestination += ProcessEvent;
+        EventBus.on_DialogueFinished += ProcessDialogueCompleteEvents;
     }
 
     void Awake()
@@ -95,11 +97,31 @@ public class EventFlagManager : MonoBehaviour
 
         //TEST CODE
         parameterFlags[RealFlags.OPENED_CURTAINS] = true;
+        parameterFlags[RealFlags.CAT_ROOM_UNLOCKED] = true;
     }
 
     private void AssignCurrentFlag(EventFlag flag)
     {
         current = flag;
+        currentDialogueComplete = flag;
+    }
+
+    private void ProcessDialogueCompleteEvents()
+    {
+        switch (currentDialogueComplete)
+        {
+            case EventFlag.BUFF_FLEX:
+                AudioManager.Get().PlayAudioBit("BuffFlex");
+
+                EventBus.do_SpeakerAction("Flex", SpeakerDictionary.GetSpeaker(Speaker.BUFF_CAT).anim);
+
+                StartCoroutine(ResetAnimation(SpeakerDictionary.GetSpeaker(Speaker.BUFF_CAT).anim, 1.0f));
+                break;
+            default:
+                print("You kind of suck ngl");
+            break;
+        }
+        currentDialogueComplete = EventFlag.NONE;
     }
 
     private void ProcessEvent()
@@ -211,15 +233,7 @@ public class EventFlagManager : MonoBehaviour
                     EventBus.do_Activate_Nibble();
                 }
                 break;
-            case EventFlag.BUFF_FLEX:
-                AudioManager.Get().PlayAudioBit("BuffFlex");
-
-                EventBus.do_SpeakerAction("Flex", SpeakerDictionary.GetSpeaker(Speaker.FAT_CAT).anim);
-
-                StartCoroutine(ResetAnimation(SpeakerDictionary.GetSpeaker(Speaker.FAT_CAT).anim, 1.0f));
-                break;
         }
-
         current = EventFlag.NONE;
     }
 
@@ -250,5 +264,6 @@ public class EventFlagManager : MonoBehaviour
     {
         EventBus.on_EventTriggered -= AssignCurrentFlag;
         EventBus.on_PlayerReachedDestination -= ProcessEvent;
+        EventBus.on_DialogueFinished -= ProcessDialogueCompleteEvents;
     }
 }

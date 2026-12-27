@@ -123,4 +123,10 @@ public static class EventBus
         on_PlayerLock?.Invoke(ol);
     }
 
+    public static event UnityAction on_DialogueFinished;
+    public static void do_DialogueFinished()
+    {
+        on_DialogueFinished?.Invoke();
+    }
+
 }
