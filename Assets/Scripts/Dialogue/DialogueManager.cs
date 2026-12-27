@@ -86,9 +86,9 @@ public class DialogueManager : MonoBehaviour
 
         if(sp?.SpeakerChar != previousSp?.SpeakerChar)
         {
-            if(sp.SpeakerChar == Speaker.BOSS)
+            if(sp.SpeakerChar == Speaker.BOSS && sp.Line == "DON'T CALL ME BALD!! YOU'RE NOT THE BOSS OF MY SCALP!!")
             {
-                EventBus.do_SpeakerAction("Yell", SpeakerDictionary.GetSpeaker(previousSp.SpeakerChar).anim);
+                EventBus.do_SpeakerAction("Yell", SpeakerDictionary.GetSpeaker(sp.SpeakerChar).anim);
             }
             else
             {
