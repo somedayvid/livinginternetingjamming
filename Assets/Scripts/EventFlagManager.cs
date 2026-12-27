@@ -71,6 +71,7 @@ public class EventFlagManager : MonoBehaviour
 
     public Dictionary<RealFlags, bool> parameterFlags;
 
+    public EventFlag doorDirectionEntered = EventFlag.NONE;
 
     private int timesInteractedWithCreep = 0;
 
@@ -115,7 +116,6 @@ public class EventFlagManager : MonoBehaviour
                 {
                     EventBus.do_ReadySceneTransition(1, current);
                     AudioManager.Get().PlayAudioBit("Computer");
-                    parameterFlags[RealFlags.ENTERED_RECEPTION] = true;
                     AudioManager.Get().StopMusic(1.0f);
                 }
                 break;
@@ -133,36 +133,36 @@ public class EventFlagManager : MonoBehaviour
                 if(parameterFlags[RealFlags.CAT_ROOM_UNLOCKED])
                 {
                    EventBus.do_ReadySceneTransition(2, current); 
-                   EnterDoor();
+                   EnterDoor(EventFlag.TO_CAT_FROM_RECEPTION);
                 }
                 break;
             case EventFlag.TO_BATHROOM_FROM_RECEPTION:
                 EventBus.do_ReadySceneTransition(3, current);
-                EnterDoor();
+                EnterDoor(EventFlag.TO_BATHROOM_FROM_RECEPTION);
                 break;
             case EventFlag.TO_RECEPTION_FROM_BATHROOM:
                 EventBus.do_ReadySceneTransition(1, current);
-                EnterDoor();
+                EnterDoor(EventFlag.TO_RECEPTION_FROM_BATHROOM);
                 break;
             case EventFlag.TO_BOSS_FROM_HORSE:
                 EventBus.do_ReadySceneTransition(5, current);
-                EnterDoor();
+                EnterDoor(EventFlag.TO_BOSS_FROM_HORSE);
                 break;
             case EventFlag.TO_HORSE_FROM_BOSS:
                 EventBus.do_ReadySceneTransition(4, current);
-                EnterDoor();
+                EnterDoor(EventFlag.TO_HORSE_FROM_BOSS);
                 break;
             case EventFlag.TO_HORSE_FROM_CAT:
                 EventBus.do_ReadySceneTransition(4, current);
-                EnterDoor();
+                EnterDoor(EventFlag.TO_HORSE_FROM_CAT);
                 break;
             case EventFlag.TO_CAT_FROM_HORSE:
                 EventBus.do_ReadySceneTransition(2, current);
-                EnterDoor();
+                EnterDoor(EventFlag.TO_CAT_FROM_HORSE);
                 break;
             case EventFlag.TO_RECEPTION_FROM_CAT:
                 EventBus.do_ReadySceneTransition(1, current);
-                EnterDoor();
+                EnterDoor(EventFlag.TO_RECEPTION_FROM_CAT);
                 break;
             case EventFlag.LOST_AT_GAME:
                 EventBus.do_ReadySceneTransition(6, current);
@@ -212,15 +212,21 @@ public class EventFlagManager : MonoBehaviour
         current = EventFlag.NONE;
     }
 
-    private void EnterDoor()
+    private void EnterDoor(EventFlag flag)
     {
         AudioManager.Get().StopMusic(0.5f);
         AudioManager.Get().PlayAudioBit("Door");
+        doorDirectionEntered = flag;
     }
 
     public bool FlagCheck(RealFlags rf)
     {
         return parameterFlags[rf];
+    }
+
+    public void SetFlag(RealFlags rf)
+    {
+        parameterFlags[rf] = true;
     }
 
     private void OnDisable()

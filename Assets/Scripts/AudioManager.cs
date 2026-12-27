@@ -30,6 +30,8 @@ public class AudioManager : MonoBehaviour
         {
             nameClipPairs.Add(ac.name, ac);
         }
+
+        StopMusic();
     }
 
     public void PlayAudioBit(string audioName)

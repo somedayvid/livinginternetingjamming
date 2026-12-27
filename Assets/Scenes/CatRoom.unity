@@ -2106,15 +2106,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4085054565122668131, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7528607892063017440, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.43
+      value: 5.72
       objectReference: {fileID: 0}
     - target: {fileID: 7528607892063017440, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.23
+      value: -1.45
       objectReference: {fileID: 0}
     - target: {fileID: 7528607892063017440, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2625,6 +2625,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1249171443}
   - component: {fileID: 1249171442}
+  - component: {fileID: 1249171444}
   m_Layer: 0
   m_Name: Nibble
   m_TagString: Untagged
@@ -2707,6 +2708,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1249171444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1249171441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c2676ac64777be4280f87de5d05efd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SingularStateAnimator
+  frames:
+  - {fileID: -3492682113189541892, guid: cf3d74162a566394eb119e411afdf2aa, type: 3}
+  - {fileID: 3676903391547977987, guid: cf3d74162a566394eb119e411afdf2aa, type: 3}
+  frameRate: 0.4
 --- !u!1 &1369493458
 GameObject:
   m_ObjectHideFlags: 0
@@ -3058,10 +3075,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.76406205, y: -0.10890865}
-      - {x: 1.0987139, y: -0.050468445}
-      - {x: 0.77372974, y: -0.15248153}
-      - {x: -0.6290049, y: 0.20496523}
+    - - {x: 0.78752756, y: 0.015604973}
+      - {x: 1.1407462, y: 0.09364128}
+      - {x: 0.797748, y: -0.04439947}
+      - {x: -0.7950141, y: 0.7017101}
   m_UseDelaunayMesh: 1
 --- !u!1001 &1691914849
 PrefabInstance:

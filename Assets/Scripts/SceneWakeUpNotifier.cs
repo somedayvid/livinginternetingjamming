@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class SceneWakeUpNotifier : MonoBehaviour
@@ -6,13 +7,31 @@ public class SceneWakeUpNotifier : MonoBehaviour
     public bool doTransition = true;
     public RealFlags flag = RealFlags.NONE; 
     public DialogueChain onFirstDialogue;
+    public List<EventFlag> flagToSpot;
+    public List<Transform> spotToSpawn;
+    public List<bool> facingLeft;
+    public GameObject player;
     void Awake()
     {
         EventBus.do_NewSceneLoaded();
-        if (EventFlagManager.Get().FlagCheck(flag))
+        if (EventFlagManager.Get().FlagCheck(flag) && flag != RealFlags.NONE)
         {
             EventBus.do_DialogueChainTriggered(onFirstDialogue);
             EventBus.do_PlayerReachedDestination();
+            EventFlagManager.Get().SetFlag(flag);
+        }
+
+        EventFlag doorDirection = EventFlagManager.Get().doorDirectionEntered;
+        for(int i = 0; i < flagToSpot.Count; i++)
+        {
+            if(flagToSpot[i] == doorDirection)
+            {
+                player.transform.position = spotToSpawn[i].position;
+                if (!facingLeft[i])
+                {
+                    player.transform.GetChild(0).GetComponent<SpriteRenderer>().flipX = true;
+                }
+            }
         }
     }
 }
