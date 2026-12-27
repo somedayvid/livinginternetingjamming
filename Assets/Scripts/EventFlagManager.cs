@@ -54,6 +54,7 @@ public enum RealFlags
     DISPENSER_INTERACTED,
     INTERACTED_FAT_CAT,
     JUST_TRUE,
+    ENTERED_RECEPTION,
 
 }
 
@@ -114,6 +115,7 @@ public class EventFlagManager : MonoBehaviour
                 {
                     EventBus.do_ReadySceneTransition(1, current);
                     AudioManager.Get().PlayAudioBit("Computer");
+                    parameterFlags[RealFlags.ENTERED_RECEPTION] = true;
                 }
                 break;
             case EventFlag.TO_HUB:
