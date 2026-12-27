@@ -27,6 +27,9 @@ EditorBuildSettings:
     path: Assets/Scenes/ComputerHub.unity
     guid: 788f2b34b2255b041a4ea2ea79810a1e
   - enabled: 1
+    path: Assets/Scenes/GoodFileBadFile.unity
+    guid: fa5b54fe55e05514180822927d3ce356
+  - enabled: 1
     path: Assets/Scenes/Assistant.unity
     guid: b94cf96ae64b65c4e8a5a9437cc25eed
   - enabled: 1
