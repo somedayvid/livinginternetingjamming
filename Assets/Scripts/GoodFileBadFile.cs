@@ -45,7 +45,7 @@ public class GoodFileBadFile : MonoBehaviour
             text.color = Color.red;
         }
 
-        text.text = ((int)time).ToString();
+        text.text = "Time Left: " + ((int)time).ToString();
 
         if (waitingForPlayer)
         {
@@ -89,7 +89,7 @@ public class GoodFileBadFile : MonoBehaviour
             incorrect.SetActive(true);
         }
         
-        pointsText.text = points.ToString();
+        pointsText.text = "Files Sorted: " + points.ToString();
 
         yield return new WaitForSeconds(0.2f);
 
@@ -106,7 +106,7 @@ public class GoodFileBadFile : MonoBehaviour
 
     private IEnumerator EndGame()
     {
-        text.text = "Game over!\n You correctly sorted " + points.ToString() + " files!";
+        text.text = "You correctly sorted " + points.ToString() + " files!";
         yield return new WaitForSeconds(2.0f);
         EventBus.do_EventTriggered(EventFlag.LOST_AT_GAME);
     }
