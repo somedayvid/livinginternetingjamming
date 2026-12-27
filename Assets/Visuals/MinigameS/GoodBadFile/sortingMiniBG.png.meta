@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: 8a2ea429cdd6f454886e89de4eb30730
+guid: a2c7874da4752cc46ab3ba0415cec6f6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6055003984592946175
-    second: goodFolder_0
-  - first:
-      213: 4790073968485723080
-    second: goodFolder_1
+      213: -8579635092245957481
+    second: articleBG_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -54,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 60
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -131,45 +128,45 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: goodFolder_0
+      name: sortingMiniBG_0
       rect:
         serializedVersion: 2
-        x: 270
-        y: 249
-        width: 203
-        height: 157
+        x: 0
+        y: 0
+        width: 800
+        height: 600
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ff3cc3f0b02b70450800000000000000
-      internalID: 6055003984592946175
+      spriteID: 0bb47e88fb7cd504abd29fbd2fc40ab9
+      internalID: -1444141161
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: goodFolder_1
+      name: sortingMiniBG_1
       rect:
         serializedVersion: 2
-        x: 1069
-        y: 245
-        width: 204
-        height: 161
+        x: 800
+        y: 0
+        width: 800
+        height: 600
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8cbef6b35e2c97240800000000000000
-      internalID: 4790073968485723080
+      spriteID: 05010347b8e70534886fbf440fe44588
+      internalID: -1078581349
       vertices: []
       indices: 
       edges: []
@@ -178,7 +175,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 9d15212344525374da70d55dcdce1e6d
     internalID: 0
     vertices: []
     indices: 
@@ -186,10 +183,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":1.0},"gridSpriteSize":{"x":800.0,"y":600.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      goodFolder_0: 6055003984592946175
-      goodFolder_1: 4790073968485723080
+      sortingMiniBG_0: -1444141161
+      sortingMiniBG_1: -1078581349
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

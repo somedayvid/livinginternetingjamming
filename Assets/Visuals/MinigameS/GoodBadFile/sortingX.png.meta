@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a2c7874da4752cc46ab3ba0415cec6f6
+guid: b00fc79479927d54bb992b527287257e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8579635092245957481
-    second: articleBG_0
+      213: 4950915254474075585
+    second: sortingX_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -111,62 +111,27 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WindowsStoreApps
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: sortingMiniBG_0
+      name: sortingX_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 800
-        height: 600
+        x: 8
+        y: 9
+        width: 79
+        height: 84
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 0bb47e88fb7cd504abd29fbd2fc40ab9
-      internalID: -1444141161
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: sortingMiniBG_1
-      rect:
-        serializedVersion: 2
-        x: 800
-        y: 0
-        width: 800
-        height: 600
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 05010347b8e70534886fbf440fe44588
-      internalID: -1078581349
+      spriteID: 1cd6dff513f25b440800000000000000
+      internalID: 4950915254474075585
       vertices: []
       indices: 
       edges: []
@@ -175,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 9d15212344525374da70d55dcdce1e6d
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -183,12 +148,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":1.0},"gridSpriteSize":{"x":800.0,"y":600.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      sortingMiniBG_0: -1444141161
-      sortingMiniBG_1: -1078581349
+      sortingX_0: 4950915254474075585
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
