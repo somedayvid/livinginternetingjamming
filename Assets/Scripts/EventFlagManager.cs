@@ -91,6 +91,9 @@ public class EventFlagManager : MonoBehaviour
             parameterFlags.Add(rf, false);
         }
         parameterFlags[RealFlags.JUST_TRUE] = true;
+
+        //TEST CODE
+        parameterFlags[RealFlags.OPENED_CURTAINS] = true;
     }
 
     private void AssignCurrentFlag(EventFlag flag)

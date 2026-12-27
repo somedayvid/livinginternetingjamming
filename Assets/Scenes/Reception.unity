@@ -1521,6 +1521,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 108513145496748292, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+      propertyPath: characterIdentifier
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2057929648966346191, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
       propertyPath: perspectiveScaler
       value: 20

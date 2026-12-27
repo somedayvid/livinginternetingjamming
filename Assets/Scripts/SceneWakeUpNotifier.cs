@@ -11,14 +11,16 @@ public class SceneWakeUpNotifier : MonoBehaviour
     public List<Transform> spotToSpawn;
     public List<bool> facingLeft;
     public GameObject player;
-    void Awake()
+    void Start()
     {
-        EventBus.do_NewSceneLoaded();
-        if (!EventFlagManager.Get().FlagCheck(flag) && flag != RealFlags.NONE)
-        {
-            EventBus.do_DialogueChainTriggered(onFirstDialogue);
-            EventBus.do_PlayerReachedDestination();
-            EventFlagManager.Get().SetFlag(flag);
+        if(doTransition){ EventBus.do_NewSceneLoaded(); }
+        if(flag != RealFlags.NONE){
+            if (!EventFlagManager.Get().FlagCheck(flag))
+            {
+                EventBus.do_DialogueChainTriggered(onFirstDialogue);
+                EventBus.do_PlayerReachedDestination();
+                EventFlagManager.Get().SetFlag(flag);
+            }
         }
 
         EventFlag doorDirection = EventFlagManager.Get().doorDirectionEntered;

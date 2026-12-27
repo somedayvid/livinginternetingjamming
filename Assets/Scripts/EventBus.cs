@@ -85,6 +85,13 @@ public static class EventBus
         on_SpeakerAction?.Invoke(animName, anim);
     }
 
+    public static event UnityAction<string, Animator> on_StopSpeakerAction;
+    public static void do_StopSpeakerAction(string animName, Animator anim)
+    {
+        on_StopSpeakerAction?.Invoke(animName, anim);
+
+    }
+
     public static event UnityAction on_InProgressActionCancelled;
 
     public static void do_InProgressActionCancelled()

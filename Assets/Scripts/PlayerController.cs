@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
@@ -49,8 +50,12 @@ public class PlayerController : MonoBehaviour
                 {
                     pendingInteraction.Look();
                 }
-                else pendingInteraction.Interact();
-
+                else 
+                {
+                    pendingInteraction.Interact();
+                    pac.ParameterTrigger("interact", true);
+                    StartCoroutine("Interact");
+                }
                 pendingInteraction = null;
                 EventBus.do_PlayerReachedDestination();
             }
@@ -59,6 +64,12 @@ public class PlayerController : MonoBehaviour
 
             seekPos = Vector3.zero;
         }
+    }
+
+    private IEnumerator Interact()
+    {
+        yield return new WaitForSeconds(0.5f);
+        pac.ParameterTrigger("interact", false);
     }
 
     private void PlayerMove(Vector3 seekPos, InteractionObject interactionObj, bool isLook)

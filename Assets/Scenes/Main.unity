@@ -261,6 +261,7 @@ GameObject:
   - component: {fileID: 199930858}
   - component: {fileID: 199930857}
   - component: {fileID: 199930856}
+  - component: {fileID: 199930859}
   m_Layer: 0
   m_Name: PersistentObjects
   m_TagString: Untagged
@@ -336,6 +337,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f94ae0b29f0b93b43936a3a6ba5c4dc6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerActionQueue
+--- !u!114 &199930859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 199930851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaf05fe4aa5cec84bb955ee3079a1d8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimationController
 --- !u!1001 &222757305
 PrefabInstance:
   m_ObjectHideFlags: 0

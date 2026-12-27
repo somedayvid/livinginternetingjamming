@@ -26,6 +26,7 @@ public class DialogueManager : MonoBehaviour
     private List<DialogueQueue> dqs;
 
     private StringSpeaker sp = null;
+    private StringSpeaker previousSp = null;
 
     //TODO maybe theres a callback here
     private void OnEnable()
@@ -52,7 +53,6 @@ public class DialogueManager : MonoBehaviour
 
     private void LineEnded()
     {
-        EventBus.do_SpeakerAction("Idle", SpeakerDictionary.GetSpeaker(sp.SpeakerChar).anim);
         sp = null;
         NextLine();
     }
@@ -79,7 +79,15 @@ public class DialogueManager : MonoBehaviour
         if (IsChainFinished(sp = dqs[0].DequeueStringSpeaker())) 
         {
             StartCoroutine("EndDialogue", 2.5f);
+            EventBus.do_SpeakerAction("Idle", SpeakerDictionary.GetSpeaker(previousSp.SpeakerChar).anim);
+            previousSp = null;
             return;
+        }
+
+        if(sp?.SpeakerChar != previousSp?.SpeakerChar)
+        {
+            if(previousSp != null){ print(previousSp.SpeakerChar + " " + sp.SpeakerChar); EventBus.do_SpeakerAction("Idle", SpeakerDictionary.GetSpeaker(previousSp.SpeakerChar).anim); }
+            EventBus.do_SpeakerAction("Talk", SpeakerDictionary.GetSpeaker(sp.SpeakerChar).anim);
         }
 
         if (!speakerDialoguePairsList[0].ContainsKey(sp.SpeakerChar))
@@ -90,7 +98,8 @@ public class DialogueManager : MonoBehaviour
             speakerDialoguePairsList[0].Add(sp.SpeakerChar, c);
             c.LineComplete += LineEnded;
         }
-        EventBus.do_SpeakerAction("Talk", SpeakerDictionary.GetSpeaker(sp.SpeakerChar).anim);
+
+        previousSp = sp;
         speakerDialoguePairsList[0][sp.SpeakerChar].UpdateLine(sp.Line);
     }
 
