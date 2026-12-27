@@ -14,6 +14,7 @@ public class PlayerController : MonoBehaviour
 
     private bool hasInteraction = false;
     private bool actionInProgress = false;
+    private Vector3 seekPos;
 
     private InteractionObject pendingInteraction;
     private bool pendingIsLook;
@@ -53,6 +54,10 @@ public class PlayerController : MonoBehaviour
                 pendingInteraction = null;
                 EventBus.do_PlayerReachedDestination();
             }
+            if (agent.transform.position.x - seekPos.x < 0) { sprite.flipX = true; }
+            else sprite.flipX = false;
+
+            seekPos = Vector3.zero;
         }
     }
 
@@ -69,6 +74,8 @@ public class PlayerController : MonoBehaviour
         if (agent.transform.position.x - agent.destination.x < 0) { sprite.flipX = true; }
         else sprite.flipX = false;
         actionInProgress = true;
+
+        this.seekPos = seekPos;
     }
 
     private void OnDisable()
