@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Video;
 using System.Collections.Generic;
+using System.IO;
 
 public class VidPlayer : MonoBehaviour
 {
@@ -8,22 +9,31 @@ public class VidPlayer : MonoBehaviour
     private VideoPlayer vid;
     void OnEnable()
     {
-        vid = transform.GetComponent<VideoPlayer>();
 
         EventBus.on_PlayCurtainVideo += PlayVideo;
         vid.loopPointReached += EndVideo;
     }
 
+    void Awake()
+    {
+        vid = transform.GetComponent<VideoPlayer>();
+
+        string videoPath = Path.Combine(
+            Application.streamingAssetsPath,
+            "horror.mp4"
+        );
+
+        vid.url = videoPath;
+    }
+
     private void PlayVideo()
     {
         videoCanvas.SetActive(true);
-        AudioManager.Get().StopMusic();
         vid.Play();        
     }
 
     private void EndVideo(VideoPlayer vp)
     {
-        AudioManager.Get().PlayMusic();
         videoCanvas.SetActive(false);
         DialogueChain dc = ScriptableObject.CreateInstance<DialogueChain>();
         dc.speakerList = new List<Speaker>();
