@@ -28,6 +28,7 @@ public enum EventFlag
     TO_ROBOT_RECEPTION,
     INTERACTED_RIGHT_STALL,
     CREEPYAHH_THING,
+    MOUSE_SQUEAK,
 }
 public enum RealFlags
 {
