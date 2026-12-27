@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4b59e829559bf9498fbec9112a94ca2, type: 3}
+  m_Name: Prog_Boss
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueChain
+  speakerList: 010000000300000001000000030000000100000003000000010000000300000001000000i
+  speakerDialogue:
+  - There, did i do well enough for you to help me?
+  - Holy crap, I expected you to fail immediately. Fine, a deal's a deal.
+  - Wait, did I even tell you what my problem was?
+  - "I know exactly what you're talking about, \r\nand my advice to you before i lead you to the exit is enjoy it now, because it won't be here later."
+  - Cut the ominous remarks and just get me out of here!
+  - I want you to close your eyes for just a second.
+  - what no that's weird.
+  - CLOSE YOUR DAMN EYES!
+  - damn okay, you don't got to yell.

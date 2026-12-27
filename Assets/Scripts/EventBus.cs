@@ -129,4 +129,15 @@ public static class EventBus
         on_DialogueFinished?.Invoke();
     }
 
+    public static event UnityAction on_StartSortingGame;
+    public static void do_StartSortingGame()
+    {
+        on_StartSortingGame.Invoke();
+    }
+
+    public static event UnityAction on_StartArticleGame;
+    public static void do_StartArticleGame()
+    {
+        on_StartArticleGame.Invoke();
+    }
 }

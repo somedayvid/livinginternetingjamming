@@ -2,15 +2,29 @@ using UnityEngine;
 
 public class Boss : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public GameObject sortingGame;
+    public GameObject bossScene;
+
+    private void OnEnable()
     {
-        
+        EventBus.on_StartSortingGame += MakeGameActive;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void MakeGameActive()
     {
-        
+        sortingGame.SetActive(true);
+        bossScene.SetActive(false);
+    }
+
+    public void Reactivated()
+    {
+        bossScene.SetActive(true);
+        EventFlagManager.Get().SetFlag(RealFlags.BEAT_SORTING);
+        sortingGame.SetActive(false);
+    }
+
+    private void OnDisable()
+    {
+        EventBus.on_StartSortingGame -= MakeGameActive;
     }
 }

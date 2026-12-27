@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using System.Collections;
+using TMPro;
 
 public class BombApple : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class BombApple : MonoBehaviour
 
     public Sprite uppeeler;
     public Sprite downpeeler;
+    private float secondsSurvived = 0.0f;
 
     private float acceleration = 0.5f;
     private float deceleration = 0.2f;
@@ -22,6 +24,8 @@ public class BombApple : MonoBehaviour
     private bool heldDown = false;
     private bool started = false;
 
+    public TextMeshProUGUI text;
+
     public GameObject skull;
     List<GameObject> skulls = new List<GameObject>();
 
@@ -29,8 +33,6 @@ public class BombApple : MonoBehaviour
     {
         sr = GetComponent<SpriteRenderer>();
         bc = GetComponent<BoxCollider2D>();
-
-        StartCoroutine("SpawnSkull");
     }
 
     private void Update()
@@ -67,11 +69,11 @@ public class BombApple : MonoBehaviour
             velocity = Mathf.Clamp(velocity - deceleration * Time.deltaTime, 0.0f, maxVelocity);
         }
 
-        environment.transform.position = new Vector3(environment.transform.position.x - Time.deltaTime * velocity, 0);
-
-        if(environment.transform.position.x <= -12.75f)
+        secondsSurvived += Time.deltaTime;
+        if (secondsSurvived >= 30.0f)
         {
-            environment.transform.position = new Vector3(12.75f, 0, 0);
+            started = false;
+            Win();
         }
 
         MoveSkulls();
@@ -115,12 +117,27 @@ public class BombApple : MonoBehaviour
     {
         if(collision.tag == "Skull")
         {
-            Lose();
+            StartCoroutine("Lose");
         }
     }
 
-    private void Lose()
+    private void StartGame()
     {
-        canvas.SetActive(true);
+        StartCoroutine("SpawnSkull");
+    }
+
+    private IEnumerator Win()
+    {
+        text.text = "NOOOOO, WE BLEW UP.";
+        yield return new WaitForSeconds(2.5f);
+        //EventBus
+    }
+
+    private IEnumerator Lose()
+    {
+        text.text = "YOU BLEW UP. DISQUALIFIED. AHAHAHA YOU ONLY SURVIVED FOR: "  + secondsSurvived + " seconds!";
+        yield return new WaitForSeconds(2.0f);
+        EventBus.do_ReadySceneTransition(7, EventFlag.NONE);
+        EventBus.do_TriggerSceneTransition();
     }
 }

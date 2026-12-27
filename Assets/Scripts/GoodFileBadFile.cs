@@ -3,10 +3,12 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
+using UnityEditor.PackageManager.Requests;
 
 public class GoodFileBadFile : MonoBehaviour
 {
     private float time = 30.0f;
+    private const int required = 20;
     public Animator anim;
     public TextMeshProUGUI text;
     public TextMeshProUGUI pointsText;
@@ -15,21 +17,30 @@ public class GoodFileBadFile : MonoBehaviour
     private int points;
     private bool ended;
     public Transform fileObj;
+    private bool started = false;
 
     public GameObject correct;
     public GameObject incorrect;
+
+    public GameObject instructions;
+
+    public Boss bossScene;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         ended = false;
-        SendMail();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(!ended && time <= 0)
+        if (!started)
+        {
+            return;
+        }
+
+        if (!ended && time <= 0)
         {
             StartCoroutine("EndGame");   
         }
@@ -106,15 +117,32 @@ public class GoodFileBadFile : MonoBehaviour
 
     private IEnumerator EndGame()
     {
-        text.text = "You correctly sorted " + points.ToString() + " files!";
+        text.text = "You correctly sorted " + points.ToString() + " files.";
         yield return new WaitForSeconds(2.0f);
-        EventBus.do_EventTriggered(EventFlag.LOST_AT_GAME);
+        if (points >= required)
+        {
+            bossScene.gameObject.SetActive(true);
+            bossScene.Reactivated();
+        }
+        else
+        {
+            Reset();
+        }
+    }
+
+    private void Reset()
+    {
+        time = 30.0f;
+        points = 0;
+        ended = false;
+        started = false;
+        instructions.SetActive(true);
     }
 
     public void StartGame()
     {
         SendMail();
+        started = true;
+        instructions.SetActive(false);
     }
-
-
 }

@@ -19,11 +19,14 @@ public class Assistant : MonoBehaviour
     private int[] correctChoiceIndex;
 
     public TextMeshProUGUI text;
+    public int correctCount = 0;
 
     private bool makeChoice = false;
 
     public GameObject check;
     public GameObject x;
+
+    public RoboReceptSceneSCript rob;
 
     private void Start()
     {        
@@ -34,20 +37,13 @@ public class Assistant : MonoBehaviour
     {
         anim.Play("AnimIn");
         SelectArticles();
-        //float time = anim.GetCurrentAnimatorClipInfo(0)[0].clip.length;
         yield return new WaitForSeconds(1);
         makeChoice = true;
-        //currentState = GameStates.Play;
     }
 
-    private IEnumerator PlayAnimOut(string result)
+    private IEnumerator PlayAnimOut()
     {
-        //anim.Play(result);
-        text.text = result;
-
         yield return new WaitForSeconds(1);
-
-        text.text = string.Empty;
 
         anim.Play("AnimOut");
 
@@ -91,17 +87,21 @@ public class Assistant : MonoBehaviour
         string result = string.Empty;
         if(correctChoiceIndex[choiceIndex] == 1)
         {
-            result = "Won";
             StartCoroutine("ShowCheck");
+            correctCount++;
+            text.text = correctCount.ToString();
+            if(correctCount == 10)
+            {
+                StartCoroutine("Win");
+            }
         }
         else
         {
-            result = "Lost";
             x.SetActive(true);
-            StartCoroutine("LeaveGame");
+            StartCoroutine("Lose");
         }
         correctChoiceIndex = new int[2];
-        StartCoroutine("PlayAnimOut", result);
+        StartCoroutine("PlayAnimOut");
     }
 
     private IEnumerator ShowCheck()
@@ -111,18 +111,28 @@ public class Assistant : MonoBehaviour
         check.SetActive(false);
     }
 
-    private IEnumerator LeaveGame()
+    private IEnumerator Lose()
     {
+        text.text = "INFERIOR LIFEFORM DETECTED. A-HA-HA-HA-HA";
         yield return new WaitForSeconds(1.5f);
-        EventBus.do_EventTriggered(EventFlag.LOST_AT_GAME);
+        Reset();
     }
-    
-    public GameObject instructionScreen;
 
-    public void CancelGame()
+    private IEnumerator Win()
     {
-        EventBus.do_EventTriggered(EventFlag.LOST_AT_GAME);
+        text.text = "BZZT BZZT, H-HOW TO WH-WHAT?";
+        yield return new WaitForSeconds(1.5f);
+        rob.Reactivated();
     }
+
+    private void Reset()
+    {
+        correctCount = 0;
+        makeChoice = false;
+        instructionScreen.SetActive(true);
+    }
+
+    public GameObject instructionScreen;
 
     public void StartGame()
     {

@@ -56,7 +56,9 @@ public enum RealFlags
     INTERACTED_FAT_CAT,
     JUST_TRUE,
     ENTERED_RECEPTION,
-
+    BEAT_SORTING,
+    BEAT_APPLE,
+    BEAT_ARTICLE,
 }
 
 //NGL I DONT THINK I AM USING FLAGS CORRECTLY AT ALL
@@ -116,6 +118,16 @@ public class EventFlagManager : MonoBehaviour
                 EventBus.do_SpeakerAction("Flex", SpeakerDictionary.GetSpeaker(Speaker.BUFF_CAT).anim);
 
                 StartCoroutine(ResetAnimation(SpeakerDictionary.GetSpeaker(Speaker.BUFF_CAT).anim, 1.0f));
+                break;
+            case EventFlag.PLAY_SORT:
+                if (parameterFlags[RealFlags.BEAT_SORTING])
+                {
+                    EventBus.do_ReadySceneTransition(10, current);
+                }
+                else 
+                {
+                    EventBus.do_StartSortingGame();
+                }
                 break;
             default:
                 print("You kind of suck ngl");
