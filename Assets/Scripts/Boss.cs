@@ -21,6 +21,21 @@ public class Boss : MonoBehaviour
         bossScene.SetActive(true);
         EventFlagManager.Get().SetFlag(RealFlags.BEAT_SORTING);
         sortingGame.SetActive(false);
+
+        Debug.Log($"Boss scene active: {bossScene.activeInHierarchy}");
+
+        PolygonCollider2D[] colliders =
+            bossScene.GetComponentsInChildren<PolygonCollider2D>(true);
+
+        foreach (var col in colliders)
+        {
+            Debug.Log(
+                $"Collider: {col.name}, " +
+                $"Enabled: {col.enabled}, " +
+                $"Active: {col.gameObject.activeInHierarchy}, " +
+                $"Bounds: {col.bounds}"
+            );
+        }
     }
 
     private void OnDisable()

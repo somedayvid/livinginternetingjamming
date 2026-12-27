@@ -137,6 +137,7 @@ public class GoodFileBadFile : MonoBehaviour
         ended = false;
         started = false;
         instructions.SetActive(true);
+        text.text = points.ToString();
     }
 
     public void StartGame()

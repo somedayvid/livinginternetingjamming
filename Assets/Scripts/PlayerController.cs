@@ -48,6 +48,7 @@ public class PlayerController : MonoBehaviour
     private void DestinationArrived()
     {
         destinationReached = true;
+        AudioManager.Get().StopWalk();
 
         pac.ParameterTrigger("walking", false);
         if (pendingInteraction != null)
@@ -74,7 +75,6 @@ public class PlayerController : MonoBehaviour
             pendingInteraction = null;
             EventBus.do_PlayerReachedDestination();
         }
-        AudioManager.Get().StopWalk();
 
         seekPos = Vector3.zero;
 

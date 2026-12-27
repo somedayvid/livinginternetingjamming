@@ -394,8 +394,8 @@ PolygonCollider2D:
   m_Points:
     m_Paths:
     - - {x: -3.0480042, y: 0.09910619}
-      - {x: -7.447211, y: -1.7791733}
-      - {x: -7.49929, y: -5.71575}
+      - {x: -7.2623243, y: -1.1981019}
+      - {x: -2.1904097, y: -5.9798737}
       - {x: 7.641814, y: -5.706}
       - {x: 7.586117, y: -3.9767683}
   m_UseDelaunayMesh: 1
@@ -598,7 +598,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
       propertyPath: doTransition
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
       propertyPath: onFirstDialogue

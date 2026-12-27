@@ -56,7 +56,7 @@ public class DialogueManager : MonoBehaviour
 
     private void LineEnded()
     {
-        AudioManager.Get().StopTalk();
+        //AudioManager.Get().StopTalk();
         sp = null;
         NextLine();
     }
@@ -83,7 +83,10 @@ public class DialogueManager : MonoBehaviour
         if (IsChainFinished(sp = dqs[0].DequeueStringSpeaker())) 
         {
             StartCoroutine("EndDialogue", 2.5f);
-            EventBus.do_SpeakerAction("Idle", SpeakerDictionary.GetSpeaker(previousSp.SpeakerChar).anim);
+            if (previousSp != null)
+            {
+                EventBus.do_SpeakerAction("Idle", SpeakerDictionary.GetSpeaker(previousSp.SpeakerChar).anim);
+            }
             previousSp = null;
             return;
         }
@@ -110,7 +113,7 @@ public class DialogueManager : MonoBehaviour
             c.LineComplete += LineEnded;
         }
 
-        AudioManager.Get().PlayTalk();
+        //AudioManager.Get().PlayTalk();
         previousSp = sp;
         speakerDialoguePairsList[0][sp.SpeakerChar].UpdateLine(sp.Line);
     }

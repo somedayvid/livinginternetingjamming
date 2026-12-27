@@ -1712,7 +1712,7 @@ PolygonCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1492115024}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -1755,6 +1755,9 @@ PolygonCollider2D:
       - {x: -7.345216, y: -5.655471}
       - {x: 7.4941745, y: -5.6187387}
       - {x: 7.335754, y: -0.5907186}
+      - {x: 3.4610462, y: 0.6813684}
+      - {x: 0.9070811, y: -0.4995699}
+      - {x: 0.4577369, y: 1.0921963}
       - {x: -0.28368568, y: 1.9121653}
   m_UseDelaunayMesh: 1
 --- !u!114 &1492115029

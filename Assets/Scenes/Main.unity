@@ -2419,7 +2419,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 3ebdd81b188bc9342ad636fb5d763e0d, type: 3}
+  m_Resource: {fileID: 8300000, guid: 85fbfe2d7f7d82049b12d3570ae25aeb, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.08
   m_Pitch: 1
@@ -3168,6 +3168,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 685a271a2b40a0b4aaf28313542d2c35, type: 3}
   - {fileID: 8300000, guid: 39248fb3f13f3a04385d1d59b748ba42, type: 3}
   - {fileID: 8300000, guid: b3c5089ffcb197d44a5c5da64629f514, type: 3}
+  - {fileID: 8300000, guid: 636731e495e153445bb2bee3e4df329f, type: 3}
   musicPlayer: {fileID: 1648262405}
   sfxPlayer: {fileID: 137154398}
   walkPlayer: {fileID: 616514856}

@@ -241,7 +241,7 @@ public class EventFlagManager : MonoBehaviour
                 parameterFlags[RealFlags.CAT_ROOM_UNLOCKED] = true;
                 break;
             case EventFlag.TO_ROBOT_RECEPTION:
-                EventBus.do_ReadySceneTransition(10, current);
+                EventBus.do_ReadySceneTransition(11, current);
                 break;
             case EventFlag.INTERACTED_RIGHT_STALL:
                 if (parameterFlags[RealFlags.WARNED_BY_CREEPY_CAT])

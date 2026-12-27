@@ -42,6 +42,10 @@ public class DialogueController : MonoBehaviour
     {
         yield return new WaitForSeconds(characterTime);
         charIndex++;
+        if (currentLine[charIndex] == ' ')
+        {
+            AudioManager.Get().PlayAudioBit("Talk");
+        }
         textBox.text += currentLine[charIndex];
         if(textBox.text != currentLine)
         {
