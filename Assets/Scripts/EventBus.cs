@@ -103,4 +103,10 @@ public static class EventBus
     {
         on_CreepyAhhThing?.Invoke();
     }
+
+    public static event UnityAction on_Activate_Nibble;
+    public static void do_Activate_Nibble()
+    {
+        on_Activate_Nibble?.Invoke();
+    }
 }

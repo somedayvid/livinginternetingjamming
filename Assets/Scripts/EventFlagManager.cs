@@ -39,6 +39,9 @@ public enum EventFlag
     TO_FINALE_FROM_COLLAPSE,
     TO_COLLAPSE_FROM_FINALE,
     TO_FINAL_CUTSCENE,
+    INTERACT_FAT_CAT,
+    INTERACT_DISPENSER,
+    BUFF_FLEX,
 }
 public enum RealFlags
 {
@@ -48,6 +51,10 @@ public enum RealFlags
     TALKED_TO_RECEPTIONIST,
     WARNED_BY_CREEPY_CAT,
     DONT_SPAWN_CREEPY_CAT,
+    DISPENSER_INTERACTED,
+    INTERACTED_FAT_CAT,
+    JUST_TRUE,
+
 }
 
 //NGL I DONT THINK I AM USING FLAGS CORRECTLY AT ALL
@@ -81,6 +88,7 @@ public class EventFlagManager : MonoBehaviour
         {
             parameterFlags.Add(rf, false);
         }
+        parameterFlags[RealFlags.JUST_TRUE] = true;
     }
 
     private void AssignCurrentFlag(EventFlag flag)
@@ -104,7 +112,7 @@ public class EventFlagManager : MonoBehaviour
             case EventFlag.TO_COMPUTER:
                 if (parameterFlags[RealFlags.OPENED_CURTAINS])
                 {
-                    EventBus.do_ReadySceneTransition(6, current);
+                    EventBus.do_ReadySceneTransition(1, current);
                     AudioManager.Get().PlayAudioBit("Computer");
                 }
                 break;
@@ -177,7 +185,24 @@ public class EventFlagManager : MonoBehaviour
             case EventFlag.PLAY_ARTICLE:
                 EventBus.do_ReadySceneTransition(7, current);
                 break;
-
+            case EventFlag.INTERACT_FAT_CAT:
+                parameterFlags[RealFlags.INTERACTED_FAT_CAT] = true;
+                if (parameterFlags[RealFlags.DISPENSER_INTERACTED])
+                {
+                    AudioManager.Get().PlayAudioBit("FatYell");
+                }
+                break;
+            case EventFlag.INTERACT_DISPENSER:
+                if (parameterFlags[RealFlags.INTERACTED_FAT_CAT])
+                {
+                    parameterFlags[RealFlags.DISPENSER_INTERACTED] = true;
+                    EventBus.do_Activate_Nibble();
+                }
+                break;
+            case EventFlag.BUFF_FLEX:
+                print("The buff animation would be played here");
+                //EventBus.do_Flex();
+                break;
         }
 
         current = EventFlag.NONE;

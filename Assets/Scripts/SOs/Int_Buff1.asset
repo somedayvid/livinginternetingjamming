@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4b59e829559bf9498fbec9112a94ca2, type: 3}
+  m_Name: Int_Buff1
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueChain
+  speakerList: 0500000001000000050000000100000005000000i
+  speakerDialogue:
+  - YOU THERE, MA'AM!
+  - I would play dumb and say "me??" but I'm the only woman in this room, so what's up?
+  - YOU LOOK LIKE I COULD BREAK YOU WITH A GUST OF WIND!
+  - uhh thank you? bye now.
+  - OH GOD PLEASE DON'T GO, I'VE FORGOTTEN HOW TO HOLD A CONVERSATION EVER SINCE I GOT THIS RIPPED!

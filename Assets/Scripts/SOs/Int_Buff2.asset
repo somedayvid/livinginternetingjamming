@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4b59e829559bf9498fbec9112a94ca2, type: 3}
+  m_Name: Int_Buff2
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueChain
+  speakerList: 01000000050000000100000005000000i
+  speakerDialogue:
+  - Hey creeper, you gonna talk about my body some more? FREAK!
+  - IM SORRY MISS, I DIDN'T MEAN TO DEMEAN YOU LIKE THAT. PLEASE DON'T CALL ME THAT.
+  - aahhh I'm just messing with you!
+  - PLEASE DON'T DO THAT MISS. I'VE GOTTEN OVERLY SENSITIVE EVER SINCE I GOTTEN THIS RIPPED.
