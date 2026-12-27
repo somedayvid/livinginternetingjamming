@@ -86,8 +86,15 @@ public class DialogueManager : MonoBehaviour
 
         if(sp?.SpeakerChar != previousSp?.SpeakerChar)
         {
-            if(previousSp != null){ print(previousSp.SpeakerChar + " " + sp.SpeakerChar); EventBus.do_SpeakerAction("Idle", SpeakerDictionary.GetSpeaker(previousSp.SpeakerChar).anim); }
-            EventBus.do_SpeakerAction("Talk", SpeakerDictionary.GetSpeaker(sp.SpeakerChar).anim);
+            if(sp.SpeakerChar == Speaker.BOSS)
+            {
+                EventBus.do_SpeakerAction("Yell", SpeakerDictionary.GetSpeaker(previousSp.SpeakerChar).anim);
+            }
+            else
+            {
+                if(previousSp != null){ print(previousSp.SpeakerChar + " " + sp.SpeakerChar); EventBus.do_SpeakerAction("Idle", SpeakerDictionary.GetSpeaker(previousSp.SpeakerChar).anim); }
+                EventBus.do_SpeakerAction("Talk", SpeakerDictionary.GetSpeaker(sp.SpeakerChar).anim);
+            }
         }
 
         if (!speakerDialoguePairsList[0].ContainsKey(sp.SpeakerChar))

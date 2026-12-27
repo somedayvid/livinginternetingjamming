@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4b59e829559bf9498fbec9112a94ca2, type: 3}
+  m_Name: Int_Boss
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueChain
+  speakerList: 0300000001000000030000000100000001000000030000000100000003000000010000000300000001000000030000000100000003000000010000000300000001000000i
+  speakerDialogue:
+  - Who the hell are you?
+  - A customer with a complaint, should I sit down?
+  - No, that seat's only for people I like.
+  - 'Wow that was very rude, but I''ll hide my hurt feelings for right now. '
+  - Do you know how to get out of here?
+  - Yeah, back the way you came. Anything else? if not, get out of here.
+  - No you rude balding ass! I mean how do I-
+  - DON'T CALL ME BALD!! YOU'RE NOT THE BOSS OF MY SCALP!!
+  - holy crap, man. calm down.
+  - You ungrateful brat! Everyone is dealing with their own problems! Stop making this about yourself!
+  - Do you have problems with you wife back home?
+  - How about this? Recently my secretary was let go for...a misdemeanor.
+  - Did she mention your balding head?
+  - BESIDES THAT POINT, she managed the folders on my computer and ever since she left, it's become a mess. Help me with my computer and i'll help you.
+  - Why can't you do it yourself? It's your computer.
+  - The hell kind of question is that? I'M THE BOSS, of course I don't do anything myself.
+  - ughh fine.
