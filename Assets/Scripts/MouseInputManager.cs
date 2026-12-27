@@ -17,11 +17,24 @@ public class MouseInputManager : MonoBehaviour
 
     [SerializeField] private Texture2D hoveringMouseCursor;
     [SerializeField] private Texture2D defaultMouseCursor;
+    private bool locked = false;
+
+    void OnEnable()
+    {
+        EventBus.on_PlayerLock += Lock;
+    }
+
+    private void Lock(bool ol)
+    {
+        locked = ol;
+    }
 
     // Update is called once per frame
     //do the hit currently hovering thing alter
     void Update()
     {            
+        if(locked) return;
+
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         Collider2D hit = Physics2D.OverlapPoint(mousePos);
         
@@ -37,15 +50,23 @@ public class MouseInputManager : MonoBehaviour
                       Camera.main.ScreenToWorldPoint(
                           Mouse.current.position.ReadValue()),
                       obj,
-                      true);
+                      true,
+                      false);
                 }
                 else if (Mouse.current.leftButton.wasPressedThisFrame)
                 {
+                    Vector3 seekPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+                    bool doLock = false;
+                    if(hit.transform.childCount > 0)
+                    {
+                        seekPos = hit.transform.Find("TalkSpot").position;
+                        doLock = true;
+                    }
                     EventBus.do_MoveToPosition(
-                      Camera.main.ScreenToWorldPoint(
-                          Mouse.current.position.ReadValue()),
+                      seekPos,
                       obj,
-                      false);
+                      false,
+                      doLock);
                 }
             }
             else
@@ -54,6 +75,7 @@ public class MouseInputManager : MonoBehaviour
                     Camera.main.ScreenToWorldPoint(
                         Mouse.current.position.ReadValue()),
                     null,
+                    false,
                     false);
             }
         }

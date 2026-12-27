@@ -9,12 +9,10 @@ public class PlayerController : MonoBehaviour
     private bool destinationReached = true;
     private NavMeshAgent agent;
     public SpriteRenderer sprite;
-
     public RectTransform textboxRect;
     public Transform textBoxAnchor;
-
-    private bool hasInteraction = false;
-    private bool actionInProgress = false;
+    private bool doLock = false;
+    private bool locked = false;
     private Vector3 seekPos;
 
     private InteractionObject pendingInteraction;
@@ -36,6 +34,7 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
         if (destinationReached){}
         else if(!agent.pathPending &&
              agent.hasPath &&
@@ -63,6 +62,11 @@ public class PlayerController : MonoBehaviour
             else sprite.flipX = false;
 
             seekPos = Vector3.zero;
+
+            if (doLock)
+            {
+                EventBus.do_PlayerLock(true);
+            }
         }
     }
 
@@ -72,7 +76,7 @@ public class PlayerController : MonoBehaviour
         pac.ParameterTrigger("interact", false);
     }
 
-    private void PlayerMove(Vector3 seekPos, InteractionObject interactionObj, bool isLook)
+    private void PlayerMove(Vector3 seekPos, InteractionObject interactionObj, bool isLook, bool doLock)
     {
         pendingInteraction = interactionObj;
         pendingIsLook = isLook;
@@ -84,8 +88,8 @@ public class PlayerController : MonoBehaviour
         pac.ParameterTrigger("walking", true);
         if (agent.transform.position.x - agent.destination.x < 0) { sprite.flipX = true; }
         else sprite.flipX = false;
-        actionInProgress = true;
 
+        this.doLock = doLock;
         this.seekPos = seekPos;
     }
 

@@ -10,7 +10,7 @@ public static class EventBus
     public static event UnityAction<int, EventFlag> on_ReadySceneTransition;
     public static event UnityAction on_TriggerSceneTransition;
     public static event UnityAction<DialogueChain> on_DialogueChainTriggered;
-    public static event UnityAction<Vector3, InteractionObject, bool> on_MoveToPosition;
+    public static event UnityAction<Vector3, InteractionObject, bool, bool> on_MoveToPosition;
     public static event UnityAction on_SwitchScenes;
     public static event UnityAction on_NewSceneLoaded;
     //public static event UnityAction<bool> on_
@@ -28,9 +28,9 @@ public static class EventBus
     /// Moves the player to the clicked position. Also triggers interaction if
     /// an interaction is being clicked on
     /// </summary>
-    public static void do_MoveToPosition(Vector3 seekPosition, InteractionObject interactionObj, bool isLook)
+    public static void do_MoveToPosition(Vector3 seekPosition, InteractionObject interactionObj, bool isLook, bool doLock)
     {
-        on_MoveToPosition?.Invoke(seekPosition, interactionObj, isLook);
+        on_MoveToPosition?.Invoke(seekPosition, interactionObj, isLook, doLock);
     }
 
     /// <summary>
@@ -116,4 +116,11 @@ public static class EventBus
     {
         on_Activate_Nibble?.Invoke();
     }
+
+    public static event UnityAction<bool> on_PlayerLock;
+    public static void do_PlayerLock(bool ol)
+    {
+        on_PlayerLock?.Invoke(ol);
+    }
+
 }

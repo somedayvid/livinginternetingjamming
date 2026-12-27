@@ -124,6 +124,7 @@ public class DialogueManager : MonoBehaviour
         speakerDialoguePairsList.RemoveAt(0);
         Destroy(dqs[0]);
         dqs.RemoveAt(0);
+        EventBus.do_PlayerLock(false);
     }
 
     private void OnDisable()

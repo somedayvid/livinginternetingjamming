@@ -1511,6 +1511,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: SceneLoadedNotifier
       objectReference: {fileID: 0}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1485799697}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: doTransition
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.2572
@@ -1996,6 +2004,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1412798735}
   m_CullTransparentMesh: 1
+--- !u!1 &1485799697 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4085054565122668131, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+  m_PrefabInstance: {fileID: 699302186099957605}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1495762914
 GameObject:
   m_ObjectHideFlags: 0
@@ -2558,6 +2571,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 8bdf9304514d04947862a39609b5d789, type: 3}
   - {fileID: 8300000, guid: 685a271a2b40a0b4aaf28313542d2c35, type: 3}
   - {fileID: 8300000, guid: 39248fb3f13f3a04385d1d59b748ba42, type: 3}
+  - {fileID: 8300000, guid: b3c5089ffcb197d44a5c5da64629f514, type: 3}
   musicPlayer: {fileID: 1648262405}
   sfxPlayer: {fileID: 137154398}
 --- !u!1 &2136225269

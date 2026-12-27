@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections;
 
 public enum EventFlag
 {
@@ -197,6 +198,10 @@ public class EventFlagManager : MonoBehaviour
                 if (parameterFlags[RealFlags.DISPENSER_INTERACTED])
                 {
                     AudioManager.Get().PlayAudioBit("FatYell");
+                    
+                    EventBus.do_SpeakerAction("Yell", SpeakerDictionary.GetSpeaker(Speaker.FAT_CAT).anim);
+
+                    StartCoroutine(ResetAnimation(SpeakerDictionary.GetSpeaker(Speaker.FAT_CAT).anim, 2.0f));
                 }
                 break;
             case EventFlag.INTERACT_DISPENSER:
@@ -207,12 +212,21 @@ public class EventFlagManager : MonoBehaviour
                 }
                 break;
             case EventFlag.BUFF_FLEX:
-                print("The buff animation would be played here");
-                //EventBus.do_Flex();
+                AudioManager.Get().PlayAudioBit("BuffFlex");
+
+                EventBus.do_SpeakerAction("Flex", SpeakerDictionary.GetSpeaker(Speaker.FAT_CAT).anim);
+
+                StartCoroutine(ResetAnimation(SpeakerDictionary.GetSpeaker(Speaker.FAT_CAT).anim, 1.0f));
                 break;
         }
 
         current = EventFlag.NONE;
+    }
+
+    private IEnumerator ResetAnimation(Animator anim, float time)
+    {
+        yield return new WaitForSeconds(time);
+        EventBus.do_SpeakerAction("Idle", anim);
     }
 
     private void EnterDoor(EventFlag flag)
