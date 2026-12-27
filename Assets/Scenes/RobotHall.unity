@@ -119,6 +119,71 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &42023965
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3622752859371100867, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: m_Name
+      value: SceneLoadedNotifier
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1341932670}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: doTransition
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 172.08548
+      objectReference: {fileID: 0}
+    - target: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 156.34178
+      objectReference: {fileID: 0}
+    - target: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c3382c1bf6189704193546259679a144, type: 3}
 --- !u!1 &371965871
 GameObject:
   m_ObjectHideFlags: 0
@@ -259,8 +324,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SingularStateAnimator
   frames:
-  - {fileID: -5383416932155026978, guid: 8e609ef289d02134bbead5afc6f844ed, type: 3}
-  - {fileID: 494918253, guid: 8e609ef289d02134bbead5afc6f844ed, type: 3}
+  - {fileID: 8020143640844766479, guid: 90a7a0a0f35b0ba4bb01e7d14f6b3984, type: 3}
+  - {fileID: -997419307, guid: 90a7a0a0f35b0ba4bb01e7d14f6b3984, type: 3}
   frameRate: 0.4
 --- !u!60 &713443909
 PolygonCollider2D:
@@ -516,6 +581,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+--- !u!1 &1341932670 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4085054565122668131, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+  m_PrefabInstance: {fileID: 1341932669}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1466622422
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -696,3 +766,4 @@ SceneRoots:
   - {fileID: 371965872}
   - {fileID: 1797534607}
   - {fileID: 981364773}
+  - {fileID: 42023965}

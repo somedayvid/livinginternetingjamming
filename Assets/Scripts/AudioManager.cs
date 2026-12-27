@@ -70,6 +70,7 @@ public class AudioManager : MonoBehaviour
     public void StopWalk()
     {
         walkPlayer.Stop();
+        print(walkPlayer.isPlaying);
     }
 
     public void PlayTalk()

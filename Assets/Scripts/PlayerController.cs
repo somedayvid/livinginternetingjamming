@@ -72,9 +72,9 @@ public class PlayerController : MonoBehaviour
                 StartCoroutine("Interact");
             }
             pendingInteraction = null;
-            AudioManager.Get().StopWalk();
             EventBus.do_PlayerReachedDestination();
         }
+        AudioManager.Get().StopWalk();
 
         seekPos = Vector3.zero;
 

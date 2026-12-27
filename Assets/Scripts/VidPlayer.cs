@@ -14,8 +14,11 @@ public class VidPlayer : MonoBehaviour
     private string endingPath;
 
     public GameObject startMenu;
+    public bool playvid = true;
 
     private string current;
+
+    public GameObject mahScene;
 
     void OnEnable()
     {
@@ -45,9 +48,17 @@ public class VidPlayer : MonoBehaviour
     private void PlayVideo(string videoName)
     {
         current = videoName;
-        vid.url = videoName;
+
+        vid.url = Path.Combine(
+            Application.streamingAssetsPath,
+            videoName);
         videoCanvas.SetActive(true);
         vid.Play();        
+
+        if(current == "ending.mp4")
+        {
+            startMenu.SetActive(false);
+        }
     }
 
     private void EndVideo(VideoPlayer vp)
@@ -68,7 +79,7 @@ public class VidPlayer : MonoBehaviour
                 break;
             case "intro.mp4":
                 videoCanvas.SetActive(false);
-                startMenu.SetActive(false);
+                mahScene.SetActive(true);
                 break;
             case "ending.mp4":
                 Utils.ForceCrash(ForcedCrashCategory.FatalError);
@@ -85,6 +96,17 @@ public class VidPlayer : MonoBehaviour
 
     public void StartGame()
     {
-        PlayVideo("intro.mp4");
+        if (playvid)
+        {
+            startMenu.SetActive(false);
+            PlayVideo("intro.mp4");
+        }
+        else
+        {
+            startMenu.SetActive(false);
+
+            videoCanvas.SetActive(false);
+            mahScene.SetActive(true);
+        }
     }
 }

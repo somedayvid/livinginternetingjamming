@@ -600,6 +600,18 @@ PrefabInstance:
       propertyPath: doTransition
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: onFirstDialogue
+      value: 
+      objectReference: {fileID: 11400000, guid: d998ebb0869240c4ea6f7f7087688dde, type: 2}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: flagToSpot.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: spotToSpawn.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

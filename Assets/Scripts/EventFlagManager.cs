@@ -154,7 +154,7 @@ public class EventFlagManager : MonoBehaviour
                 }
                 break;
             case EventFlag.GAME_END:
-                EventBus.do_ReadySceneTransition(100, current);
+                EventBus.do_PlayVideo("ending.mp4");
                 parameterFlags[RealFlags.GO_OUTSIDE] = true;
                 break;
             default:
