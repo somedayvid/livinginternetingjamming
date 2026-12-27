@@ -1081,6 +1081,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &410728257
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 410728258}
+  m_Layer: 0
+  m_Name: From Horse
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &410728258
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410728257}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.33, y: 0.22, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 984283964}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &420728703 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7528607892063017440, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
@@ -1527,6 +1558,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NibbleThing
   nibble: {fileID: 1249171441}
+--- !u!1 &729687097
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 729687098}
+  m_Layer: 0
+  m_Name: From Reception
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &729687098
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 729687097}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.72, y: -0.73, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 984283964}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &741093738
 GameObject:
   m_ObjectHideFlags: 0
@@ -1941,13 +2003,49 @@ PrefabInstance:
       propertyPath: m_Name
       value: SceneLoadedNotifier
       objectReference: {fileID: 0}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1066728968}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: facingLeft.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: flagToSpot.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: spotToSpawn.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: 'facingLeft.Array.data[0]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: 'flagToSpot.Array.data[0]'
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: 'flagToSpot.Array.data[1]'
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: 'spotToSpawn.Array.data[0]'
+      value: 
+      objectReference: {fileID: 729687098}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: 'spotToSpawn.Array.data[1]'
+      value: 
+      objectReference: {fileID: 410728258}
     - target: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.2572
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.05006
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1983,9 +2081,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 729687098}
+    - targetCorrespondingSourceObject: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 410728258}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c3382c1bf6189704193546259679a144, type: 3}
+--- !u!4 &984283964 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8958070200924061391, guid: c3382c1bf6189704193546259679a144, type: 3}
+  m_PrefabInstance: {fileID: 984283963}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1058445210
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2153,6 +2262,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+--- !u!1 &1066728968 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4085054565122668131, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
+  m_PrefabInstance: {fileID: 1066728967}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1181974810
 PrefabInstance:
   m_ObjectHideFlags: 0

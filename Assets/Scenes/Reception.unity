@@ -1418,9 +1418,21 @@ PrefabInstance:
       value: SceneLoadedNotifier
       objectReference: {fileID: 0}
     - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: flag
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 1796586187}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: onFirstDialogue
+      value: 
+      objectReference: {fileID: 11400000, guid: 1092c12697b94414cafd82f3bac22732, type: 2}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: facingLeft.Array.size
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
       propertyPath: flagToSpot.Array.size
       value: 2
@@ -1428,6 +1440,14 @@ PrefabInstance:
     - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
       propertyPath: spotToSpawn.Array.size
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: 'flagToSpot.Array.data[0]'
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
+      propertyPath: 'flagToSpot.Array.data[1]'
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4684709531429907166, guid: c3382c1bf6189704193546259679a144, type: 3}
       propertyPath: 'spotToSpawn.Array.data[0]'

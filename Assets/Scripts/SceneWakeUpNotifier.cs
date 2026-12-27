@@ -14,7 +14,7 @@ public class SceneWakeUpNotifier : MonoBehaviour
     void Awake()
     {
         EventBus.do_NewSceneLoaded();
-        if (EventFlagManager.Get().FlagCheck(flag) && flag != RealFlags.NONE)
+        if (!EventFlagManager.Get().FlagCheck(flag) && flag != RealFlags.NONE)
         {
             EventBus.do_DialogueChainTriggered(onFirstDialogue);
             EventBus.do_PlayerReachedDestination();
