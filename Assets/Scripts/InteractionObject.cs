@@ -43,6 +43,12 @@ public class InteractionObject : MonoBehaviour
 
     private void Interaction()
     {
+        //final piece of dialogue is repeated
+        if(progressionIndex == interactionsChain.Count)
+        {
+            progressionIndex--;
+        }
+
         if(progressionIndex >= interactionsChain.Count)
         {
             progressionIndex = interactionsChain.Count;
