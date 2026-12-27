@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4b59e829559bf9498fbec9112a94ca2, type: 3}
+  m_Name: Int_BOSSFINALE
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueChain
+  speakerList: 0b000000010000000b000000010000000b000000010000000b0000000100000001000000i
+  speakerDialogue:
+  - JKNOJ@IOJ*(#B@Y!BJIK#*H#
+  - what the hell is happening?"
+  - INSUFFICENT RAM INSUFFICENT RAM INSUFFICENT RAM INSUFFICENT RAMINSUFFICENT RAM INSUFFICENT RAM INSUFFICENT RAM INSUFFICENT RAM
+  - oh is it talking about my computer? little mean to talk about my computer like that.
+  - 'DIALOUGE: FAILED LOOK: FAILED INTERACTION: FAILED.'
+  - i mean i can interact with him just fine.
+  - EXECUTING EXPLOSIVE SHUTDOWN
+  - 'oh does that mean im getting out of here, that''s good. '
+  - WAIT WHAT'S GONNA HAPPEN TO MY COMPUTER-

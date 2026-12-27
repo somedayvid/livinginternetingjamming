@@ -1211,6 +1211,10 @@ PrefabInstance:
       propertyPath: interactEvent
       value: 14
       objectReference: {fileID: 0}
+    - target: {fileID: 8655973375234759887, guid: 559823448e7f29b48aedbf9fc250380f, type: 3}
+      propertyPath: progressionChain
+      value: 
+      objectReference: {fileID: 11400000, guid: f550869fecafdd24fba48f06926a05cf, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

@@ -99,10 +99,10 @@ public static class EventBus
         on_InProgressActionCancelled.Invoke();
     }
 
-    public static event UnityAction on_PlayCurtainVideo;
-    public static void do_PlayCurtainVideo()
+    public static event UnityAction<string> on_PlayVideo;
+    public static void do_PlayVideo(string video)
     {
-        on_PlayCurtainVideo.Invoke();
+        on_PlayVideo.Invoke(video);
     }
 
     public static event UnityAction on_CreepyAhhThing;

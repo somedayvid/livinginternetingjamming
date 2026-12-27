@@ -43,6 +43,7 @@ public enum EventFlag
     INTERACT_FAT_CAT,
     INTERACT_DISPENSER,
     BUFF_FLEX,
+    GAME_END,
 }
 public enum RealFlags
 {
@@ -60,6 +61,8 @@ public enum RealFlags
     BEAT_APPLE,
     BEAT_ARTICLE,
     APPLE_DOOR_UNLOCKED,
+    FINAL_ROOM_UNLOCKED,
+    GO_OUTSIDE,
 }
 
 //NGL I DONT THINK I AM USING FLAGS CORRECTLY AT ALL
@@ -140,6 +143,20 @@ public class EventFlagManager : MonoBehaviour
                     EventBus.do_StartArticleGame();
                 }
                 break;
+            case EventFlag.PLAY_PEEL:
+                if (parameterFlags[RealFlags.BEAT_APPLE])
+                {
+                    parameterFlags[RealFlags.FINAL_ROOM_UNLOCKED] = true;
+                }
+                else
+                {
+                    EventBus.do_StartApplesGame();
+                }
+                break;
+            case EventFlag.GAME_END:
+                EventBus.do_ReadySceneTransition(100, current);
+                parameterFlags[RealFlags.GO_OUTSIDE] = true;
+                break;
             default:
                 print("You kind of suck ngl");
             break;
@@ -172,7 +189,7 @@ public class EventFlagManager : MonoBehaviour
                 EventBus.do_ReadySceneTransition(1, current);
                 break;
             case EventFlag.OPEN_CURTAINS:
-                EventBus.do_PlayCurtainVideo();
+                EventBus.do_PlayVideo("horror.mp4");
                 parameterFlags[RealFlags.OPENED_CURTAINS] = true;
                 break;
             case EventFlag.TO_ROOM_FROM_RECEPTION:
@@ -260,6 +277,12 @@ public class EventFlagManager : MonoBehaviour
                 if (parameterFlags[RealFlags.APPLE_DOOR_UNLOCKED])
                 {
                     EventBus.do_ReadySceneTransition(13, current);
+                }
+                break;
+            case EventFlag.TO_COLLAPSE_FROM_APPLE:
+                if (parameterFlags[RealFlags.FINAL_ROOM_UNLOCKED])
+                {
+                    EventBus.do_ReadySceneTransition(14, current);
                 }
                 break;
         }
