@@ -21,6 +21,9 @@ public class AudioManager : MonoBehaviour
 
     public AudioSource musicPlayer;
     public AudioSource sfxPlayer;
+    public AudioSource walkPlayer;
+    public AudioSource talkPlayer;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -57,5 +60,25 @@ public class AudioManager : MonoBehaviour
     public void PlayMusic()
     {
         musicPlayer.UnPause();
+    }
+
+    public void PlayWalk()
+    {
+        walkPlayer.Play();
+    }
+
+    public void StopWalk()
+    {
+        walkPlayer.Stop();
+    }
+
+    public void PlayTalk()
+    {
+        talkPlayer.Play();
+    }
+
+    public void StopTalk()
+    {
+        talkPlayer.Stop();
     }
 }

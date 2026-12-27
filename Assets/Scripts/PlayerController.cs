@@ -72,9 +72,9 @@ public class PlayerController : MonoBehaviour
                 StartCoroutine("Interact");
             }
             pendingInteraction = null;
+            AudioManager.Get().StopWalk();
             EventBus.do_PlayerReachedDestination();
         }
-
 
         seekPos = Vector3.zero;
 
@@ -110,6 +110,7 @@ public class PlayerController : MonoBehaviour
         this.doLock = doLock;
         this.seekPos = seekPos;
 
+        AudioManager.Get().PlayWalk();
     }
 
     private void OnDisable()

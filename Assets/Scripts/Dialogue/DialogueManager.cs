@@ -56,6 +56,7 @@ public class DialogueManager : MonoBehaviour
 
     private void LineEnded()
     {
+        AudioManager.Get().StopTalk();
         sp = null;
         NextLine();
     }
@@ -109,6 +110,7 @@ public class DialogueManager : MonoBehaviour
             c.LineComplete += LineEnded;
         }
 
+        AudioManager.Get().PlayTalk();
         previousSp = sp;
         speakerDialoguePairsList[0][sp.SpeakerChar].UpdateLine(sp.Line);
     }

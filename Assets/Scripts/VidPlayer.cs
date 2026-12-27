@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Video;
 using System.Collections.Generic;
 using System.IO;
+using UnityEngine.Diagnostics;
 
 public class VidPlayer : MonoBehaviour
 {
@@ -11,6 +12,8 @@ public class VidPlayer : MonoBehaviour
     private string horrorPath;
     private string introPath;
     private string endingPath;
+
+    public GameObject startMenu;
 
     private string current;
 
@@ -64,9 +67,11 @@ public class VidPlayer : MonoBehaviour
                 EventBus.do_PlayerReachedDestination();
                 break;
             case "intro.mp4":
-
+                videoCanvas.SetActive(false);
+                startMenu.SetActive(false);
                 break;
             case "ending.mp4":
+                Utils.ForceCrash(ForcedCrashCategory.FatalError);
                 break;
         }
   
@@ -81,6 +86,5 @@ public class VidPlayer : MonoBehaviour
     public void StartGame()
     {
         PlayVideo("intro.mp4");
-
     }
 }
