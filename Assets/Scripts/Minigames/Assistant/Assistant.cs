@@ -76,7 +76,7 @@ public class Assistant : MonoBehaviour
 
     private void SetImage(int index, Sprite article)
     {
-        articles[index].rectTransform.sizeDelta = new Vector2(600, article.rect.height * 1.5f);
+        articles[index].rectTransform.sizeDelta = new Vector2(article.rect.width, article.rect.height * 1.5f);
         articles[index].rectTransform.anchoredPosition = new Vector2(0, (-article.rect.height * 1.5f)/2);
         articles[index].sprite = article;
     }
@@ -97,8 +97,7 @@ public class Assistant : MonoBehaviour
         }
         else
         {
-            x.SetActive(true);
-            StartCoroutine("Lose");
+            StartCoroutine("ShowX");
         }
         correctChoiceIndex = new int[2];
         StartCoroutine("PlayAnimOut");
@@ -111,12 +110,13 @@ public class Assistant : MonoBehaviour
         check.SetActive(false);
     }
 
-    private IEnumerator Lose()
+    private IEnumerator ShowX()
     {
-        text.text = "LOOKS LIKE IT WASN'T SO EASY AFTER ALL";
-        yield return new WaitForSeconds(1.5f);
-        Reset();
+        x.SetActive(true);
+        yield return new WaitForSeconds(1.2f);
+        x.SetActive(false);
     }
+
 
     private IEnumerator Win()
     {

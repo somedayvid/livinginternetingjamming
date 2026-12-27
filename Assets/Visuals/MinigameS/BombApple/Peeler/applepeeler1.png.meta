@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 163a3b70cce227c46ac9bebe273bcc74
+guid: 12513e2a43ab11740b317f52eab8007a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -218344396253000752
-    second: applepeeler2_0
+      213: -6032488378320956820
+    second: applepeeler1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -128,13 +128,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: applepeeler2_0
+      name: applepeeler1_0
       rect:
         serializedVersion: 2
-        x: 397
-        y: 298
-        width: 131
-        height: 133
+        x: 164
+        y: 206
+        width: 133
+        height: 131
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -143,8 +143,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0db84aeade848fcf0800000000000000
-      internalID: -218344396253000752
+      spriteID: c62d18a08cb484ca0800000000000000
+      internalID: -6032488378320956820
       vertices: []
       indices: 
       edges: []
@@ -163,7 +163,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      applepeeler2_0: -218344396253000752
+      applepeeler1_0: -6032488378320956820
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

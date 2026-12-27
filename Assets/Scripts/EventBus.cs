@@ -69,7 +69,6 @@ public static class EventBus
 
     public static void do_SwitchScenes()
     {
-        Debug.Log("DSD");
         on_SwitchScenes?.Invoke();
     }
 
@@ -132,18 +131,18 @@ public static class EventBus
     public static event UnityAction on_StartSortingGame;
     public static void do_StartSortingGame()
     {
-        on_StartSortingGame.Invoke();
+        on_StartSortingGame?.Invoke();
     }
 
     public static event UnityAction on_StartArticleGame;
     public static void do_StartArticleGame()
     {
-        on_StartArticleGame.Invoke();
+        on_StartArticleGame?.Invoke();
     }
 
     public static event UnityAction on_StartApplesGame;
     public static void do_StartApplesGame()
     {
-        on_StartApplesGame.Invoke();
+        on_StartApplesGame?.Invoke();
     }
 }

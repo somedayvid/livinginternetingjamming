@@ -252,9 +252,6 @@ public class EventFlagManager : MonoBehaviour
                 }
                 parameterFlags[RealFlags.WARNED_BY_CREEPY_CAT] = true;
                 break;
-            case EventFlag.PLAY_ARTICLE:
-                EventBus.do_ReadySceneTransition(7, current);
-                break;
             case EventFlag.INTERACT_FAT_CAT:
                 parameterFlags[RealFlags.INTERACTED_FAT_CAT] = true;
                 if (parameterFlags[RealFlags.DISPENSER_INTERACTED])
@@ -284,6 +281,9 @@ public class EventFlagManager : MonoBehaviour
                 {
                     EventBus.do_ReadySceneTransition(14, current);
                 }
+                break;
+            case EventFlag.TO_FINALE_FROM_COLLAPSE:
+                EventBus.do_ReadySceneTransition(12, current);
                 break;
         }
         current = EventFlag.NONE;
