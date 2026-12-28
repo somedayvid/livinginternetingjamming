@@ -392,6 +392,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 830100665}
     - target: {fileID: 5059980557063578098, guid: 559823448e7f29b48aedbf9fc250380f, type: 3}
+      propertyPath: characterTime
+      value: 0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 5059980557063578098, guid: 559823448e7f29b48aedbf9fc250380f, type: 3}
       propertyPath: characterIdentifier
       value: 6
       objectReference: {fileID: 0}

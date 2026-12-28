@@ -67,7 +67,7 @@ public class BombApple : MonoBehaviour
             velocity = Mathf.Clamp(velocity - deceleration * Time.deltaTime, 0.0f, maxVelocity);
         }
 
-        if (secondsSurvived >= 1.0f)
+        if (secondsSurvived >= 30.0f)
         {
             started = false;
             StartCoroutine("Win");

@@ -7,14 +7,14 @@ using UnityEngine.Diagnostics;
 public class VidPlayer : MonoBehaviour
 {
     public GameObject videoCanvas;
-    private VideoPlayer vid;
+    public VideoPlayer vid;
 
     private string horrorPath;
     private string introPath;
     private string endingPath;
 
     public GameObject startMenu;
-    public bool playvid = true;
+    //public bool playvid = true;
 
     private string current;
 
@@ -29,8 +29,6 @@ public class VidPlayer : MonoBehaviour
 
     void Awake()
     {
-        vid = transform.GetComponent<VideoPlayer>();
-
         horrorPath = Path.Combine(
             Application.streamingAssetsPath,
             "horror.mp4"
@@ -79,6 +77,7 @@ public class VidPlayer : MonoBehaviour
                 break;
             case "intro.mp4":
                 videoCanvas.SetActive(false);
+                vid.Stop();
                 mahScene.SetActive(true);
                 break;
             case "ending.mp4":
@@ -96,17 +95,17 @@ public class VidPlayer : MonoBehaviour
 
     public void StartGame()
     {
-        if (playvid)
-        {
+        //if (playvid)
+        //{
             startMenu.SetActive(false);
             PlayVideo("intro.mp4");
-        }
-        else
-        {
-            startMenu.SetActive(false);
+        //}
+        //else
+        //{
+        //    startMenu.SetActive(false);
 
-            videoCanvas.SetActive(false);
-            mahScene.SetActive(true);
-        }
+        //    videoCanvas.SetActive(false);
+        //    mahScene.SetActive(true);
+        //}
     }
 }

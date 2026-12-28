@@ -726,7 +726,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterDialogueSpecifics
   characterIdentifier: 2
-  characterTime: 0.08
+  characterTime: 0.04
   hangTime: 1.2
   textBox: {fileID: 1264292215}
   anim: {fileID: 1042053520}

@@ -44,6 +44,7 @@ public enum EventFlag
     INTERACT_DISPENSER,
     BUFF_FLEX,
     GAME_END,
+    DRINK_WATER,
 }
 public enum RealFlags
 {
@@ -102,8 +103,8 @@ public class EventFlagManager : MonoBehaviour
         parameterFlags[RealFlags.JUST_TRUE] = true;
 
         //TEST CODE
-        parameterFlags[RealFlags.OPENED_CURTAINS] = true;
-        parameterFlags[RealFlags.CAT_ROOM_UNLOCKED] = true;
+        //parameterFlags[RealFlags.OPENED_CURTAINS] = true;
+        //parameterFlags[RealFlags.CAT_ROOM_UNLOCKED] = true;
     }
 
     private void AssignCurrentFlag(EventFlag flag)
@@ -156,6 +157,9 @@ public class EventFlagManager : MonoBehaviour
             case EventFlag.GAME_END:
                 EventBus.do_PlayVideo("ending.mp4");
                 parameterFlags[RealFlags.GO_OUTSIDE] = true;
+                break;
+            case EventFlag.DRINK_WATER:
+                AudioManager.Get().PlayAudioBit("Drink");
                 break;
             default:
                 print("You kind of suck ngl");
@@ -249,6 +253,7 @@ public class EventFlagManager : MonoBehaviour
                     parameterFlags[RealFlags.DONT_SPAWN_CREEPY_CAT] = true;
                     AudioManager.Get().StopMusic(20.0f);
                     EventBus.do_CreepyAhhThing();
+                    AudioManager.Get().PlayAudioBit("Creep");
                 }
                 parameterFlags[RealFlags.WARNED_BY_CREEPY_CAT] = true;
                 break;

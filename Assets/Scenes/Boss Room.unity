@@ -1009,10 +1009,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1676462939}
     m_Modifications:
-    - target: {fileID: 108513145496748292, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
-      propertyPath: characterTime
-      value: 0.08
-      objectReference: {fileID: 0}
     - target: {fileID: 4085054565122668131, guid: 207de10e9fe78644bb50933ba71e88dc, type: 3}
       propertyPath: m_Name
       value: PlayerCharacter
@@ -1545,7 +1541,7 @@ PrefabInstance:
       objectReference: {fileID: 1241257435}
     - target: {fileID: 5059980557063578098, guid: 559823448e7f29b48aedbf9fc250380f, type: 3}
       propertyPath: characterTime
-      value: 0.08
+      value: 0.04
       objectReference: {fileID: 0}
     - target: {fileID: 5059980557063578098, guid: 559823448e7f29b48aedbf9fc250380f, type: 3}
       propertyPath: characterIdentifier
@@ -1937,7 +1933,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 77}
+  m_AnchoredPosition: {x: 0, y: 150}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1363948713

@@ -101,7 +101,7 @@ public static class EventBus
     public static event UnityAction<string> on_PlayVideo;
     public static void do_PlayVideo(string video)
     {
-        on_PlayVideo.Invoke(video);
+        on_PlayVideo?.Invoke(video);
     }
 
     public static event UnityAction on_CreepyAhhThing;
