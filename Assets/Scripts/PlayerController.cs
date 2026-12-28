@@ -60,6 +60,7 @@ public class PlayerController : MonoBehaviour
             {
                 if (agent.transform.position.x - pendingInteraction.transform.position.x < 0) { sprite.flipX = true; }
                 else sprite.flipX = false;
+                EventBus.do_PlayerLock(true);
             }
 
             if (pendingIsLook)
@@ -78,10 +79,7 @@ public class PlayerController : MonoBehaviour
 
         seekPos = Vector3.zero;
 
-        if (doLock)
-        {
-            EventBus.do_PlayerLock(true);
-        }
+
     }
 
     private IEnumerator Interact()
